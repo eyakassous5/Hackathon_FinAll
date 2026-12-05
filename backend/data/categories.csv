@@ -1,0 +1,11 @@
+CategoryID,CategoryName,FinancialType
+CAT01,Ventes produits,Income
+CAT02,Prestations,Income
+CAT03,Matières premières,Expense
+CAT04,Transport,Expense
+CAT05,Loyer,Expense
+CAT06,Électricité et eau,Expense
+CAT07,Main-d'œuvre,Expense
+CAT08,Emballage,Expense
+CAT09,Marketing,Expense
+CAT10,Autres charges,Expense
