@@ -1,0 +1,21 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Power BI
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Visual Studio Code
+.vscode/
