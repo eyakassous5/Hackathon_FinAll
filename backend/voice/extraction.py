@@ -12,6 +12,7 @@ from backend.voice.llm_provider import (
 from backend.voice.prompts import build_system_prompt, build_user_prompt
 from backend.voice.schemas import (
     ConversationState,
+    ConversationStatus,
     Intent,
     Language,
     ModelExtraction,
@@ -48,6 +49,7 @@ def contains_persistence_claim(message: str) -> bool:
 
 
 _NUMERIC_TOKEN = re.compile(r"(?<!\w)\d+(?:[.,]\d+)?(?!\w)")
+_ARABIC_DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 _WRITTEN_NUMBER = re.compile(
     r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|"
     r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|"
@@ -58,6 +60,59 @@ _WRITTEN_NUMBER = re.compile(
     r"zouz|thnin|thletha|tlatha|arb3a|khamsa|khamsin|setta|sab3a|"
     r"thmenya|tes3a|3achra|3ichrin)\b|[٠-٩]+",
     re.IGNORECASE,
+)
+_ARABIC_NUMBER_VALUES = {
+    "واحد": 1,
+    "واحدة": 1,
+    "اثنين": 2,
+    "اثنان": 2,
+    "ثلاث": 3,
+    "ثلاثة": 3,
+    "اربعة": 4,
+    "أربعة": 4,
+    "أربع": 4,
+    "اربع": 4,
+    "خمسة": 5,
+    "خمس": 5,
+    "ستة": 6,
+    "ست": 6,
+    "سبعة": 7,
+    "سبع": 7,
+    "ثمانية": 8,
+    "ثمان": 8,
+    "تمانية": 8,
+    "تسعة": 9,
+    "تسع": 9,
+    "عشرة": 10,
+    "عشر": 10,
+    "عشرين": 20,
+    "عشرون": 20,
+    "ثلاثين": 30,
+    "ثلاثون": 30,
+    "أربعين": 40,
+    "أربعون": 40,
+    "خمسين": 50,
+    "خمسون": 50,
+    "ستين": 60,
+    "ستون": 60,
+    "سبعين": 70,
+    "سبعون": 70,
+    "ثمانين": 80,
+    "ثمانون": 80,
+    "تمانين": 80,
+    "تسعين": 90,
+    "تسعون": 90,
+    "مئة": 100,
+    "مائة": 100,
+    "مية": 100,
+}
+_ARABIC_NUMBER_WORD = re.compile(
+    r"(?<!\w)(?:و?ب?)("
+    + "|".join(
+        re.escape(word)
+        for word in sorted(_ARABIC_NUMBER_VALUES, key=len, reverse=True)
+    )
+    + r")(?!\w)"
 )
 _MONEY_CONTEXT = re.compile(
     r"\b(?:tnd|dt|dinars?|amount|montant|price|prix|cost|coût|"
@@ -86,6 +141,87 @@ _MATERIALS_REFERENCE = re.compile(
     r"matière première|matiere premiere|raw materials?)\b",
     re.IGNORECASE,
 )
+_MATERIALS_REFERENCE = re.compile(
+    _MATERIALS_REFERENCE.pattern + r"|خشب|أخشاب|مواد خام|مواد أولية",
+    re.IGNORECASE,
+)
+_EXPENSE_ACTION = re.compile(
+    r"\b(?:spend|spent|pay|paid|buy|bought|purchase|purchased|"
+    r"dépens\w*|payer|payé\w*|acheter|acheté\w*|achat|khsart|khsert|"
+    r"chrit|chré)\b|شريت|اشتريت|اشترى|شراء|صرفت|خلصت|دفعت",
+    re.IGNORECASE,
+)
+_INCOME_ACTION = re.compile(
+    r"\b(?:receive|received|earn|earned|sell|sold|sale|selling|"
+    r"reçu\w*|gagné\w*|gagne|vente|vendre|vendu|bi3t|ba3t|bi3)\b"
+    r"|بعت|باع|بيع|ربحت|قبضت|استلمت|دخل",
+    re.IGNORECASE,
+)
+_EXPLICIT_REJECTION = re.compile(
+    r"^\s*(?:non|no|nope|nah|nein|لا|لأ)(?:\s*(?:[,!.؟]\s*)?"
+    r"(?:(?:je\s+)?(?:refuse|rejette|n'accepte pas|ne veux pas|"
+    r"annule(?:r)?|pas d'accord)|(?:i\s+)?(?:refuse|reject|cancel)|"
+    r"merci|thanks))?\s*[.!؟]*\s*$"
+    r"|\b(?:je\s+refuse|je\s+rejette|j'annule|i\s+refuse|i\s+reject|"
+    r"i\s+cancel|i\s+don't\s+(?:agree|accept|want(?:\s+it)?)|"
+    r"je\s+n'accepte\s+pas|je\s+ne\s+veux\s+pas|"
+    r"ما\s+نحبش|مانحبش|ما\s+نوافقش|مش\s+موافق|نرفض)\b",
+    re.IGNORECASE,
+)
+_EXPLICIT_CONFIRMATION = re.compile(
+    r"^\s*(?:oui|ouais|yes|yeah|yep|ok(?:ay)?|d'accord|bien sûr|"
+    r"je confirme|je valide|c'est confirmé|confirmé|"
+    r"ey|ih|na3am|naam|nwaffe9|nconfirmi|اي|إي|نعم|أكيد|موافق)"
+    r"(?:\b|[,!.؟\s]).*$",
+    re.IGNORECASE,
+)
+
+
+def _guard_confirmation_response(
+    extraction: ModelExtraction,
+    *,
+    message: str,
+    state: ConversationState,
+) -> ModelExtraction:
+    if (
+        state.status != ConversationStatus.WAITING_CONFIRMATION
+        or not state.pending_transactions
+    ):
+        return extraction
+
+    if _EXPLICIT_REJECTION.search(message):
+        response = {
+            Language.FRENCH: "D'accord, j'annule cette opération. Elle ne sera pas enregistrée.",
+            Language.ENGLISH: "Understood. I cancelled this transaction; it will not be recorded.",
+            Language.TUNISIAN_ARABIC: "حاضر، نلغي العملية. ما تتسجلش.",
+        }.get(extraction.language, "D'accord, j'annule cette opération. Elle ne sera pas enregistrée.")
+        return extraction.model_copy(
+            update={
+                "intent": Intent.REJECT_TRANSACTION,
+                "transactions": [],
+                "updates": [],
+                "assistant_message": response,
+            }
+        )
+
+    if (
+        extraction.intent == Intent.CONFIRM_TRANSACTION
+        and not _EXPLICIT_CONFIRMATION.search(message)
+    ):
+        response = {
+            Language.FRENCH: "Je n'ai pas reçu de confirmation explicite. Voulez-vous confirmer ou annuler cette opération ?",
+            Language.ENGLISH: "I did not receive explicit confirmation. Would you like to confirm or cancel this transaction?",
+            Language.TUNISIAN_ARABIC: "ما فهمتش كان تحب تأكد العملية ولا تلغيها. تنجم تأكد ولا ترفض.",
+        }.get(extraction.language, "Je n'ai pas reçu de confirmation explicite. Voulez-vous confirmer ou annuler cette opération ?")
+        return extraction.model_copy(
+            update={
+                "intent": Intent.UNKNOWN_INTENT,
+                "transactions": [],
+                "updates": [],
+                "assistant_message": response,
+            }
+        )
+    return extraction
 
 
 def _assistant_asked_for_amount(state: ConversationState) -> bool:
@@ -103,9 +239,10 @@ def _has_amount_input(message: str, state: ConversationState) -> bool:
         or _NUMBER_PREPOSITION.search(message)
         or _assistant_asked_for_amount(state)
     )
-    if _NUMERIC_TOKEN.search(message):
+    normalized_message = message.translate(_ARABIC_DIGIT_TRANSLATION)
+    if _NUMERIC_TOKEN.search(normalized_message):
         return has_amount_context
-    if _WRITTEN_NUMBER.search(message):
+    if _WRITTEN_NUMBER.search(message) or _ARABIC_NUMBER_WORD.search(message):
         return has_amount_context
     return bool(
         _SAME_AMOUNT_REFERENCE.search(message)
@@ -116,7 +253,8 @@ def _has_amount_input(message: str, state: ConversationState) -> bool:
 def _amount_is_grounded(
     amount: Decimal, message: str, state: ConversationState
 ) -> bool:
-    numeric_tokens = _NUMERIC_TOKEN.findall(message)
+    normalized_message = message.translate(_ARABIC_DIGIT_TRANSLATION)
+    numeric_tokens = _NUMERIC_TOKEN.findall(normalized_message)
     if numeric_tokens:
         try:
             numeric_values = {
@@ -125,6 +263,16 @@ def _amount_is_grounded(
         except InvalidOperation:
             return False
         return amount in numeric_values and _has_amount_input(message, state)
+
+    arabic_number_words = _ARABIC_NUMBER_WORD.findall(message)
+    if arabic_number_words:
+        grounded_amount = sum(
+            _ARABIC_NUMBER_VALUES[word] for word in arabic_number_words
+        )
+        return (
+            amount == Decimal(grounded_amount)
+            and _has_amount_input(message, state)
+        )
 
     if _WRITTEN_NUMBER.search(message):
         return _has_amount_input(message, state)
@@ -151,6 +299,40 @@ def _amount_clarification(language: Language, category_missing: bool) -> str:
     if category_missing:
         return "What was the amount, and which category should I use?"
     return "What was the amount for this transaction?"
+
+
+def _transaction_clarification(language: Language) -> str:
+    if language == Language.TUNISIAN_ARABIC:
+        return "ما فهمتش مليح. عاود قُلّي شنوّة تحب تسجّل: مصروف ولا مدخول؟"
+    if language == Language.MIXED:
+        return "ما فهمتش مليح / je n'ai pas bien compris. Répète s'il s'agit d'un revenu ou d'une dépense."
+    if language == Language.ENGLISH:
+        return "I didn't understand the transaction. Please repeat and say whether it was income or an expense."
+    return "Je n'ai pas bien compris. Répète la transaction en précisant s'il s'agit d'un revenu ou d'une dépense."
+
+
+def _guard_create_intent(
+    extraction: ModelExtraction,
+    *,
+    message: str,
+    state: ConversationState,
+) -> ModelExtraction:
+    if extraction.intent not in (Intent.CREATE_EXPENSE, Intent.CREATE_INCOME):
+        return extraction
+
+    has_expense_action = bool(_EXPENSE_ACTION.search(message))
+    has_income_action = bool(_INCOME_ACTION.search(message))
+    if has_expense_action or has_income_action or state.pending_transactions:
+        return extraction
+
+    return extraction.model_copy(
+        update={
+            "intent": Intent.UNKNOWN_INTENT,
+            "transactions": [],
+            "updates": [],
+            "assistant_message": _transaction_clarification(extraction.language),
+        }
+    )
 
 
 def _remove_unsupported_amounts(
@@ -259,7 +441,8 @@ def _repair_explicit_create_details(
         return extraction
 
     explicit_amount: Decimal | None = None
-    numeric_tokens = _NUMERIC_TOKEN.findall(message)
+    normalized_message = message.translate(_ARABIC_DIGIT_TRANSLATION)
+    numeric_tokens = _NUMERIC_TOKEN.findall(normalized_message)
     if len(numeric_tokens) == 1 and _has_amount_input(message, state):
         try:
             candidate = Decimal(numeric_tokens[0].replace(",", "."))
@@ -267,6 +450,13 @@ def _repair_explicit_create_details(
             candidate = None
         if candidate is not None and candidate.is_finite() and candidate > 0:
             explicit_amount = candidate
+    elif _ARABIC_NUMBER_WORD.search(message) and _has_amount_input(message, state):
+        explicit_amount = Decimal(
+            sum(
+                _ARABIC_NUMBER_VALUES[word]
+                for word in _ARABIC_NUMBER_WORD.findall(message)
+            )
+        )
 
     transactions = list(extraction.transactions)
     if not transactions and (explicit_amount is not None or _MATERIALS_REFERENCE.search(message) or _PRODUCT_SALE.search(message)):
@@ -296,6 +486,10 @@ def _repair_explicit_create_details(
             and _MATERIALS_REFERENCE.search(message)
         ):
             updates["category_name"] = "materials"
+            if not transaction.description or not _MATERIALS_REFERENCE.search(
+                transaction.description
+            ):
+                updates["description"] = message.strip()
         if updates:
             transactions[0] = transaction.model_copy(update=updates)
 
@@ -327,6 +521,16 @@ class FinancialExtractionService:
             raise StructuredExtractionError(
                 "The LLM response was not valid FinAll extraction data."
             ) from error
+        extraction = _guard_confirmation_response(
+            extraction,
+            message=message,
+            state=state,
+        )
+        extraction = _guard_create_intent(
+            extraction,
+            message=message,
+            state=state,
+        )
         extraction = _remove_unsupported_amounts(
             extraction,
             message=message,

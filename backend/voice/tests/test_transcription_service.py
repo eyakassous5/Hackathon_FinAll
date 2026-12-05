@@ -12,11 +12,17 @@ from backend.voice.transcription_service import (
 
 class TranscriptionServiceTests(unittest.IsolatedAsyncioTestCase):
     async def test_transcribes_audio_and_returns_detected_language(self) -> None:
-        fake_model = SimpleNamespace(
-            transcribe=lambda audio_path, **kwargs: (
+        transcribe_options: dict[str, object] = {}
+
+        def transcribe(audio_path: str, **kwargs: object):
+            transcribe_options.update(kwargs)
+            return (
                 [SimpleNamespace(text=" J'ai dépensé 80 dinars. ")],
-                SimpleNamespace(language="fr", language_probability=0.97),
+                SimpleNamespace(language="ar", language_probability=0.97),
             )
+
+        fake_model = SimpleNamespace(
+            transcribe=transcribe
         )
         factory_calls: list[dict[str, object]] = []
 
@@ -36,12 +42,13 @@ class TranscriptionServiceTests(unittest.IsolatedAsyncioTestCase):
                 model_factory=model_factory,
             )
 
-            result = await service.transcribe(audio_path)
+            result = await service.transcribe(audio_path, language="ar")
 
         self.assertEqual(result.text, "J'ai dépensé 80 dinars.")
-        self.assertEqual(result.language, "fr")
+        self.assertEqual(result.language, "ar")
         self.assertEqual(result.language_probability, 0.97)
         self.assertEqual(factory_calls[0]["local_files_only"], True)
+        self.assertEqual(transcribe_options["language"], "ar")
 
     async def test_empty_recognition_is_reported_without_fake_transcript(self) -> None:
         fake_model = SimpleNamespace(

@@ -7,6 +7,7 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 
 from backend.voice.conversation import ConversationService
+from backend.voice.conversation_store import ConversationStore
 from backend.voice.extraction import (
     FinancialExtractionService,
     StructuredExtractionError,
@@ -29,9 +30,11 @@ from backend.voice.schemas import (
     ConversationState,
     ConversationTurnInput,
     ConversationTurnOutput,
+    Language,
     SpeechRequest,
     VoiceAudioResponse,
     VoiceChatRequest,
+    TranscriptionResult,
 )
 from backend.voice.transcription_service import (
     EmptyTranscriptionError,
@@ -46,9 +49,12 @@ router = APIRouter(
     tags=["VOICE"],
 )
 
-_conversation_states: dict[UUID, ConversationState] = {}
+_conversation_store = ConversationStore.from_environment()
 _conversation_locks: dict[UUID, asyncio.Lock] = {}
 _conversation_locks_guard = asyncio.Lock()
+_CONVERSATION_NOT_FOUND = (
+    "Conversation introuvable ou expirée. Démarrez une nouvelle conversation."
+)
 _MAX_AUDIO_BYTES = 20 * 1024 * 1024
 _SUPPORTED_AUDIO_SUFFIXES = {
     ".aac",
@@ -59,6 +65,11 @@ _SUPPORTED_AUDIO_SUFFIXES = {
     ".ogg",
     ".wav",
     ".webm",
+}
+_WHISPER_LANGUAGE_CODES = {
+    Language.TUNISIAN_ARABIC: "ar",
+    Language.FRENCH: "fr",
+    Language.ENGLISH: "en",
 }
 
 
@@ -75,14 +86,60 @@ def _create_speech_service() -> LocalSpeechSynthesisService:
     return LocalSpeechSynthesisService.from_environment()
 
 
+async def _transcribe_audio_file(
+    audio: UploadFile,
+    language: Language = Language.UNKNOWN,
+) -> TranscriptionResult:
+    suffix = Path(audio.filename or "").suffix.casefold()
+    if suffix not in _SUPPORTED_AUDIO_SUFFIXES:
+        await audio.close()
+        raise HTTPException(
+            status_code=415,
+            detail="Unsupported audio format. Use WAV, MP3, M4A, OGG, FLAC, AAC, or WebM.",
+        )
+
+    audio_bytes = await audio.read(_MAX_AUDIO_BYTES + 1)
+    await audio.close()
+    if not audio_bytes:
+        raise HTTPException(status_code=422, detail="The uploaded audio file is empty.")
+    if len(audio_bytes) > _MAX_AUDIO_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail="Audio file exceeds the 20 MB upload limit.",
+        )
+
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as temporary:
+            temporary_path = Path(temporary.name)
+            temporary.write(audio_bytes)
+
+        transcription_service = _create_transcription_service()
+        return await transcription_service.transcribe(
+            temporary_path,
+            language=_WHISPER_LANGUAGE_CODES.get(language),
+        )
+    except TranscriptionConfigurationError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except TranscriptionModelUnavailable as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except EmptyTranscriptionError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except TranscriptionError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+
+
 async def _lock_for_conversation(
     conversation_id: UUID, *, create: bool
 ) -> asyncio.Lock:
     async with _conversation_locks_guard:
-        if not create and conversation_id not in _conversation_states:
+        if not create and _conversation_store.get(conversation_id) is None:
             raise HTTPException(
                 status_code=404,
-                detail="Conversation not found. Start a new conversation.",
+                detail=_CONVERSATION_NOT_FOUND,
             )
         return _conversation_locks.setdefault(conversation_id, asyncio.Lock())
 
@@ -104,11 +161,11 @@ async def chat(turn: VoiceChatRequest) -> ConversationTurnOutput:
         if is_new_conversation:
             state = ConversationState(conversation_id=conversation_id)
         else:
-            state = _conversation_states.get(conversation_id)
+            state = _conversation_store.get(conversation_id)
             if state is None:
                 raise HTTPException(
                     status_code=404,
-                    detail="Conversation not found. Start a new conversation.",
+                    detail=_CONVERSATION_NOT_FOUND,
                 )
 
         try:
@@ -151,8 +208,20 @@ async def chat(turn: VoiceChatRequest) -> ConversationTurnOutput:
                 detail="The model returned an invalid conversation update.",
             ) from error
 
-        _conversation_states[conversation_id] = result.state
+        _conversation_store.save(result.state)
         return result
+
+
+@router.post(
+    "/transcribe",
+    response_model=TranscriptionResult,
+    summary="Transcribe a local audio recording without analyzing it",
+)
+async def transcribe_audio(
+    audio: UploadFile = File(...),
+    language: Language = Form(default=Language.UNKNOWN),
+) -> TranscriptionResult:
+    return await _transcribe_audio_file(audio, language)
 
 
 @router.post(
@@ -163,45 +232,9 @@ async def chat(turn: VoiceChatRequest) -> ConversationTurnOutput:
 async def chat_with_audio(
     audio: UploadFile = File(...),
     conversation_id: UUID | None = Form(default=None),
+    language: Language = Form(default=Language.UNKNOWN),
 ) -> VoiceAudioResponse:
-    suffix = Path(audio.filename or "").suffix.casefold()
-    if suffix not in _SUPPORTED_AUDIO_SUFFIXES:
-        await audio.close()
-        raise HTTPException(
-            status_code=415,
-            detail="Unsupported audio format. Use WAV, MP3, M4A, OGG, FLAC, AAC, or WebM.",
-        )
-
-    audio_bytes = await audio.read(_MAX_AUDIO_BYTES + 1)
-    await audio.close()
-    if not audio_bytes:
-        raise HTTPException(status_code=422, detail="The uploaded audio file is empty.")
-    if len(audio_bytes) > _MAX_AUDIO_BYTES:
-        raise HTTPException(
-            status_code=413,
-            detail="Audio file exceeds the 20 MB upload limit.",
-        )
-
-    temporary_path: Path | None = None
-    try:
-        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as temporary:
-            temporary_path = Path(temporary.name)
-            temporary.write(audio_bytes)
-
-        transcription_service = _create_transcription_service()
-        transcription = await transcription_service.transcribe(temporary_path)
-    except TranscriptionConfigurationError as error:
-        raise HTTPException(status_code=503, detail=str(error)) from error
-    except TranscriptionModelUnavailable as error:
-        raise HTTPException(status_code=503, detail=str(error)) from error
-    except EmptyTranscriptionError as error:
-        raise HTTPException(status_code=422, detail=str(error)) from error
-    except TranscriptionError as error:
-        raise HTTPException(status_code=422, detail=str(error)) from error
-    finally:
-        if temporary_path is not None and temporary_path.exists():
-            temporary_path.unlink()
-
+    transcription = await _transcribe_audio_file(audio, language)
     conversation = await chat(
         VoiceChatRequest(
             message=transcription.text,

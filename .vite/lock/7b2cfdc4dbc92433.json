@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/mhedhbi/Hackathon_FinAll",
+  "configFile": null,
+  "mode": "development",
+  "pid": 18560,
+  "startTime": "win32:639321116254589749",
+  "urls": {
+    "local": [
+      "http://127.0.0.1:5173/"
+    ],
+    "network": []
+  }
+}

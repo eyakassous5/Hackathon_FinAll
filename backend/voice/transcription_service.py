@@ -36,7 +36,12 @@ class _WhisperInfo(Protocol):
 
 class _WhisperModel(Protocol):
     def transcribe(
-        self, audio: str, *, beam_size: int, vad_filter: bool
+        self,
+        audio: str,
+        *,
+        beam_size: int,
+        vad_filter: bool,
+        language: str | None,
     ) -> tuple[Iterable[_WhisperSegment], _WhisperInfo]: ...
 
 
@@ -95,8 +100,17 @@ class FasterWhisperTranscriptionService:
             cpu_threads=cpu_threads,
         )
 
-    async def transcribe(self, audio_path: str | Path) -> TranscriptionResult:
-        return await asyncio.to_thread(self._transcribe_sync, str(audio_path))
+    async def transcribe(
+        self,
+        audio_path: str | Path,
+        *,
+        language: str | None = None,
+    ) -> TranscriptionResult:
+        return await asyncio.to_thread(
+            self._transcribe_sync,
+            str(audio_path),
+            language,
+        )
 
     def _load_model(self) -> _WhisperModel:
         if self._model_factory is None:
@@ -126,7 +140,11 @@ class FasterWhisperTranscriptionService:
             ) from error
         return self._model
 
-    def _transcribe_sync(self, audio_path: str) -> TranscriptionResult:
+    def _transcribe_sync(
+        self,
+        audio_path: str,
+        language: str | None,
+    ) -> TranscriptionResult:
         with self._lock:
             model = self._model or self._load_model()
             try:
@@ -134,6 +152,7 @@ class FasterWhisperTranscriptionService:
                     audio_path,
                     beam_size=5,
                     vad_filter=True,
+                    language=language,
                 )
                 text = " ".join(segment.text.strip() for segment in segments).strip()
                 if not text:

@@ -13,6 +13,7 @@ from backend.voice.prompts import build_system_prompt, build_user_prompt
 from backend.voice.schemas import (
     ConversationState,
     ConversationMessage,
+    ConversationStatus,
     ConversationTurnInput,
     Intent,
     Language,
@@ -245,6 +246,7 @@ class ExtractionTests(unittest.IsolatedAsyncioTestCase):
                         "transaction_type": "expense",
                         "amount_tnd": "80",
                         "category_name": "construction materials",
+                        "description": "Achat de meubles",
                     }
                 ],
             }
@@ -257,6 +259,75 @@ class ExtractionTests(unittest.IsolatedAsyncioTestCase):
         )
 
         self.assertEqual(result.transactions[0].category_name, "materials")
+        self.assertEqual(
+            result.transactions[0].description,
+            "J'ai dépensé 80 DT pour acheter du bois.",
+        )
+
+    async def test_arabic_wood_and_written_amount_are_grounded(self) -> None:
+        response = json.dumps(
+            {
+                "intent": "CREATE_EXPENSE",
+                "language": "TUNISIAN_ARABIC",
+                "assistant_message": "سجلت المصروف.",
+                "transactions": [
+                    {
+                        "transaction_type": "expense",
+                        "amount_tnd": "90",
+                        "category_name": "الخزينة",
+                        "description": "هدية لزوجتي",
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        )
+        service = FinancialExtractionService(FakeStructuredProvider(response))
+
+        result = await service.extract(
+            message="اليوم شريت خشب بثمانين دينار",
+            state=ConversationState(),
+        )
+
+        self.assertEqual(result.intent, Intent.CREATE_EXPENSE)
+        self.assertEqual(result.transactions[0].amount_tnd, 80)
+        self.assertEqual(result.transactions[0].category_name, "materials")
+        self.assertEqual(
+            result.transactions[0].description,
+            "اليوم شريت خشب بثمانين دينار",
+        )
+
+    async def test_unclear_transcription_does_not_create_model_transactions(self) -> None:
+        response = json.dumps(
+            {
+                "intent": "CREATE_EXPENSE",
+                "language": "FRENCH",
+                "assistant_message": "Transaction créée.",
+                "transactions": [
+                    {
+                        "transaction_type": "expense",
+                        "amount_tnd": "80",
+                        "category_name": "materials",
+                        "description": "Achat de bois",
+                    },
+                    {
+                        "transaction_type": "expense",
+                        "amount_tnd": "40",
+                        "category_name": "transport",
+                        "description": "Transport",
+                    },
+                ],
+            }
+        )
+        service = FinancialExtractionService(FakeStructuredProvider(response))
+
+        result = await service.extract(
+            message="Et il y aura des sues en dinard.",
+            state=ConversationState(),
+        )
+
+        self.assertEqual(result.intent, Intent.UNKNOWN_INTENT)
+        self.assertEqual(result.transactions, [])
+        self.assertIn("répète", result.assistant_message.lower())
 
     async def test_unsupported_saved_claim_is_rejected(self) -> None:
         response = json.dumps(
@@ -270,6 +341,60 @@ class ExtractionTests(unittest.IsolatedAsyncioTestCase):
 
         with self.assertRaises(StructuredExtractionError):
             await service.extract(message="Yes.", state=ConversationState())
+
+    async def test_explicit_rejection_overrides_model_confirmation(self) -> None:
+        response = json.dumps(
+            {
+                "intent": "CONFIRM_TRANSACTION",
+                "language": "FRENCH",
+                "assistant_message": "Transaction confirmée.",
+            }
+        )
+        service = FinancialExtractionService(FakeStructuredProvider(response))
+        state = ConversationState(
+            status=ConversationStatus.WAITING_CONFIRMATION,
+            pending_transactions=[
+                TransactionDraft(
+                    transaction_type=TransactionType.EXPENSE,
+                    amount_tnd="80",
+                    category_name="materials",
+                )
+            ],
+        )
+
+        result = await service.extract(
+            message="Non, je refuse.",
+            state=state,
+        )
+
+        self.assertEqual(result.intent, Intent.REJECT_TRANSACTION)
+        self.assertIn("annule", result.assistant_message.lower())
+        self.assertEqual(result.transactions, [])
+
+    async def test_ambiguous_message_cannot_become_explicit_confirmation(self) -> None:
+        response = json.dumps(
+            {
+                "intent": "CONFIRM_TRANSACTION",
+                "language": "FRENCH",
+                "assistant_message": "Transaction confirmée.",
+            }
+        )
+        service = FinancialExtractionService(FakeStructuredProvider(response))
+        state = ConversationState(
+            status=ConversationStatus.WAITING_CONFIRMATION,
+            pending_transactions=[
+                TransactionDraft(
+                    transaction_type=TransactionType.EXPENSE,
+                    amount_tnd="80",
+                    category_name="materials",
+                )
+            ],
+        )
+
+        result = await service.extract(message="Je ne sais pas.", state=state)
+
+        self.assertEqual(result.intent, Intent.UNKNOWN_INTENT)
+        self.assertIn("confirmation explicite", result.assistant_message.lower())
 
 
 class PersistenceClaimTests(unittest.TestCase):

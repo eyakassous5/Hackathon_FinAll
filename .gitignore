@@ -16,6 +16,7 @@ dist/
 # Power BI
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+data/voice_conversations.sqlite3*
 
 # Visual Studio Code
 .vscode/
