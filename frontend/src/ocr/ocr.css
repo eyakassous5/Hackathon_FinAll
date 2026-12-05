@@ -1,0 +1,927 @@
+
+/* ==========================================
+   RIZ9I - INTERFACE WEB DESKTOP
+========================================== */
+
+.ocr-web-page,
+.ocr-web-page * {
+  box-sizing: border-box;
+}
+
+.ocr-web-page {
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 30px 40px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.baya-card {
+  --green: #0f766e;
+  --dark-green: #115e59;
+  --light-green: #ecfdf5;
+  --text: #1e293b;
+  --muted: #64748b;
+
+  width: 100%;
+  padding: 35px;
+  margin: 0 auto;
+
+  background: #ffffff;
+  color: var(--text);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+
+  box-shadow: 0 8px 35px rgba(15, 23, 42, 0.06);
+
+  font-size: 16px;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.baya-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.baya-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.baya-logo {
+  color: var(--green);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.baya-brand-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.baya-language {
+  display: flex;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 12px;
+  gap: 5px;
+}
+
+.baya-language button {
+  border: none;
+  background: transparent;
+  color: #475569;
+  padding: 11px 20px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.baya-language button.active {
+  background: var(--green);
+  color: white;
+}
+
+.baya-page-title {
+  padding: 15px 0 8px;
+}
+
+.baya-page-title h1 {
+  color: #134e4a;
+  font-size: 34px;
+  margin: 14px 0 8px;
+}
+
+.baya-subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+/* ==========================================
+   DISPOSITION WEB
+========================================== */
+
+.baya-start-layout,
+.baya-web-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  align-items: start;
+  gap: 35px;
+  margin-top: 20px;
+}
+
+.baya-start-panel,
+.baya-information-panel {
+  min-width: 0;
+}
+
+.baya-start-panel {
+  padding: 10px 0;
+}
+
+/* ==========================================
+   DOCUMENT ORIGINAL
+========================================== */
+
+.baya-document-panel {
+  position: sticky;
+  top: 25px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+
+  padding: 25px;
+  text-align: center;
+
+  min-width: 0;
+}
+
+.baya-document-panel h2 {
+  font-size: 21px;
+  color: #134e4a;
+  margin: 0 0 20px;
+}
+
+.baya-document-panel p {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.baya-web-preview {
+  display: block;
+
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.baya-placeholder {
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 10px;
+
+  background: white;
+  border: 2px dashed #dbe5ea;
+  border-radius: 15px;
+}
+
+.baya-placeholder span {
+  font-size: 65px;
+}
+
+.baya-document-reference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px;
+  margin: 15px 0;
+
+  background: white;
+  border-radius: 10px;
+}
+
+.baya-document-reference span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ==========================================
+   IMPORTATION
+========================================== */
+
+.baya-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 260px;
+  padding: 30px 20px;
+
+  gap: 15px;
+
+  background: #f0fdfa;
+  border: 2px dashed #99cfc3;
+  border-radius: 20px;
+
+  cursor: pointer;
+  text-align: center;
+}
+
+.baya-upload strong {
+  color: var(--green);
+  font-size: 23px;
+}
+
+.baya-upload span {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.baya-upload input {
+  width: 100%;
+  max-width: 350px;
+  margin-top: 10px;
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+}
+
+.baya-big-icon {
+  display: block;
+  font-size: 45px;
+  line-height: 1.2;
+}
+
+/* ==========================================
+   FORMULAIRES
+========================================== */
+
+.baya-field {
+  display: block;
+  margin: 18px 0;
+}
+
+.baya-field span {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.baya-field input,
+.baya-field select,
+.baya-field textarea {
+  width: 100%;
+  min-height: 48px;
+
+  background: white;
+  color: var(--text);
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  padding: 12px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.baya-field textarea {
+  resize: vertical;
+}
+
+/* ==========================================
+   BOUTONS
+========================================== */
+
+.baya-primary,
+.baya-secondary,
+.baya-listen {
+  width: 100%;
+  min-height: 50px;
+
+  padding: 14px 18px;
+  margin: 7px 0;
+
+  border-radius: 11px;
+
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.baya-primary {
+  background: var(--green);
+  color: white;
+  border: 1px solid var(--green);
+}
+
+.baya-primary:hover {
+  background: var(--dark-green);
+}
+
+.baya-secondary {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.baya-secondary:hover {
+  background: var(--light-green);
+}
+
+.baya-listen {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.baya-listen:hover {
+  background: #bae6fd;
+}
+
+.baya-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.baya-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ==========================================
+   RESULTAT PRINCIPAL
+========================================== */
+
+.baya-success {
+  background: var(--light-green);
+  color: var(--dark-green);
+
+  text-align: center;
+
+  padding: 25px 18px;
+  margin: 20px 0;
+
+  border-radius: 18px;
+}
+
+.baya-information-panel > .baya-success:first-child {
+  margin-top: 0;
+}
+
+.baya-success h2 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.baya-success p {
+  line-height: 1.6;
+}
+
+.baya-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+  padding: 25px 15px;
+  margin: 20px 0;
+
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  border-radius: 20px;
+
+  text-align: center;
+}
+
+.baya-amount span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.baya-amount strong {
+  font-size: clamp(32px, 4vw, 52px);
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+
+.baya-amount small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==========================================
+   INFORMATIONS FINANCIERES
+========================================== */
+
+.baya-financial-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.baya-financial-box {
+  background: #ecfdf5;
+  border: 1px solid #d1fae5;
+  border-radius: 15px;
+  padding: 22px;
+
+  min-width: 0;
+}
+
+.baya-financial-box.remaining {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.baya-financial-box span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.baya-financial-box strong {
+  display: block;
+  font-size: 26px;
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+
+.baya-financial-box.remaining strong {
+  color: #b45309;
+}
+
+/* ==========================================
+   PROGRESSION DU PAIEMENT
+========================================== */
+
+.baya-progress-section {
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: 13px;
+  margin-bottom: 20px;
+}
+
+.baya-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.baya-progress-label span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.baya-progress-label strong {
+  color: var(--green);
+}
+
+.baya-progress-track {
+  height: 13px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.baya-progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* ==========================================
+   RESUME
+========================================== */
+
+.baya-summary {
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+
+  margin: 20px 0;
+}
+
+.baya-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+  padding: 17px 0;
+
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.baya-summary > div:last-child {
+  border-bottom: none;
+}
+
+.baya-summary span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.baya-summary strong {
+  color: #134e4a;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.baya-details {
+  background: #f8fafc;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.baya-details p {
+  color: #475569;
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+
+/* ==========================================
+   EXPLICATION FINANCIERE
+========================================== */
+
+.baya-insight {
+  background: #eff6ff;
+  color: #1e40af;
+
+  border: 1px solid #dbeafe;
+  border-radius: 15px;
+
+  padding: 20px;
+  margin: 20px 0;
+
+  line-height: 1.8;
+}
+
+.baya-insight strong {
+  font-size: 17px;
+}
+
+.baya-insight p {
+  margin: 10px 0 0;
+}
+
+/* ==========================================
+   ALERTES
+========================================== */
+
+.baya-warning {
+  background: #fffbeb;
+  color: #92400e;
+
+  border: 1px solid #fcd34d;
+  border-radius: 13px;
+
+  padding: 18px;
+  margin: 18px 0;
+
+  line-height: 1.7;
+}
+
+.baya-warning p {
+  margin: 10px 0;
+}
+
+.baya-review {
+  color: #92400e;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   VALIDATION DU PAIEMENT
+========================================== */
+
+.baya-payment-check {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.baya-payment-check h3 {
+  color: #134e4a;
+  margin-top: 0;
+}
+
+/* ==========================================
+   VALIDATION PROFESSIONNELLE
+========================================== */
+
+.baya-business {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+
+  padding: 20px;
+  margin: 20px 0;
+
+  text-align: center;
+}
+
+.baya-choice {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.baya-choice button {
+  flex: 1;
+
+  background: white;
+  color: #334155;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  padding: 13px;
+
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.baya-choice button.selected {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.baya-edit {
+  padding: 22px;
+  margin: 20px 0;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.baya-edit h3 {
+  color: #134e4a;
+  margin-top: 0;
+}
+
+.baya-confirm {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.baya-confirm h3 {
+  font-size: 19px;
+  color: #134e4a;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   CHARGEMENT
+========================================== */
+
+.baya-loading {
+  text-align: center;
+  color: var(--green);
+  padding: 25px;
+}
+
+.baya-loading p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.baya-spinner {
+  width: 45px;
+  height: 45px;
+
+  margin: 10px auto;
+
+  border: 5px solid #ccfbf1;
+  border-top-color: var(--green);
+  border-radius: 50%;
+
+  animation: baya-spin 1s linear infinite;
+}
+
+@keyframes baya-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   MODE DEVELOPPEUR
+========================================== */
+
+.baya-developer {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 40px;
+  padding-top: 20px;
+
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.baya-developer summary {
+  cursor: pointer;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.baya-dev-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.baya-dev-metrics > div {
+  background: #f0fdfa;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.baya-dev-metrics span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.baya-dev-metrics strong {
+  font-size: 25px;
+  color: var(--green);
+}
+
+.baya-developer pre {
+  background: #f1f5f9;
+  padding: 18px;
+  border-radius: 10px;
+
+  max-height: 400px;
+
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  font-size: 12px;
+  color: #334155;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.baya-footer {
+  text-align: center;
+  color: var(--muted);
+
+  font-size: 13px;
+
+  padding-top: 25px;
+  margin-top: 25px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ==========================================
+   ACCESSIBILITE
+========================================== */
+
+.baya-card button:focus-visible,
+.baya-card input:focus-visible,
+.baya-card select:focus-visible,
+.baya-card textarea:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .ocr-web-page {
+    padding: 20px;
+  }
+
+  .baya-card {
+    padding: 25px;
+  }
+
+  .baya-start-layout,
+  .baya-web-layout {
+    gap: 20px;
+  }
+
+}
+
+@media (max-width: 800px) {
+
+  .ocr-web-page {
+    padding: 10px;
+  }
+
+  .baya-card {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .baya-start-layout,
+  .baya-web-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .baya-document-panel {
+    position: static;
+  }
+
+  .baya-web-preview {
+    max-height: 450px;
+  }
+
+  .baya-dev-metrics {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .baya-card {
+    padding: 15px;
+  }
+
+  .baya-logo {
+    font-size: 26px;
+  }
+
+  .baya-brand-subtitle {
+    display: none;
+  }
+
+  .baya-language button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  .baya-page-title h1 {
+    font-size: 25px;
+  }
+
+  .baya-financial-grid,
+  .baya-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .baya-summary > div {
+    font-size: 14px;
+  }
+
+  .baya-amount strong {
+    font-size: 36px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .baya-spinner {
+    animation: none;
+  }
+
+  .baya-progress-fill {
+    transition: none;
+  }
+
+}

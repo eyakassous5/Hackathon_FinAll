@@ -1,0 +1,23 @@
+{
+    "financial_data": {
+        "document_type": "Invoice",
+        "document_number": "F001",
+        "supplier_name": "MERCERIE AMINA",
+        "transaction_date": "2026-12-05",
+        "transaction_type": "Income",
+        "category": "Ventes produits",
+        "amount": 135000.0,
+        "currency": "TND",
+        "amount_tnd": 135000.0,
+        "paid_amount_tnd": 135000.0,
+        "payment_status": "Paid",
+        "description": "Fournitures textiles",
+        "is_business_transaction": true,
+        "amount_source": "135000 DT",
+        "warnings": [
+            "Montant source non verifiable dans le texte OCR."
+        ]
+    },
+    "llm_time_seconds": 84.699,
+    "requires_user_confirmation": true
+}
