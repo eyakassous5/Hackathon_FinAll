@@ -1,6 +1,6 @@
 # Base de données RIZ9I (Supabase / PostgreSQL)
 
-## Mise en place sur Supabase (≈ 10 minutes)
+## Mise en place sur Supabase 
 
 1. Créer un projet gratuit sur https://supabase.com (noter le mot de passe de la base).
 2. Ouvrir **SQL Editor → New query**, puis coller et exécuter **dans cet ordre** :
