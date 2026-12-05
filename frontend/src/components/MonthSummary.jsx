@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
+import { useLang } from "../i18n.jsx";
 
 // Lecture à voix haute avec la synthèse vocale du navigateur
 function lire(texte, lang) {
@@ -11,10 +12,10 @@ function lire(texte, lang) {
   window.speechSynthesis.speak(voix);
 }
 
-// "Ton mois en bref" : 3 phrases générées par l'IA à partir des chiffres calculés.
-// `refresh` change à chaque rechargement du dashboard (ex. après une confirmation).
+// "Ton mois en bref" : 3 phrases générées par l'IA à partir des chiffres calculés,
+// dans la langue choisie pour le site. `refresh` change à chaque rechargement du dashboard.
 export default function MonthSummary({ userId, period, refresh }) {
-  const [lang, setLang] = useState("fr");
+  const { t, lang } = useLang();
   const [resume, setResume] = useState(null);
 
   useEffect(() => {
@@ -31,16 +32,12 @@ export default function MonthSummary({ userId, period, refresh }) {
   return (
     <div className="summary">
       <div className="summary-head">
-        <span>{lang === "ar" ? "شهرك في كلمتين" : "Ton mois en bref"}</span>
-        <div className="langs" role="group" aria-label="Langue du résumé">
-          <button type="button" aria-pressed={lang === "fr"} onClick={() => setLang("fr")}>Français</button>
-          <button type="button" aria-pressed={lang === "ar"} onClick={() => setLang("ar")}>تونسي</button>
-        </div>
+        <span>{t("sum.title")}</span>
       </div>
-      <p dir={lang === "ar" ? "rtl" : "ltr"}>{resume ?? "Je prépare ton résumé…"}</p>
+      <p>{resume ?? t("sum.loading")}</p>
       {resume && (
         <button type="button" className="listen" onClick={() => lire(resume, lang)}>
-          {lang === "ar" ? "اسمع" : "Écouter"}
+          {t("sum.listen")}
         </button>
       )}
     </div>

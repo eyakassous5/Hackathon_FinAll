@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api.js";
-import { dateFr, dt, LIBELLES } from "../format.js";
+import { useLang } from "../i18n.jsx";
 
-// Opérations enregistrées par la voix ou l'OCR, en attente de validation par Baya.
+// Opérations enregistrées par la voix ou l'OCR, en attente de validation par l'artisane.
 // Une fois confirmées, elles entrent dans les totaux du dashboard.
 export default function PendingPanel({ userId, onChange }) {
+  const { t, money, lib, dateFr, num } = useLang();
   const [rows, setRows] = useState(null);
   const [offline, setOffline] = useState(false);
   const [toutVoir, setToutVoir] = useState(false);
@@ -25,22 +26,22 @@ export default function PendingPanel({ userId, onChange }) {
 
   return (
     <div>
-      <h2>À confirmer{rows?.length ? ` (${rows.length})` : ""}</h2>
-      <p className="sub">Ce que l'application a compris. Vérifie avant que ça compte dans tes revenus.</p>
-      {offline && <p className="sub">Disponible quand le backend est relié à la base Supabase.</p>}
-      {rows && rows.length === 0 && <p className="sub">Tout est confirmé.</p>}
+      <h2>{t("pend.title")}{rows?.length ? ` (${num(rows.length)})` : ""}</h2>
+      <p className="sub">{t("pend.sub")}</p>
+      {offline && <p className="sub">{t("pend.offline")}</p>}
+      {rows && rows.length === 0 && <p className="sub">{t("pend.none")}</p>}
       <ul className="pending">
-        {rows?.slice(0, toutVoir ? rows.length : 4).map((t) => (
-          <li key={t.transaction_id}>
+        {rows?.slice(0, toutVoir ? rows.length : 4).map((x) => (
+          <li key={x.transaction_id}>
             <div>
-              <b className={t.transaction_type === "Income" ? "pos" : ""}>
-                {t.transaction_type === "Income" ? "+" : "−"}{dt(t.amount_tnd)}
+              <b className={x.transaction_type === "Income" ? "pos" : ""}>
+                {money(x.amount_tnd, x.transaction_type === "Income" ? "+" : "−")}
               </b>
-              <span>{t.category} · {dateFr(t.transaction_date)} · {LIBELLES[t.input_source]}</span>
+              <span>{lib(x.category)} · {dateFr(x.transaction_date)} · {lib(x.input_source)}</span>
             </div>
             <div className="acts">
-              <button type="button" className="ok" onClick={() => agir("confirm", t.transaction_id)}>Confirmer</button>
-              <button type="button" onClick={() => agir("reject", t.transaction_id)}>Refuser</button>
+              <button type="button" className="ok" onClick={() => agir("confirm", x.transaction_id)}>{t("pend.confirm")}</button>
+              <button type="button" onClick={() => agir("reject", x.transaction_id)}>{t("pend.reject")}</button>
             </div>
           </li>
         ))}
@@ -48,7 +49,7 @@ export default function PendingPanel({ userId, onChange }) {
       {rows && rows.length > 4 && (
         <div className="row">
           <button type="button" onClick={() => setToutVoir(!toutVoir)}>
-            {toutVoir ? "Réduire" : `Voir les ${rows.length - 4} autres`}
+            {toutVoir ? t("pend.less") : t("pend.more", { n: num(rows.length - 4) })}
           </button>
         </div>
       )}
