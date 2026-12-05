@@ -1,0 +1,260 @@
+{
+    "filename": "recu_001.jpg",
+    "language": "fr",
+    "raw_text": "151\nANNÉEIVSÀIV/COMÉDIEFRANÇAISE\nmo&\nOL QUARTIER ORE\nPEIITES LOGES.\nJauw177h\n0C07\n00\nM.La p. & Bacainsha\n735.\nJe foussigué, chargé, par procutations en Date du 28\nJanvier 1763, passe devan M°. Trutar & fons\nConfrere, Notaires au Chatelet de Paxis ; de la\nRctte ginale des deniers rovenans du loy dea petie\nLogea érablies à la Comé die Francaife, reconmoia avoir\nrecu de M.\nla fomme ep Cou trouce. Cing Lioren\npour le loyer e moe eadogeM0. lo\nann evnd Raug coresdar loy\npendan q177.\nA Paia ce epi a mil fepe ces\nfoixane-reyDMelle\nRoDa fiekelien fohe a Chastas\nNecu Goot uckare\nRecos be present Jide fus Guckory",
+    "lines": [
+        {
+            "text": "151",
+            "confidence": 0.9982,
+            "position": [
+                367,
+                6,
+                404,
+                30
+            ]
+        },
+        {
+            "text": "ANNÉEIVSÀIV/COMÉDIEFRANÇAISE",
+            "confidence": 0.7686,
+            "position": [
+                23,
+                32,
+                351,
+                55
+            ]
+        },
+        {
+            "text": "mo&",
+            "confidence": 0.3997,
+            "position": [
+                21,
+                60,
+                118,
+                79
+            ]
+        },
+        {
+            "text": "OL QUARTIER ORE",
+            "confidence": 0.8203,
+            "position": [
+                6,
+                74,
+                110,
+                88
+            ]
+        },
+        {
+            "text": "PEIITES LOGES.",
+            "confidence": 0.9055,
+            "position": [
+                158,
+                73,
+                322,
+                100
+            ]
+        },
+        {
+            "text": "Jauw177h",
+            "confidence": 0.7029,
+            "position": [
+                16,
+                82,
+                112,
+                104
+            ]
+        },
+        {
+            "text": "0C07",
+            "confidence": 0.5915,
+            "position": [
+                79,
+                112,
+                125,
+                138
+            ]
+        },
+        {
+            "text": "00",
+            "confidence": 0.3471,
+            "position": [
+                153,
+                120,
+                176,
+                135
+            ]
+        },
+        {
+            "text": "M.La p. & Bacainsha",
+            "confidence": 0.6088,
+            "position": [
+                55,
+                127,
+                280,
+                170
+            ]
+        },
+        {
+            "text": "735.",
+            "confidence": 0.9134,
+            "position": [
+                321,
+                131,
+                372,
+                161
+            ]
+        },
+        {
+            "text": "Je foussigué, chargé, par procutations en Date du 28",
+            "confidence": 0.8721,
+            "position": [
+                64,
+                196,
+                355,
+                219
+            ]
+        },
+        {
+            "text": "Janvier 1763, passe devan M°. Trutar & fons",
+            "confidence": 0.8284,
+            "position": [
+                48,
+                216,
+                354,
+                236
+            ]
+        },
+        {
+            "text": "Confrere, Notaires au Chatelet de Paxis ; de la",
+            "confidence": 0.8201,
+            "position": [
+                47,
+                234,
+                354,
+                254
+            ]
+        },
+        {
+            "text": "Rctte ginale des deniers rovenans du loy dea petie",
+            "confidence": 0.5501,
+            "position": [
+                48,
+                250,
+                356,
+                270
+            ]
+        },
+        {
+            "text": "Logea érablies à la Comé die Francaife, reconmoia avoir",
+            "confidence": 0.8056,
+            "position": [
+                47,
+                268,
+                356,
+                288
+            ]
+        },
+        {
+            "text": "recu de M.",
+            "confidence": 0.9641,
+            "position": [
+                46,
+                282,
+                122,
+                305
+            ]
+        },
+        {
+            "text": "la fomme ep Cou trouce. Cing Lioren",
+            "confidence": 0.7099,
+            "position": [
+                48,
+                293,
+                319,
+                323
+            ]
+        },
+        {
+            "text": "pour le loyer e moe eadogeM0. lo",
+            "confidence": 0.6059,
+            "position": [
+                44,
+                314,
+                407,
+                342
+            ]
+        },
+        {
+            "text": "ann evnd Raug coresdar loy",
+            "confidence": 0.5357,
+            "position": [
+                47,
+                332,
+                258,
+                358
+            ]
+        },
+        {
+            "text": "pendan q177.",
+            "confidence": 0.5996,
+            "position": [
+                47,
+                348,
+                351,
+                376
+            ]
+        },
+        {
+            "text": "A Paia ce epi a mil fepe ces",
+            "confidence": 0.5822,
+            "position": [
+                61,
+                369,
+                360,
+                392
+            ]
+        },
+        {
+            "text": "foixane-reyDMelle",
+            "confidence": 0.5858,
+            "position": [
+                44,
+                382,
+                279,
+                422
+            ]
+        },
+        {
+            "text": "RoDa fiekelien fohe a Chastas",
+            "confidence": 0.4757,
+            "position": [
+                16,
+                435,
+                284,
+                469
+            ]
+        },
+        {
+            "text": "Necu Goot uckare",
+            "confidence": 0.668,
+            "position": [
+                82,
+                460,
+                321,
+                509
+            ]
+        },
+        {
+            "text": "Recos be present Jide fus Guckory",
+            "confidence": 0.7016,
+            "position": [
+                35,
+                493,
+                368,
+                540
+            ]
+        }
+    ],
+    "number_of_lines": 25,
+    "average_confidence": 0.6944,
+    "processing_time_seconds": 17.754
+}

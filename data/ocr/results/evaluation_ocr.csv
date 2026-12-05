@@ -1,0 +1,6 @@
+﻿filename;document_type;language;lines;confidence_percent;time_seconds;status;error
+facture_001.jpg;printed;fr;24;99.5;19.761;success;
+facture_002.jpg;printed;fr;41;77.4;29.66;success;
+ticket_001.jpg;receipts;fr;18;94.92;13.159;success;
+recu_001.jpg;handwritten;fr;25;69.44;17.754;success;
+arabe_001.jpg;arabic;ar;0;;;error;No models are available for the language 'ar' and OCR version 'PP-OCRv5'.
