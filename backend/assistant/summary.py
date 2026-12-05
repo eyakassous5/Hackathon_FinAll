@@ -6,6 +6,8 @@ Principe (pour éviter que l'IA invente des chiffres) :
 3. Sans LLM (pas de clé, pas d'internet), un modèle de phrases prend le relais :
    le résumé s'affiche toujours.
 """
+import re
+
 from backend.assistant.llm import ask_llm
 from backend.dashboard import data, kpis
 
@@ -106,31 +108,92 @@ def template(f: dict, lang: str) -> str:
     return " ".join(s)
 
 
-PROMPT = """Tu écris le résumé financier qu'une artisane tunisienne entend en ouvrant son application.
-Écris EXACTEMENT 3 phrases courtes, en tutoyant, sans markdown ni liste :
+PROMPT_FR = """Tu écris le résumé financier qu'une artisane tunisienne entend en ouvrant son application.
+Écris EXACTEMENT 3 phrases courtes, en français simple, en tutoyant, sans markdown ni liste :
 1) ce qu'elle a gagné, dépensé et ce qu'il lui reste ;
 2) le point principal à surveiller ;
 3) un conseil concret et réaliste.
-Utilise UNIQUEMENT les chiffres des FAITS ci-dessous, arrondis, avec « DT ». N'invente aucun chiffre.
+Recopie les montants EXACTEMENT comme dans les FAITS, suivis de « DT ». N'invente aucun montant.
 Ne promets jamais de crédit.
-Langue : {langue}
 Période : {periode}
 FAITS : {faits}"""
+
+PROMPT_AR = """Tu écris le résumé financier qu'une artisane tunisienne entend en ouvrant son application.
+Écris EXACTEMENT 3 phrases courtes en dialecte tunisien (derja), en tutoyant, sans markdown ni liste :
+1) ce qu'elle a gagné, dépensé et ce qu'il lui reste ;
+2) le point principal à surveiller ;
+3) un conseil concret et réaliste.
+
+RÈGLES D'ÉCRITURE OBLIGATOIRES :
+- Uniquement l'alphabet arabe. AUCUNE lettre latine (pas de « DT », pas de mot français).
+- Interdit d'écrire en arabizi (comme « 3andek », « 7aja », « kberti ») : écris عندك، حاجة، كبرت.
+- Montants en chiffres, recopiés EXACTEMENT comme dans les FAITS, suivis du mot « دينار ».
+- N'invente aucun montant. Ne promets jamais de crédit.
+Exemple de style : « في نوفمبر دخلت 5650 دينار وصرفت 3728 دينار، يعني بقالك 1922 دينار. »
+
+Période : {periode}
+FAITS : {faits}"""
+
+RAPPEL = ("ATTENTION : ta réponse précédente ne respectait pas les règles "
+          "(lettres latines, ou montant absent des FAITS). Réécris-la en respectant strictement les règles.")
+
+_ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def _numbers(text: str) -> list[int]:
+    """Tous les nombres d'un texte : « 42 345 », « 42345 » ou « ٤٢٣٤٥ » -> 42345."""
+    text = text.translate(_ARABIC_DIGITS)
+    found = re.findall(r"\d+(?:[ \u00a0\u202f.,]\d{3})*", text)
+    return [int(re.sub(r"\D", "", n)) for n in found]
+
+
+def isolate_numbers(text: str) -> str:
+    """Dans un texte arabe, garde chaque nombre lisible de gauche à droite (« 26 531 » et non « 531 26 »)."""
+    if not re.search(r"[\u0600-\u06FF]", text):
+        return text
+    return re.sub(r"\d+(?:[ \u00a0\u202f.,]\d{3})*(?:\s?[%٪])?",
+                  lambda m: "\u2066" + m.group(0).replace(" ", "\u00a0") + "\u2069", text)
+
+
+def is_valid(text: str, f: dict, lang: str) -> bool:
+    """Garde-fou : refuse un résumé en lettres latines (arabe) ou avec un montant inventé."""
+    if not text:
+        return False
+    if lang == "ar" and re.search(r"[A-Za-z]", text):
+        return False
+    allowed = {abs(int(v)) for v in f.values() if isinstance(v, (int, float))}
+    allowed.add(int(f["periode"][:4]) if f["periode"] != "all" else 0)
+    for n in _numbers(text):
+        # Petits nombres (pourcentages, nombre d'opérations) : acceptés.
+        # Grands nombres (montants) : doivent exister dans les faits, à 1 dinar près.
+        if n > 100 and not any(abs(n - a) <= 1 for a in allowed):
+            return False
+    return True
 
 
 def month_summary(user_id: str, period: str, lang: str) -> tuple[str, str]:
     """Renvoie (texte, source) avec source = "llm" ou "secours"."""
     f = facts(user_id, period)
     key = (user_id, period, lang, tuple(sorted(f.items())))
-    if key in _cache:  # même faits -> même résumé, sans rappeler le LLM
+    if key in _cache:  # mêmes faits -> même résumé, sans rappeler le LLM
         return _cache[key], "llm"
 
-    langue = ("français simple" if lang == "fr"
-              else "tunisien (derja) écrit en lettres arabes, mots simples du quotidien")
+    # En arabe, on donne directement le nom arabe de la catégorie, pour éviter le mélange de langues
+    faits = dict(f)
+    if lang == "ar" and faits["plus_grosse_depense"]:
+        faits["plus_grosse_depense"] = CAT_AR.get(faits["plus_grosse_depense"], faits["plus_grosse_depense"])
+    prompt = (PROMPT_AR if lang == "ar" else PROMPT_FR).format(periode=_label(period, lang), faits=faits)
+
     try:
-        text = ask_llm([{"role": "user", "content": PROMPT.format(
-            langue=langue, periode=_label(period, "fr"), faits=f)}])
-        _cache[key] = text
-        return text, "llm"
+        messages = [{"role": "user", "content": prompt}]
+        for _ in range(2):  # un essai + une seconde chance si la réponse ne passe pas la vérification
+            text = ask_llm(messages)
+            if is_valid(text, f, lang):
+                text = isolate_numbers(text)
+                _cache[key] = text
+                return text, "llm"
+            print(f"[LLM] Résumé refusé par la vérification ({lang}) : {text[:120]}")
+            messages = [{"role": "user", "content": prompt + "\n\n" + RAPPEL}]
     except Exception:  # pas de clé, pas de réseau, réponse inattendue : on ne bloque jamais l'écran
-        return template(f, lang), "secours"
+        pass
+    return template(f, lang), "secours"

@@ -23,10 +23,10 @@ export const api = {
   resume: (userId, period = "all", lang = "fr") =>
     request(`/assistant/resume/${userId}?period=${encodeURIComponent(period)}&lang=${lang}`),
 
-  ask: (userId, question, historique) =>
+  ask: (userId, question, historique, lang = "fr") =>
     request("/assistant/ask", {
       method: "POST",
-      body: JSON.stringify({ user_id: String(userId), question, historique }),
+      body: JSON.stringify({ user_id: String(userId), question, historique, lang }),
     }),
 
   pending: (userId) => request(`/transactions/user/${userId}?status=Pending&limit=20`),

@@ -16,11 +16,16 @@ les tableaux déjà calculés (par mois, par catégorie, commandes) plutôt que 
 toi-même les transactions.
 - Réponds en 2 à 5 phrases courtes, avec des mots simples et des montants arrondis au \
 dinar (ex. 1 250 DT). Pas de tableau, pas de markdown.
-- Réponds dans la langue de la question : français, ou tunisien (derja) en lettres \
-arabes si la question est écrite ainsi.
+- Réponds dans la langue de la question : français, ou tunisien (derja) si la question est \
+en arabe. En arabe : UNIQUEMENT l'alphabet arabe, jamais d'arabizi (« 3andek », « 7aja ») ni \
+de mots français, et le mot « دينار » au lieu de « DT ».
+- Recopie les montants exactement comme dans les DONNÉES, sans les modifier.
 - Tu peux donner un conseil pratique, mais jamais promettre un crédit ni décider à la \
 place d'une banque.
 - Le « solde net enregistré » n'est ni un bénéfice comptable audité ni un solde bancaire."""
+
+
+DETAIL_MAX = 25  # nombre de transactions détaillées envoyées à l'IA
 
 
 def _pct(x: float) -> str:
@@ -80,8 +85,13 @@ def build_context(user_id: str) -> str:
             f"{v['besoin_financement']:.2f};{v['statut']}"
         )
 
-    out += ["", "TRANSACTIONS DÉTAILLÉES", "ID;Date;Type;Catégorie;Montant;Saisie;Confirmée;Justificatif;Paiement"]
-    for t in rows:
+    # Seulement les transactions les plus récentes : les totaux ci-dessus suffisent pour
+    # presque toutes les questions, et un texte plus court respecte les limites du plan
+    # gratuit de l'IA (volume de texte par minute).
+    recent = sorted(rows, key=lambda t: t["TransactionDate"], reverse=True)[:DETAIL_MAX]
+    out += ["", f"{len(recent)} TRANSACTIONS LES PLUS RÉCENTES (sur {len(rows)} au total)",
+            "ID;Date;Type;Catégorie;Montant;Saisie;Confirmée;Justificatif;Paiement"]
+    for t in recent:
         v = kpis.transaction_view(t)
         out.append(
             f"{v['id']};{v['date']};{'Revenu' if v['type'] == 'Income' else 'Dépense'};"

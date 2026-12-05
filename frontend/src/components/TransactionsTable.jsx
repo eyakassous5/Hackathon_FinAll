@@ -1,46 +1,45 @@
 import { useState } from "react";
-import { dateFr, dt, LIBELLES, moisLong } from "../format.js";
+import { useLang } from "../i18n.jsx";
 
-const FILTRES = [["all", "Toutes"], ["Income", "Revenus"], ["Expense", "Dépenses"], ["pending", "À confirmer"]];
+const CLES_FILTRES = ["all", "Income", "Expense", "pending"];
 
 export default function TransactionsTable({ rows, period }) {
+  const { t, money, lib, dateFr, num, moisLong } = useLang();
   const [filtre, setFiltre] = useState("all");
-  const visibles = rows.filter((t) =>
-    filtre === "all" ? true : filtre === "pending" ? !t.confirmee : t.type === filtre
+  const libellesFiltres = t("tx.f");
+  const h = t("tx.h");
+  const visibles = rows.filter((x) =>
+    filtre === "all" ? true : filtre === "pending" ? !x.confirmee : x.type === filtre
   );
   return (
     <div>
-      <h2>Transactions</h2>
+      <h2>{t("tx.title")}</h2>
       <p className="sub">
-        {visibles.length} transaction{visibles.length > 1 ? "s" : ""} ·{" "}
-        {period === "all" ? "toute la période" : moisLong(period)}
+        {t("tx.count", { n: num(visibles.length), p: period === "all" ? t("app.periodAll") : moisLong(period) })}
       </p>
       <div className="filters">
-        {FILTRES.map(([key, label]) => (
+        {CLES_FILTRES.map((key, i) => (
           <button key={key} type="button" aria-pressed={filtre === key} onClick={() => setFiltre(key)}>
-            {label}
+            {libellesFiltres[i]}
           </button>
         ))}
       </div>
       <div className="scroll tbox">
         <table>
           <thead>
-            <tr>
-              <th>Date</th><th>Catégorie</th><th className="n">Montant</th>
-              <th>Saisie</th><th>Justificatif</th><th>Paiement</th>
-            </tr>
+            <tr>{h.map((label, i) => <th key={label} className={i === 2 ? "n" : ""}>{label}</th>)}</tr>
           </thead>
           <tbody>
-            {visibles.map((t) => (
-              <tr key={t.id}>
-                <td>{dateFr(t.date)}</td>
-                <td>{t.categorie}{!t.confirmee && <span className="pill warn"> à confirmer</span>}</td>
-                <td className={`n ${t.type === "Income" ? "pos" : ""}`}>
-                  {t.type === "Income" ? "+" : "−"}{dt(t.montant)}
+            {visibles.map((x) => (
+              <tr key={x.id}>
+                <td>{dateFr(x.date)}</td>
+                <td>{lib(x.categorie)}{!x.confirmee && <span className="pill warn"> {t("tx.pending")}</span>}</td>
+                <td className={`n ${x.type === "Income" ? "pos" : ""}`}>
+                  {money(x.montant, x.type === "Income" ? "+" : "−")}
                 </td>
-                <td>{LIBELLES[t.saisie] || t.saisie}</td>
-                <td>{t.justificatif ? "Oui" : "—"}</td>
-                <td>{LIBELLES[t.paiement] || t.paiement}</td>
+                <td>{lib(x.saisie)}</td>
+                <td>{x.justificatif ? t("tx.yes") : "—"}</td>
+                <td>{lib(x.paiement)}</td>
               </tr>
             ))}
           </tbody>

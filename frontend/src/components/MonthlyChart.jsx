@@ -1,11 +1,13 @@
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { dt, moisCourt, moisLong } from "../format.js";
+import { useLang } from "../i18n.jsx";
 
 const REVENU = "#e6f5c8";
 const DEPENSE = "#7fb3a3";
 
 // Colonnes revenus / dépenses par mois. Cliquer sur un mois le sélectionne.
+// Le graphique reste de gauche à droite (janvier -> novembre) même en arabe : le temps se lit ainsi.
 export default function MonthlyChart({ months, selected, onSelect }) {
+  const { t, money, moisCourt, moisLong } = useLang();
   const data = months.map((m) => ({
     mois: m.mois,
     revenus: m.revenus_confirmes,
@@ -16,10 +18,10 @@ export default function MonthlyChart({ months, selected, onSelect }) {
   return (
     <>
       <div className="legend">
-        <span style={{ "--c": REVENU }}>Revenus confirmés</span>
-        <span style={{ "--c": DEPENSE }}>Dépenses confirmées</span>
+        <span style={{ "--c": REVENU }}>{t("chart.revenus")}</span>
+        <span style={{ "--c": DEPENSE }}>{t("chart.depenses")}</span>
       </div>
-      <div className="chart">
+      <div className="chart" dir="ltr">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -34,7 +36,7 @@ export default function MonthlyChart({ months, selected, onSelect }) {
               axisLine={false} tickLine={false} width={40} />
             <Tooltip
               cursor={{ fill: "#ffffff14" }}
-              formatter={(v, name) => [dt(v), name === "revenus" ? "Revenus" : "Dépenses"]}
+              formatter={(v, name) => [money(v), name === "revenus" ? t("chart.tipRevenus") : t("chart.tipDepenses")]}
               labelFormatter={moisLong}
             />
             <Bar dataKey="revenus" radius={[3, 3, 0, 0]} maxBarSize={20}>

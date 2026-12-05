@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from backend.assistant.context import build_context, system_prompt
 from backend.assistant.llm import LLMNotConfigured, ask_llm
-from backend.assistant.summary import facts, month_summary
+from backend.assistant.summary import facts, isolate_numbers, month_summary
 from backend.dashboard import data, kpis
 
 router = APIRouter(prefix="/assistant", tags=["ASSISTANT"])
@@ -30,6 +30,7 @@ class AskRequest(BaseModel):
     user_id: str = "CL001"
     question: str = Field(min_length=1, max_length=500)
     historique: list[Turn] = Field(default_factory=list, max_length=6)
+    lang: str = Field("fr", pattern="^(fr|ar)$")  # langue du site, pour la réponse de secours
 
 
 class AskResponse(BaseModel):
@@ -47,9 +48,19 @@ def suggestions():
     return {"suggestions": SUGGESTIONS}
 
 
-def _fallback(user_id: str) -> str:
+def _fallback(user_id: str, lang: str = "fr") -> str:
     """Réponse de secours si le LLM est indisponible (pas de clé, pas d'internet)."""
     k = kpis.summary(data.transactions(user_id))
+
+    if lang == "ar":
+        def dinar(x: float) -> str:
+            return "\u2066" + f"{x:,.0f}".replace(",", "\u00a0") + "\u2069\u00a0دينار"
+
+        return (
+            "المساعد مش متوفّر توّا. هاذي أرقامك المهمة على كامل العام: "
+            f"{dinar(k['revenus_confirmes'])} مداخيل مؤكّدة، {dinar(k['depenses_confirmees'])} مصاريف، "
+            f"والصافي {dinar(k['solde_net'])} (هامش \u2066{round(k['marge_nette'] * 100)}\u00a0%\u2069)."
+        )
 
     def dt(x: float) -> str:
         return f"{x:,.0f}".replace(",", " ") + " DT"
@@ -80,9 +91,9 @@ def ask(req: AskRequest):
     messages.append({"role": "user", "content": req.question})
 
     try:
-        return AskResponse(reponse=ask_llm(messages), source="llm")
+        return AskResponse(reponse=isolate_numbers(ask_llm(messages)), source="llm")
     except (LLMNotConfigured, httpx.HTTPError, KeyError, IndexError):
-        return AskResponse(reponse=_fallback(req.user_id), source="secours")
+        return AskResponse(reponse=_fallback(req.user_id, req.lang), source="secours")
 
 
 class SummaryResponse(BaseModel):

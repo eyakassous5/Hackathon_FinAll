@@ -16,7 +16,7 @@ npm run dev        # http://localhost:5173
 ## Organisation
 
 - `src/api.js` : tous les appels au backend (adresse réglable dans `.env` : `VITE_API_URL`)
-- `src/format.js` : mise en forme des montants (DT), pourcentages et dates
+- `src/i18n.jsx` : **toutes les traductions français / arabe**, le sens de lecture (droite à gauche en arabe) et la mise en forme des montants, pourcentages et dates. Pour ajouter un texte : une clé dans `fr` et dans `ar`, puis `t("ma.cle")` dans le composant.
 - `src/pages/Dashboard.jsx` : la page, qui assemble les composants
 - `src/components/` : un fichier par bloc de l'écran
   - `MonthSummary` : « Ton mois en bref », 3 phrases de l'IA en français ou en tunisien, lues à voix haute
