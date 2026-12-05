@@ -1,0 +1,13 @@
+@echo off
+REM Lance le backend (port 8000) et le frontend (port 5173) de RIZ9I, puis ouvre le navigateur.
+REM Double-cliquer sur ce fichier depuis l'explorateur Windows.
+REM Pour tout arreter : fermer les deux fenetres noires "RIZ9I Backend" et "RIZ9I Frontend".
+
+cd /d "%~dp0"
+
+start "RIZ9I Backend" cmd /k "python -m uvicorn backend.main:app --reload"
+start "RIZ9I Frontend" cmd /k "cd /d "%~dp0frontend" && npm run dev"
+
+echo Demarrage en cours... le navigateur va s'ouvrir dans 10 secondes.
+timeout /t 10 /nobreak >nul
+start http://localhost:5173

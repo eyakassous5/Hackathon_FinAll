@@ -1,0 +1,7 @@
+OrderCostID,OrderID,CostDescription,EstimatedCostTND,ActualCostTND,OwnContributionTND
+OC-ORD001,ORD001,Matières + production,704.5,722.02,150.19
+OC-ORD002,ORD002,Matières + production,1703.92,1729.92,319.11
+OC-ORD003,ORD003,Matières + production,1273.77,1331.94,274.43
+OC-ORD004,ORD004,Matières + production,1613.69,1643.46,379.54
+OC-ORD005,ORD005,Matières + production,2400.63,,436.57
+OC-ORD006,ORD006,Matières + production,1056.97,,149.45

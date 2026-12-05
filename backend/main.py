@@ -4,6 +4,9 @@ from fastapi.middleware.cors import CORSMiddleware
 # Importation des modules
 from backend.voice.router import router as voice_router
 from backend.ocr.router import router as ocr_router
+from backend.dashboard.router import router as dashboard_router
+from backend.assistant.router import router as assistant_router
+from backend.transactions.router import router as transactions_router
 
 
 # Creation de l'application
@@ -23,9 +26,12 @@ app.add_middleware(
 )
 
 
-# Integration des deux modules
+# Integration des modules
 app.include_router(voice_router)
 app.include_router(ocr_router)
+app.include_router(dashboard_router)
+app.include_router(assistant_router)
+app.include_router(transactions_router)
 
 
 # Page principale

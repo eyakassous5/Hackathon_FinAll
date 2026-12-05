@@ -1,0 +1,7 @@
+CustomerID,CustomerName,CustomerType
+CUS001,Client particulier 01,Particulier
+CUS002,Boutique artisanale,Revendeur
+CUS003,Société événementielle,Entreprise
+CUS004,Client particulier 02,Particulier
+CUS005,Concept Store Tunis,Revendeur
+CUS006,Client particulier 03,Particulier
