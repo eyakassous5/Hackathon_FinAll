@@ -1,0 +1,8 @@
+{
+    "filename": "ticket_001.jpg",
+    "model": "mobile",
+    "confidence_percent": 93.36,
+    "number_of_lines": 19,
+    "time_seconds": 5.06,
+    "raw_text": "* FACTURE\nTABLE N\n*\n172\nTime In: 26-07 09:35\n\n1 P.D Berbere\n18,500\n1 P.D Matin-Sale\n19,500\nTotal\n38,000\nEspèces\n38,000\nDIMANCHE 26- 7-2020 9:24:15\nMED SAAD\nCOMMANDE N°: 10019\nMERCI DE\nVOTRE VISITE"
+}

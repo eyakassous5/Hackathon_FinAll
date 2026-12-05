@@ -1,0 +1,8 @@
+{
+    "filename": "facture_001.jpg",
+    "model": "mobile",
+    "confidence_percent": 99.85,
+    "number_of_lines": 24,
+    "time_seconds": 8.766,
+    "raw_text": "MERCERIE AMINA\nFournitures textiles — Nabeul, Tunisie\nFACTURE N° F001\nDate : 05/12/2026\nClient : Atelier Baya\nProduit\nQté\nTotal DT\nTissu coton\n5\n100.000\nBobines de fil\n5\n25.000\nEmballages\n10\n10.000\nTOTAL TTC\n135.000 DT\nMode de paiement\nEspèces\nStatut\nPayée\nDOCUMENT FICTIF — TEST RIZ9I"
+}

@@ -1,0 +1,730 @@
+{
+    "filename": "facture_005_gray.png",
+    "language": "fr",
+    "raw_text": "FACTURE\nDATE\n1/4/2021\nGENATRAD\nFACTUREN° 001\nNom de la société: SPEEDY\nMF: 1135339 D/A/M/00\nQantité\nDésignation\nPrix Unitaire HT\nTotal HT\n32\nRame papier extra blanc\n9.250\n296.000\n100\nIntercalaire\n0.098\n9.800\n6\nMarqueur\n2.850\n17.100\n3\nStylo de caisse\n9.500\n28.500\n500\nEnvolpe 11/22\n0.089\n44.500\n500\nEnvolpe A5\n0.155\n77.500\n500\nEnvolpe A4\n0.335\n167.500\n100\nChemise cartoné LUX\n0.230\n23.000\n40\nCharge à Graphe\n0.900\n36.000\n20\nTrombone\n0.935\n18.700\n2\nCalculatrice Sharp\n32.500\n65.000\n5\nStylo Gel noir\n2.230\n11.150\n15\nStick note\n2.200\n33.000\nSOUS-TOTAL\n827.750\nT.V.A 19%\n157.273\nTimbre Fiscal\n0.600\nTOTAL\n985.623\nArrêté la présente facture à la somme de: Neuf quatre vingt cing dinars ;623millimes",
+    "lines": [
+        {
+            "text": "FACTURE",
+            "confidence": 0.9951,
+            "position": [
+                274,
+                24,
+                374,
+                39
+            ]
+        },
+        {
+            "text": "DATE",
+            "confidence": 0.9997,
+            "position": [
+                221,
+                54,
+                254,
+                72
+            ]
+        },
+        {
+            "text": "1/4/2021",
+            "confidence": 0.9999,
+            "position": [
+                365,
+                51,
+                427,
+                68
+            ]
+        },
+        {
+            "text": "GENATRAD",
+            "confidence": 0.9587,
+            "position": [
+                13,
+                78,
+                199,
+                105
+            ]
+        },
+        {
+            "text": "FACTUREN° 001",
+            "confidence": 0.9891,
+            "position": [
+                316,
+                71,
+                424,
+                84
+            ]
+        },
+        {
+            "text": "Nom de la société: SPEEDY",
+            "confidence": 0.9809,
+            "position": [
+                5,
+                115,
+                141,
+                130
+            ]
+        },
+        {
+            "text": "MF: 1135339 D/A/M/00",
+            "confidence": 0.9981,
+            "position": [
+                7,
+                133,
+                112,
+                143
+            ]
+        },
+        {
+            "text": "Qantité",
+            "confidence": 0.993,
+            "position": [
+                14,
+                153,
+                55,
+                170
+            ]
+        },
+        {
+            "text": "Désignation",
+            "confidence": 0.9975,
+            "position": [
+                114,
+                158,
+                174,
+                168
+            ]
+        },
+        {
+            "text": "Prix Unitaire HT",
+            "confidence": 0.9848,
+            "position": [
+                227,
+                158,
+                308,
+                168
+            ]
+        },
+        {
+            "text": "Total HT",
+            "confidence": 0.9997,
+            "position": [
+                349,
+                158,
+                392,
+                168
+            ]
+        },
+        {
+            "text": "32",
+            "confidence": 1.0,
+            "position": [
+                27,
+                170,
+                43,
+                182
+            ]
+        },
+        {
+            "text": "Rame papier extra blanc",
+            "confidence": 0.9956,
+            "position": [
+                85,
+                172,
+                202,
+                182
+            ]
+        },
+        {
+            "text": "9.250",
+            "confidence": 0.9997,
+            "position": [
+                253,
+                171,
+                283,
+                182
+            ]
+        },
+        {
+            "text": "296.000",
+            "confidence": 0.9968,
+            "position": [
+                350,
+                171,
+                391,
+                182
+            ]
+        },
+        {
+            "text": "100",
+            "confidence": 1.0,
+            "position": [
+                25,
+                183,
+                45,
+                195
+            ]
+        },
+        {
+            "text": "Intercalaire",
+            "confidence": 0.9998,
+            "position": [
+                117,
+                184,
+                171,
+                194
+            ]
+        },
+        {
+            "text": "0.098",
+            "confidence": 0.9999,
+            "position": [
+                253,
+                184,
+                283,
+                194
+            ]
+        },
+        {
+            "text": "9.800",
+            "confidence": 0.9999,
+            "position": [
+                355,
+                184,
+                385,
+                195
+            ]
+        },
+        {
+            "text": "6",
+            "confidence": 0.9999,
+            "position": [
+                30,
+                197,
+                39,
+                207
+            ]
+        },
+        {
+            "text": "Marqueur",
+            "confidence": 0.9958,
+            "position": [
+                120,
+                197,
+                167,
+                207
+            ]
+        },
+        {
+            "text": "2.850",
+            "confidence": 0.9989,
+            "position": [
+                253,
+                196,
+                282,
+                207
+            ]
+        },
+        {
+            "text": "17.100",
+            "confidence": 0.9999,
+            "position": [
+                353,
+                196,
+                388,
+                207
+            ]
+        },
+        {
+            "text": "3",
+            "confidence": 1.0,
+            "position": [
+                30,
+                211,
+                40,
+                221
+            ]
+        },
+        {
+            "text": "Stylo de caisse",
+            "confidence": 0.9857,
+            "position": [
+                108,
+                211,
+                180,
+                221
+            ]
+        },
+        {
+            "text": "9.500",
+            "confidence": 0.9945,
+            "position": [
+                253,
+                210,
+                283,
+                221
+            ]
+        },
+        {
+            "text": "28.500",
+            "confidence": 0.999,
+            "position": [
+                352,
+                210,
+                388,
+                221
+            ]
+        },
+        {
+            "text": "500",
+            "confidence": 1.0,
+            "position": [
+                24,
+                222,
+                45,
+                234
+            ]
+        },
+        {
+            "text": "Envolpe 11/22",
+            "confidence": 0.998,
+            "position": [
+                109,
+                223,
+                178,
+                234
+            ]
+        },
+        {
+            "text": "0.089",
+            "confidence": 1.0,
+            "position": [
+                254,
+                223,
+                283,
+                234
+            ]
+        },
+        {
+            "text": "44.500",
+            "confidence": 0.9999,
+            "position": [
+                352,
+                223,
+                388,
+                234
+            ]
+        },
+        {
+            "text": "500",
+            "confidence": 1.0,
+            "position": [
+                24,
+                235,
+                45,
+                247
+            ]
+        },
+        {
+            "text": "Envolpe A5",
+            "confidence": 0.9994,
+            "position": [
+                116,
+                236,
+                171,
+                246
+            ]
+        },
+        {
+            "text": "0.155",
+            "confidence": 0.9999,
+            "position": [
+                253,
+                234,
+                283,
+                248
+            ]
+        },
+        {
+            "text": "77.500",
+            "confidence": 1.0,
+            "position": [
+                352,
+                234,
+                389,
+                248
+            ]
+        },
+        {
+            "text": "500",
+            "confidence": 1.0,
+            "position": [
+                24,
+                248,
+                45,
+                259
+            ]
+        },
+        {
+            "text": "Envolpe A4",
+            "confidence": 0.9834,
+            "position": [
+                116,
+                248,
+                171,
+                259
+            ]
+        },
+        {
+            "text": "0.335",
+            "confidence": 1.0,
+            "position": [
+                254,
+                248,
+                283,
+                259
+            ]
+        },
+        {
+            "text": "167.500",
+            "confidence": 0.9996,
+            "position": [
+                351,
+                248,
+                391,
+                259
+            ]
+        },
+        {
+            "text": "100",
+            "confidence": 1.0,
+            "position": [
+                25,
+                260,
+                45,
+                273
+            ]
+        },
+        {
+            "text": "Chemise cartoné LUX",
+            "confidence": 0.9665,
+            "position": [
+                91,
+                261,
+                196,
+                272
+            ]
+        },
+        {
+            "text": "0.230",
+            "confidence": 0.9997,
+            "position": [
+                253,
+                259,
+                284,
+                274
+            ]
+        },
+        {
+            "text": "23.000",
+            "confidence": 0.9998,
+            "position": [
+                352,
+                259,
+                389,
+                274
+            ]
+        },
+        {
+            "text": "40",
+            "confidence": 1.0,
+            "position": [
+                27,
+                274,
+                42,
+                286
+            ]
+        },
+        {
+            "text": "Charge à Graphe",
+            "confidence": 0.9985,
+            "position": [
+                102,
+                275,
+                185,
+                285
+            ]
+        },
+        {
+            "text": "0.900",
+            "confidence": 0.9999,
+            "position": [
+                254,
+                274,
+                282,
+                285
+            ]
+        },
+        {
+            "text": "36.000",
+            "confidence": 0.9999,
+            "position": [
+                352,
+                274,
+                388,
+                285
+            ]
+        },
+        {
+            "text": "20",
+            "confidence": 1.0,
+            "position": [
+                27,
+                287,
+                42,
+                299
+            ]
+        },
+        {
+            "text": "Trombone",
+            "confidence": 1.0,
+            "position": [
+                119,
+                288,
+                168,
+                299
+            ]
+        },
+        {
+            "text": "0.935",
+            "confidence": 1.0,
+            "position": [
+                254,
+                287,
+                283,
+                298
+            ]
+        },
+        {
+            "text": "18.700",
+            "confidence": 0.9999,
+            "position": [
+                353,
+                287,
+                388,
+                298
+            ]
+        },
+        {
+            "text": "2",
+            "confidence": 0.9996,
+            "position": [
+                30,
+                300,
+                39,
+                311
+            ]
+        },
+        {
+            "text": "Calculatrice Sharp",
+            "confidence": 0.9992,
+            "position": [
+                100,
+                301,
+                187,
+                311
+            ]
+        },
+        {
+            "text": "32.500",
+            "confidence": 0.9999,
+            "position": [
+                251,
+                300,
+                285,
+                311
+            ]
+        },
+        {
+            "text": "65.000",
+            "confidence": 0.9999,
+            "position": [
+                352,
+                300,
+                388,
+                311
+            ]
+        },
+        {
+            "text": "5",
+            "confidence": 0.9999,
+            "position": [
+                30,
+                313,
+                39,
+                323
+            ]
+        },
+        {
+            "text": "Stylo Gel noir",
+            "confidence": 0.9985,
+            "position": [
+                111,
+                313,
+                176,
+                323
+            ]
+        },
+        {
+            "text": "2.230",
+            "confidence": 0.9999,
+            "position": [
+                253,
+                312,
+                283,
+                323
+            ]
+        },
+        {
+            "text": "11.150",
+            "confidence": 0.9999,
+            "position": [
+                352,
+                311,
+                389,
+                325
+            ]
+        },
+        {
+            "text": "15",
+            "confidence": 1.0,
+            "position": [
+                28,
+                324,
+                43,
+                337
+            ]
+        },
+        {
+            "text": "Stick note",
+            "confidence": 0.9965,
+            "position": [
+                119,
+                325,
+                167,
+                337
+            ]
+        },
+        {
+            "text": "2.200",
+            "confidence": 1.0,
+            "position": [
+                254,
+                325,
+                283,
+                337
+            ]
+        },
+        {
+            "text": "33.000",
+            "confidence": 1.0,
+            "position": [
+                352,
+                325,
+                388,
+                337
+            ]
+        },
+        {
+            "text": "SOUS-TOTAL",
+            "confidence": 0.9996,
+            "position": [
+                224,
+                339,
+                294,
+                349
+            ]
+        },
+        {
+            "text": "827.750",
+            "confidence": 1.0,
+            "position": [
+                349,
+                337,
+                392,
+                351
+            ]
+        },
+        {
+            "text": "T.V.A 19%",
+            "confidence": 0.9986,
+            "position": [
+                224,
+                352,
+                277,
+                362
+            ]
+        },
+        {
+            "text": "157.273",
+            "confidence": 0.9999,
+            "position": [
+                351,
+                351,
+                391,
+                362
+            ]
+        },
+        {
+            "text": "Timbre Fiscal",
+            "confidence": 0.9998,
+            "position": [
+                225,
+                365,
+                295,
+                375
+            ]
+        },
+        {
+            "text": "0.600",
+            "confidence": 1.0,
+            "position": [
+                355,
+                364,
+                385,
+                375
+            ]
+        },
+        {
+            "text": "TOTAL",
+            "confidence": 0.9998,
+            "position": [
+                268,
+                374,
+                308,
+                391
+            ]
+        },
+        {
+            "text": "985.623",
+            "confidence": 0.9804,
+            "position": [
+                350,
+                378,
+                391,
+                389
+            ]
+        },
+        {
+            "text": "Arrêté la présente facture à la somme de: Neuf quatre vingt cing dinars ;623millimes",
+            "confidence": 0.9877,
+            "position": [
+                44,
+                471,
+                391,
+                481
+            ]
+        }
+    ],
+    "number_of_lines": 72,
+    "average_confidence": 0.9967,
+    "processing_time_seconds": 28.52
+}

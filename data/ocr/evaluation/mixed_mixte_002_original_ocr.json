@@ -1,0 +1,1560 @@
+{
+    "filename": "mixte_002.jpg",
+    "language": "fr",
+    "raw_text": "Soclété Tunisienne\nde l'Electricité-et du Gaz\njlg a\n  ,\nRéférence:\n39538 700 1\nSa\nFacture\nD\n3Lè\nCOOP DE CONSOMMATION AVENUE 3 AOUT\nN'Dépannage\n72460549\n:\nMENZEL BOU, AVENUE 3AOUT, MENZEL\nDistrict:\nMENZEL BOURGUIBA\n:m\nBOURGUIBA\nFACTURE ESTIMEE\n2025-07-21 : J! 2025-05-20: \nCONSOMMATION & SERVICES\n \n li !\n5 Ja\nIndex al\n \n/ alalt i\n01211\noles\n120\nMoyenne\n3401\nQuantité\n\n(\nNbre de\n\nLibellés\nL\nTVA(%)\nMontant\nP.U.p)\nHT:4)\nMensuelle\n(2)\n(1)\nNouveau\nAncien\nMois\nPuissance\nDébit\nElectricité\n19\n450432\n0.391\n1152\n48937\n2\n10\n844004 ECLAIRAGE\n19\n14.000\n0.700\n2\n10\nRedevances Fixes (5)s llad!\nECLAIRAGE\n464.432\nTotal Electricité\n(11)0\nGaz\n3u\nRedevances Fixes/(s)sut jlalt\n0\nTotal Gaz\n(12)al \n\n\n \ndeall t.\nl \nServices\nTVA(%)\nMt Echéances\nEchéances restant dues\nSolde restant dù\nSolde précédent\n           \nTotal Services\n \n2024\n0\n464.432\nTotal Consommation & Services\n(14)\n570.402\nMONTANT TOTAL\n(10) adl al!\nTota PU/ Q/\nTaxes/\n+0\nArrierés\n5.760\n5\n1152\nContribution CL\n()   \n(17  \n6.208\nContribution RTT\n-570.402\nPalements précédents\n(   s\n(7) jalt g df pgl\n5.760\n5\nFTE (Electric ié)\n(\n11.875\nFTE (Gaz)\n(\n88.242\nTVA\n  \n105.970\nTOTAL TAXES\n(15)1 \n0\n(19)glloal ll\nZERO MILLIMES, TTC\nJ gall a\n   \nMontant à payer\n2025-08-15\n2025-09-23\nE\n   \n>>\n7\nPoste\nBulletin de versement CCP\n1985/8/22262.\nN\n(\n3\n\n0701\n0\n0000068395387001\n7c\nCode\nMontant\nReférence\nCle",
+    "lines": [
+        {
+            "text": "Soclété Tunisienne",
+            "confidence": 0.956,
+            "position": [
+                161,
+                40,
+                243,
+                52
+            ]
+        },
+        {
+            "text": "de l'Electricité-et du Gaz",
+            "confidence": 0.891,
+            "position": [
+                162,
+                50,
+                243,
+                60
+            ]
+        },
+        {
+            "text": "jlg a",
+            "confidence": 0.4497,
+            "position": [
+                279,
+                47,
+                358,
+                60
+            ]
+        },
+        {
+            "text": "  ,",
+            "confidence": 0.6703,
+            "position": [
+                280,
+                41,
+                362,
+                51
+            ]
+        },
+        {
+            "text": "Référence:",
+            "confidence": 0.9583,
+            "position": [
+                14,
+                83,
+                54,
+                94
+            ]
+        },
+        {
+            "text": "39538 700 1",
+            "confidence": 0.9985,
+            "position": [
+                117,
+                83,
+                172,
+                94
+            ]
+        },
+        {
+            "text": "Sa",
+            "confidence": 0.3454,
+            "position": [
+                236,
+                83,
+                264,
+                94
+            ]
+        },
+        {
+            "text": "Facture",
+            "confidence": 0.9998,
+            "position": [
+                280,
+                82,
+                384,
+                95
+            ]
+        },
+        {
+            "text": "D",
+            "confidence": 0.2725,
+            "position": [
+                424,
+                82,
+                443,
+                94
+            ]
+        },
+        {
+            "text": "3Lè",
+            "confidence": 0.538,
+            "position": [
+                462,
+                83,
+                499,
+                93
+            ]
+        },
+        {
+            "text": "COOP DE CONSOMMATION AVENUE 3 AOUT",
+            "confidence": 0.993,
+            "position": [
+                33,
+                99,
+                244,
+                109
+            ]
+        },
+        {
+            "text": "N'Dépannage",
+            "confidence": 0.9832,
+            "position": [
+                275,
+                95,
+                324,
+                106
+            ]
+        },
+        {
+            "text": "72460549",
+            "confidence": 0.9996,
+            "position": [
+                371,
+                94,
+                418,
+                105
+            ]
+        },
+        {
+            "text": ":",
+            "confidence": 0.7376,
+            "position": [
+                469,
+                94,
+                508,
+                105
+            ]
+        },
+        {
+            "text": "MENZEL BOU, AVENUE 3AOUT, MENZEL",
+            "confidence": 0.9854,
+            "position": [
+                40,
+                109,
+                234,
+                120
+            ]
+        },
+        {
+            "text": "District:",
+            "confidence": 0.9216,
+            "position": [
+                273,
+                106,
+                309,
+                121
+            ]
+        },
+        {
+            "text": "MENZEL BOURGUIBA",
+            "confidence": 0.9992,
+            "position": [
+                342,
+                105,
+                449,
+                119
+            ]
+        },
+        {
+            "text": ":m",
+            "confidence": 0.4397,
+            "position": [
+                480,
+                103,
+                511,
+                122
+            ]
+        },
+        {
+            "text": "BOURGUIBA",
+            "confidence": 0.9995,
+            "position": [
+                108,
+                120,
+                170,
+                130
+            ]
+        },
+        {
+            "text": "FACTURE ESTIMEE",
+            "confidence": 0.9911,
+            "position": [
+                343,
+                118,
+                439,
+                130
+            ]
+        },
+        {
+            "text": "2025-07-21 : J! 2025-05-20: ",
+            "confidence": 0.912,
+            "position": [
+                312,
+                129,
+                471,
+                145
+            ]
+        },
+        {
+            "text": "CONSOMMATION & SERVICES",
+            "confidence": 0.9986,
+            "position": [
+                14,
+                150,
+                159,
+                164
+            ]
+        },
+        {
+            "text": " ",
+            "confidence": 0.5999,
+            "position": [
+                412,
+                150,
+                513,
+                170
+            ]
+        },
+        {
+            "text": " li !",
+            "confidence": 0.4666,
+            "position": [
+                45,
+                172,
+                92,
+                188
+            ]
+        },
+        {
+            "text": "5 Ja",
+            "confidence": 0.5224,
+            "position": [
+                134,
+                174,
+                183,
+                192
+            ]
+        },
+        {
+            "text": "Index al",
+            "confidence": 0.8526,
+            "position": [
+                235,
+                175,
+                301,
+                185
+            ]
+        },
+        {
+            "text": " ",
+            "confidence": 0.5915,
+            "position": [
+                309,
+                179,
+                347,
+                193
+            ]
+        },
+        {
+            "text": "/ alalt i",
+            "confidence": 0.5797,
+            "position": [
+                351,
+                171,
+                393,
+                187
+            ]
+        },
+        {
+            "text": "01211",
+            "confidence": 0.4331,
+            "position": [
+                17,
+                189,
+                40,
+                205
+            ]
+        },
+        {
+            "text": "oles",
+            "confidence": 0.3899,
+            "position": [
+                55,
+                187,
+                83,
+                198
+            ]
+        },
+        {
+            "text": "120",
+            "confidence": 0.395,
+            "position": [
+                93,
+                183,
+                130,
+                199
+            ]
+        },
+        {
+            "text": "Moyenne",
+            "confidence": 0.9988,
+            "position": [
+                137,
+                189,
+                180,
+                200
+            ]
+        },
+        {
+            "text": "3401",
+            "confidence": 0.6074,
+            "position": [
+                196,
+                181,
+                218,
+                193
+            ]
+        },
+        {
+            "text": "Quantité",
+            "confidence": 0.9906,
+            "position": [
+                187,
+                192,
+                227,
+                207
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                235,
+                193,
+                263,
+                207
+            ]
+        },
+        {
+            "text": "(",
+            "confidence": 0.4433,
+            "position": [
+                274,
+                193,
+                299,
+                206
+            ]
+        },
+        {
+            "text": "Nbre de",
+            "confidence": 0.9763,
+            "position": [
+                308,
+                191,
+                347,
+                206
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                358,
+                186,
+                390,
+                200
+            ]
+        },
+        {
+            "text": "Libellés",
+            "confidence": 0.9826,
+            "position": [
+                439,
+                194,
+                477,
+                209
+            ]
+        },
+        {
+            "text": "L",
+            "confidence": 0.6412,
+            "position": [
+                440,
+                185,
+                474,
+                196
+            ]
+        },
+        {
+            "text": "TVA(%)",
+            "confidence": 0.9962,
+            "position": [
+                12,
+                201,
+                46,
+                216
+            ]
+        },
+        {
+            "text": "Montant",
+            "confidence": 0.9998,
+            "position": [
+                50,
+                199,
+                88,
+                211
+            ]
+        },
+        {
+            "text": "P.U.p)",
+            "confidence": 0.9375,
+            "position": [
+                97,
+                195,
+                128,
+                210
+            ]
+        },
+        {
+            "text": "HT:4)",
+            "confidence": 0.7847,
+            "position": [
+                55,
+                205,
+                82,
+                220
+            ]
+        },
+        {
+            "text": "Mensuelle",
+            "confidence": 0.9985,
+            "position": [
+                136,
+                198,
+                181,
+                210
+            ]
+        },
+        {
+            "text": "(2)",
+            "confidence": 0.9668,
+            "position": [
+                152,
+                206,
+                166,
+                218
+            ]
+        },
+        {
+            "text": "(1)",
+            "confidence": 0.89,
+            "position": [
+                200,
+                202,
+                213,
+                212
+            ]
+        },
+        {
+            "text": "Nouveau",
+            "confidence": 0.9998,
+            "position": [
+                227,
+                206,
+                268,
+                217
+            ]
+        },
+        {
+            "text": "Ancien",
+            "confidence": 0.9998,
+            "position": [
+                270,
+                206,
+                304,
+                217
+            ]
+        },
+        {
+            "text": "Mois",
+            "confidence": 0.9953,
+            "position": [
+                315,
+                200,
+                340,
+                213
+            ]
+        },
+        {
+            "text": "Puissance",
+            "confidence": 0.9996,
+            "position": [
+                348,
+                197,
+                394,
+                211
+            ]
+        },
+        {
+            "text": "Débit",
+            "confidence": 0.9945,
+            "position": [
+                359,
+                206,
+                388,
+                220
+            ]
+        },
+        {
+            "text": "Electricité",
+            "confidence": 0.9224,
+            "position": [
+                398,
+                217,
+                513,
+                239
+            ]
+        },
+        {
+            "text": "19",
+            "confidence": 0.9997,
+            "position": [
+                25,
+                237,
+                39,
+                250
+            ]
+        },
+        {
+            "text": "450432",
+            "confidence": 0.9994,
+            "position": [
+                62,
+                237,
+                91,
+                249
+            ]
+        },
+        {
+            "text": "0.391",
+            "confidence": 0.9995,
+            "position": [
+                109,
+                237,
+                130,
+                250
+            ]
+        },
+        {
+            "text": "1152",
+            "confidence": 0.9933,
+            "position": [
+                204,
+                237,
+                224,
+                250
+            ]
+        },
+        {
+            "text": "48937",
+            "confidence": 0.9985,
+            "position": [
+                279,
+                237,
+                304,
+                250
+            ]
+        },
+        {
+            "text": "2",
+            "confidence": 0.9987,
+            "position": [
+                327,
+                238,
+                337,
+                249
+            ]
+        },
+        {
+            "text": "10",
+            "confidence": 0.9988,
+            "position": [
+                370,
+                237,
+                385,
+                250
+            ]
+        },
+        {
+            "text": "844004 ECLAIRAGE",
+            "confidence": 0.9784,
+            "position": [
+                451,
+                238,
+                512,
+                249
+            ]
+        },
+        {
+            "text": "19",
+            "confidence": 0.9886,
+            "position": [
+                28,
+                263,
+                43,
+                275
+            ]
+        },
+        {
+            "text": "14.000",
+            "confidence": 0.9871,
+            "position": [
+                63,
+                263,
+                89,
+                274
+            ]
+        },
+        {
+            "text": "0.700",
+            "confidence": 0.9987,
+            "position": [
+                101,
+                263,
+                123,
+                275
+            ]
+        },
+        {
+            "text": "2",
+            "confidence": 0.9988,
+            "position": [
+                324,
+                263,
+                333,
+                274
+            ]
+        },
+        {
+            "text": "10",
+            "confidence": 0.995,
+            "position": [
+                368,
+                263,
+                382,
+                275
+            ]
+        },
+        {
+            "text": "Redevances Fixes (5)s llad!",
+            "confidence": 0.7874,
+            "position": [
+                393,
+                255,
+                513,
+                265
+            ]
+        },
+        {
+            "text": "ECLAIRAGE",
+            "confidence": 0.9917,
+            "position": [
+                474,
+                263,
+                514,
+                274
+            ]
+        },
+        {
+            "text": "464.432",
+            "confidence": 0.9916,
+            "position": [
+                24,
+                279,
+                54,
+                290
+            ]
+        },
+        {
+            "text": "Total Electricité",
+            "confidence": 0.998,
+            "position": [
+                70,
+                280,
+                140,
+                290
+            ]
+        },
+        {
+            "text": "(11)0",
+            "confidence": 0.5356,
+            "position": [
+                432,
+                281,
+                513,
+                295
+            ]
+        },
+        {
+            "text": "Gaz",
+            "confidence": 0.9996,
+            "position": [
+                400,
+                298,
+                423,
+                310
+            ]
+        },
+        {
+            "text": "3u",
+            "confidence": 0.4294,
+            "position": [
+                460,
+                297,
+                512,
+                315
+            ]
+        },
+        {
+            "text": "Redevances Fixes/(s)sut jlalt",
+            "confidence": 0.8489,
+            "position": [
+                392,
+                315,
+                512,
+                327
+            ]
+        },
+        {
+            "text": "0",
+            "confidence": 0.5865,
+            "position": [
+                33,
+                329,
+                44,
+                339
+            ]
+        },
+        {
+            "text": "Total Gaz",
+            "confidence": 0.9551,
+            "position": [
+                70,
+                329,
+                115,
+                340
+            ]
+        },
+        {
+            "text": "(12)al ",
+            "confidence": 0.5863,
+            "position": [
+                443,
+                329,
+                514,
+                344
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                20,
+                348,
+                48,
+                358
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                71,
+                345,
+                104,
+                359
+            ]
+        },
+        {
+            "text": " ",
+            "confidence": 0.7896,
+            "position": [
+                141,
+                348,
+                193,
+                358
+            ]
+        },
+        {
+            "text": "deall t.",
+            "confidence": 0.3796,
+            "position": [
+                240,
+                345,
+                279,
+                359
+            ]
+        },
+        {
+            "text": "l ",
+            "confidence": 0.544,
+            "position": [
+                329,
+                345,
+                369,
+                359
+            ]
+        },
+        {
+            "text": "Services",
+            "confidence": 0.9967,
+            "position": [
+                396,
+                344,
+                512,
+                365
+            ]
+        },
+        {
+            "text": "TVA(%)",
+            "confidence": 0.9338,
+            "position": [
+                20,
+                355,
+                48,
+                366
+            ]
+        },
+        {
+            "text": "Mt Echéances",
+            "confidence": 0.9085,
+            "position": [
+                66,
+                356,
+                112,
+                366
+            ]
+        },
+        {
+            "text": "Echéances restant dues",
+            "confidence": 0.9726,
+            "position": [
+                129,
+                357,
+                205,
+                364
+            ]
+        },
+        {
+            "text": "Solde restant dù",
+            "confidence": 0.9359,
+            "position": [
+                233,
+                355,
+                287,
+                366
+            ]
+        },
+        {
+            "text": "Solde précédent",
+            "confidence": 0.9392,
+            "position": [
+                323,
+                355,
+                377,
+                366
+            ]
+        },
+        {
+            "text": "           ",
+            "confidence": 0.6028,
+            "position": [
+                26,
+                373,
+                514,
+                387
+            ]
+        },
+        {
+            "text": "Total Services",
+            "confidence": 0.9996,
+            "position": [
+                70,
+                395,
+                133,
+                405
+            ]
+        },
+        {
+            "text": " ",
+            "confidence": 0.6414,
+            "position": [
+                428,
+                396,
+                514,
+                410
+            ]
+        },
+        {
+            "text": "2024",
+            "confidence": 0.9987,
+            "position": [
+                495,
+                387,
+                514,
+                395
+            ]
+        },
+        {
+            "text": "0",
+            "confidence": 0.4483,
+            "position": [
+                37,
+                397,
+                44,
+                404
+            ]
+        },
+        {
+            "text": "464.432",
+            "confidence": 0.9963,
+            "position": [
+                25,
+                411,
+                54,
+                422
+            ]
+        },
+        {
+            "text": "Total Consommation & Services",
+            "confidence": 0.9987,
+            "position": [
+                68,
+                412,
+                205,
+                425
+            ]
+        },
+        {
+            "text": "(14)",
+            "confidence": 0.64,
+            "position": [
+                386,
+                414,
+                513,
+                428
+            ]
+        },
+        {
+            "text": "570.402",
+            "confidence": 0.9996,
+            "position": [
+                25,
+                443,
+                55,
+                454
+            ]
+        },
+        {
+            "text": "MONTANT TOTAL",
+            "confidence": 0.9884,
+            "position": [
+                68,
+                441,
+                139,
+                452
+            ]
+        },
+        {
+            "text": "(10) adl al!",
+            "confidence": 0.6674,
+            "position": [
+                152,
+                443,
+                208,
+                454
+            ]
+        },
+        {
+            "text": "Tota PU/ Q/",
+            "confidence": 0.742,
+            "position": [
+                221,
+                436,
+                329,
+                446
+            ]
+        },
+        {
+            "text": "Taxes/",
+            "confidence": 0.933,
+            "position": [
+                438,
+                434,
+                506,
+                445
+            ]
+        },
+        {
+            "text": "+0",
+            "confidence": 0.8672,
+            "position": [
+                32,
+                459,
+                48,
+                471
+            ]
+        },
+        {
+            "text": "Arrierés",
+            "confidence": 0.8955,
+            "position": [
+                64,
+                458,
+                94,
+                469
+            ]
+        },
+        {
+            "text": "5.760",
+            "confidence": 0.9968,
+            "position": [
+                225,
+                452,
+                248,
+                463
+            ]
+        },
+        {
+            "text": "5",
+            "confidence": 0.9997,
+            "position": [
+                273,
+                453,
+                284,
+                462
+            ]
+        },
+        {
+            "text": "1152",
+            "confidence": 0.9999,
+            "position": [
+                305,
+                452,
+                327,
+                463
+            ]
+        },
+        {
+            "text": "Contribution CL",
+            "confidence": 0.9613,
+            "position": [
+                331,
+                450,
+                385,
+                461
+            ]
+        },
+        {
+            "text": "()   ",
+            "confidence": 0.6846,
+            "position": [
+                421,
+                451,
+                511,
+                464
+            ]
+        },
+        {
+            "text": "(17  ",
+            "confidence": 0.7698,
+            "position": [
+                153,
+                461,
+                210,
+                472
+            ]
+        },
+        {
+            "text": "6.208",
+            "confidence": 0.9829,
+            "position": [
+                225,
+                467,
+                247,
+                480
+            ]
+        },
+        {
+            "text": "Contribution RTT",
+            "confidence": 0.9734,
+            "position": [
+                331,
+                465,
+                390,
+                477
+            ]
+        },
+        {
+            "text": "-570.402",
+            "confidence": 0.9899,
+            "position": [
+                25,
+                476,
+                56,
+                487
+            ]
+        },
+        {
+            "text": "Palements précédents",
+            "confidence": 0.9477,
+            "position": [
+                65,
+                475,
+                134,
+                482
+            ]
+        },
+        {
+            "text": "(   s",
+            "confidence": 0.5062,
+            "position": [
+                152,
+                477,
+                210,
+                487
+            ]
+        },
+        {
+            "text": "(7) jalt g df pgl",
+            "confidence": 0.5295,
+            "position": [
+                431,
+                468,
+                509,
+                479
+            ]
+        },
+        {
+            "text": "5.760",
+            "confidence": 0.9992,
+            "position": [
+                225,
+                484,
+                248,
+                496
+            ]
+        },
+        {
+            "text": "5",
+            "confidence": 0.9985,
+            "position": [
+                272,
+                483,
+                285,
+                496
+            ]
+        },
+        {
+            "text": "FTE (Electric ié)",
+            "confidence": 0.9248,
+            "position": [
+                329,
+                481,
+                386,
+                493
+            ]
+        },
+        {
+            "text": "(",
+            "confidence": 0.5713,
+            "position": [
+                403,
+                483,
+                510,
+                496
+            ]
+        },
+        {
+            "text": "11.875",
+            "confidence": 0.9996,
+            "position": [
+                266,
+                499,
+                291,
+                511
+            ]
+        },
+        {
+            "text": "FTE (Gaz)",
+            "confidence": 0.9281,
+            "position": [
+                330,
+                497,
+                367,
+                508
+            ]
+        },
+        {
+            "text": "(",
+            "confidence": 0.605,
+            "position": [
+                413,
+                499,
+                510,
+                512
+            ]
+        },
+        {
+            "text": "88.242",
+            "confidence": 0.9835,
+            "position": [
+                223,
+                514,
+                249,
+                527
+            ]
+        },
+        {
+            "text": "TVA",
+            "confidence": 0.999,
+            "position": [
+                329,
+                512,
+                349,
+                525
+            ]
+        },
+        {
+            "text": "  ",
+            "confidence": 0.6822,
+            "position": [
+                417,
+                512,
+                511,
+                528
+            ]
+        },
+        {
+            "text": "105.970",
+            "confidence": 0.9995,
+            "position": [
+                260,
+                532,
+                288,
+                543
+            ]
+        },
+        {
+            "text": "TOTAL TAXES",
+            "confidence": 0.9966,
+            "position": [
+                331,
+                530,
+                391,
+                540
+            ]
+        },
+        {
+            "text": "(15)1 ",
+            "confidence": 0.6669,
+            "position": [
+                440,
+                530,
+                509,
+                544
+            ]
+        },
+        {
+            "text": "0",
+            "confidence": 0.9904,
+            "position": [
+                40,
+                561,
+                49,
+                573
+            ]
+        },
+        {
+            "text": "(19)glloal ll",
+            "confidence": 0.6231,
+            "position": [
+                100,
+                555,
+                162,
+                566
+            ]
+        },
+        {
+            "text": "ZERO MILLIMES, TTC",
+            "confidence": 0.978,
+            "position": [
+                192,
+                561,
+                283,
+                572
+            ]
+        },
+        {
+            "text": "J gall a",
+            "confidence": 0.5803,
+            "position": [
+                329,
+                553,
+                393,
+                570
+            ]
+        },
+        {
+            "text": "   ",
+            "confidence": 0.6494,
+            "position": [
+                415,
+                554,
+                511,
+                569
+            ]
+        },
+        {
+            "text": "Montant à payer",
+            "confidence": 0.9929,
+            "position": [
+                95,
+                568,
+                161,
+                579
+            ]
+        },
+        {
+            "text": "2025-08-15",
+            "confidence": 0.9497,
+            "position": [
+                342,
+                571,
+                381,
+                581
+            ]
+        },
+        {
+            "text": "2025-09-23",
+            "confidence": 0.9987,
+            "position": [
+                444,
+                571,
+                482,
+                581
+            ]
+        },
+        {
+            "text": "E",
+            "confidence": 0.2189,
+            "position": [
+                214,
+                591,
+                229,
+                599
+            ]
+        },
+        {
+            "text": "   ",
+            "confidence": 0.5789,
+            "position": [
+                322,
+                587,
+                404,
+                602
+            ]
+        },
+        {
+            "text": ">>",
+            "confidence": 0.5452,
+            "position": [
+                421,
+                583,
+                512,
+                593
+            ]
+        },
+        {
+            "text": "7",
+            "confidence": 0.4651,
+            "position": [
+                494,
+                590,
+                516,
+                615
+            ]
+        },
+        {
+            "text": "Poste",
+            "confidence": 0.9934,
+            "position": [
+                210,
+                606,
+                230,
+                615
+            ]
+        },
+        {
+            "text": "Bulletin de versement CCP",
+            "confidence": 0.9979,
+            "position": [
+                313,
+                606,
+                412,
+                619
+            ]
+        },
+        {
+            "text": "1985/8/22262.",
+            "confidence": 0.8187,
+            "position": [
+                332,
+                624,
+                426,
+                634
+            ]
+        },
+        {
+            "text": "N",
+            "confidence": 0.6061,
+            "position": [
+                264,
+                650,
+                278,
+                661
+            ]
+        },
+        {
+            "text": "(",
+            "confidence": 0.5464,
+            "position": [
+                320,
+                646,
+                342,
+                662
+            ]
+        },
+        {
+            "text": "3",
+            "confidence": 0.2823,
+            "position": [
+                414,
+                647,
+                439,
+                662
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                480,
+                648,
+                504,
+                661
+            ]
+        },
+        {
+            "text": "0701",
+            "confidence": 0.9998,
+            "position": [
+                261,
+                663,
+                283,
+                675
+            ]
+        },
+        {
+            "text": "0",
+            "confidence": 0.958,
+            "position": [
+                326,
+                664,
+                337,
+                674
+            ]
+        },
+        {
+            "text": "0000068395387001",
+            "confidence": 0.9973,
+            "position": [
+                391,
+                664,
+                463,
+                674
+            ]
+        },
+        {
+            "text": "7c",
+            "confidence": 0.8131,
+            "position": [
+                487,
+                663,
+                504,
+                676
+            ]
+        },
+        {
+            "text": "Code",
+            "confidence": 0.9653,
+            "position": [
+                262,
+                677,
+                281,
+                685
+            ]
+        },
+        {
+            "text": "Montant",
+            "confidence": 0.9901,
+            "position": [
+                315,
+                675,
+                348,
+                686
+            ]
+        },
+        {
+            "text": "Reférence",
+            "confidence": 0.9292,
+            "position": [
+                406,
+                674,
+                447,
+                687
+            ]
+        },
+        {
+            "text": "Cle",
+            "confidence": 0.5763,
+            "position": [
+                478,
+                675,
+                495,
+                687
+            ]
+        }
+    ],
+    "number_of_lines": 155,
+    "average_confidence": 0.8013,
+    "processing_time_seconds": 61.839
+}

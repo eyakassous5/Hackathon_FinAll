@@ -1,0 +1,40 @@
+{
+    "filename": "ticket_002.jpg",
+    "language": "fr",
+    "raw_text": "uite et léqu\n<i\nOW OMO",
+    "lines": [
+        {
+            "text": "uite et léqu",
+            "confidence": 0.8301,
+            "position": [
+                462,
+                64,
+                521,
+                76
+            ]
+        },
+        {
+            "text": "<i",
+            "confidence": 0.4417,
+            "position": [
+                795,
+                67,
+                840,
+                106
+            ]
+        },
+        {
+            "text": "OW OMO",
+            "confidence": 0.9213,
+            "position": [
+                808,
+                182,
+                860,
+                196
+            ]
+        }
+    ],
+    "number_of_lines": 3,
+    "average_confidence": 0.731,
+    "processing_time_seconds": 23.442
+}

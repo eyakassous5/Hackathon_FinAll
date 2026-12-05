@@ -1,0 +1,770 @@
+{
+    "filename": "facture_006_gray.png",
+    "language": "fr",
+    "raw_text": "Bon de livraison N°: BL-000189992\nTransporteur : Droppex\nSociété De Livraison De Colis\nRC : B09153332017\n620800189992\nPatente : 1524456/Z/A/M/000\nCoordonnée destinataire\nAdresse : 4001 Rue Hedi Nouira, Sousse,\nNo & rén:  \nTunisie.\nAdresse:\nGouvernorat : Kairouan - 3121\nCoordonnées expediteur\nNom : Le panier vert\nNombre de tentative:\nAdresse : Sfax - 20498811\nPatente : 11009740\nRC:\nRéférence\nCachet\nDate creation\nP.U.\nQuantité\nTotal\n620000189992\n12/01/2024\n29.97\n1\n29.97\nTotal\n29.97\nRemarque: nom de roduit:  \nTVA\n19%\n     \nTotal\n37\nNB: CECI N'EST PAS UNE FACTRUE - LIVRAISON TRAITÉ DANS LES 24HRS, 48HRS SI POSSIBLE\nBon de livraison N°: BL-000189990\nTransporteur : Droppex\nSociété De Livraison De Colis\nRC : B09153332017\n620888189998\nPatente : 1524456/Z/A/M/000\nCoordonnée destinataire\nAdresse : 4001 Rue Hedi Nouira, Sousse,\nNom & Prénom : \nTunisie.\nAdresse: \nGouvernorat : Kasserine - 1220\nCoordonnées expediteur\nNom : Le panier vert\nAdresse : Sfax - 20498811\nNombre de tentative:\nPatente : 11009740\nRC:\nRéférence\nCachet\nDate creation\nP.U.\nQuantité\nTotal\n620000189990\n12/01/2024\n29.97\n1\n29.97\nTotal\n29.97\nRemarque: nom de produit: ,ll il\nTVA\n19%\n     \nTotal\n37\nNB: CECI N'EST PAS UNE FACTRUE - LIVRAISON TRAITÉ DANS LES 24HRS, 48HRS SI POSSIBLE",
+    "lines": [
+        {
+            "text": "Bon de livraison N°: BL-000189992",
+            "confidence": 0.9794,
+            "position": [
+                96,
+                9,
+                427,
+                29
+            ]
+        },
+        {
+            "text": "Transporteur : Droppex",
+            "confidence": 0.9933,
+            "position": [
+                320,
+                42,
+                458,
+                56
+            ]
+        },
+        {
+            "text": "Société De Livraison De Colis",
+            "confidence": 0.9957,
+            "position": [
+                284,
+                57,
+                418,
+                72
+            ]
+        },
+        {
+            "text": "RC : B09153332017",
+            "confidence": 0.975,
+            "position": [
+                283,
+                71,
+                375,
+                86
+            ]
+        },
+        {
+            "text": "620800189992",
+            "confidence": 0.9342,
+            "position": [
+                90,
+                83,
+                176,
+                96
+            ]
+        },
+        {
+            "text": "Patente : 1524456/Z/A/M/000",
+            "confidence": 0.9867,
+            "position": [
+                284,
+                87,
+                422,
+                100
+            ]
+        },
+        {
+            "text": "Coordonnée destinataire",
+            "confidence": 0.985,
+            "position": [
+                62,
+                99,
+                206,
+                112
+            ]
+        },
+        {
+            "text": "Adresse : 4001 Rue Hedi Nouira, Sousse,",
+            "confidence": 0.9968,
+            "position": [
+                284,
+                101,
+                468,
+                114
+            ]
+        },
+        {
+            "text": "No & rén:  ",
+            "confidence": 0.6948,
+            "position": [
+                30,
+                117,
+                182,
+                132
+            ]
+        },
+        {
+            "text": "Tunisie.",
+            "confidence": 0.9998,
+            "position": [
+                283,
+                115,
+                323,
+                131
+            ]
+        },
+        {
+            "text": "Adresse:",
+            "confidence": 0.9357,
+            "position": [
+                29,
+                132,
+                135,
+                146
+            ]
+        },
+        {
+            "text": "Gouvernorat : Kairouan - 3121",
+            "confidence": 0.9883,
+            "position": [
+                30,
+                146,
+                170,
+                159
+            ]
+        },
+        {
+            "text": "Coordonnées expediteur",
+            "confidence": 0.9786,
+            "position": [
+                317,
+                137,
+                461,
+                151
+            ]
+        },
+        {
+            "text": "Nom : Le panier vert",
+            "confidence": 0.998,
+            "position": [
+                285,
+                155,
+                380,
+                168
+            ]
+        },
+        {
+            "text": "Nombre de tentative:",
+            "confidence": 0.9719,
+            "position": [
+                16,
+                177,
+                116,
+                191
+            ]
+        },
+        {
+            "text": "Adresse : Sfax - 20498811",
+            "confidence": 0.9739,
+            "position": [
+                284,
+                168,
+                410,
+                181
+            ]
+        },
+        {
+            "text": "Patente : 11009740",
+            "confidence": 0.9791,
+            "position": [
+                284,
+                182,
+                374,
+                195
+            ]
+        },
+        {
+            "text": "RC:",
+            "confidence": 0.9914,
+            "position": [
+                283,
+                196,
+                310,
+                211
+            ]
+        },
+        {
+            "text": "Référence",
+            "confidence": 0.9995,
+            "position": [
+                44,
+                218,
+                102,
+                232
+            ]
+        },
+        {
+            "text": "Cachet",
+            "confidence": 1.0,
+            "position": [
+                153,
+                218,
+                195,
+                232
+            ]
+        },
+        {
+            "text": "Date creation",
+            "confidence": 0.9999,
+            "position": [
+                228,
+                218,
+                304,
+                232
+            ]
+        },
+        {
+            "text": "P.U.",
+            "confidence": 0.9998,
+            "position": [
+                337,
+                217,
+                364,
+                233
+            ]
+        },
+        {
+            "text": "Quantité",
+            "confidence": 0.9992,
+            "position": [
+                394,
+                218,
+                445,
+                232
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9999,
+            "position": [
+                471,
+                217,
+                504,
+                232
+            ]
+        },
+        {
+            "text": "620000189992",
+            "confidence": 0.9999,
+            "position": [
+                30,
+                237,
+                118,
+                250
+            ]
+        },
+        {
+            "text": "12/01/2024",
+            "confidence": 1.0,
+            "position": [
+                234,
+                236,
+                297,
+                250
+            ]
+        },
+        {
+            "text": "29.97",
+            "confidence": 1.0,
+            "position": [
+                334,
+                235,
+                368,
+                250
+            ]
+        },
+        {
+            "text": "1",
+            "confidence": 0.9996,
+            "position": [
+                413,
+                236,
+                426,
+                250
+            ]
+        },
+        {
+            "text": "29.97",
+            "confidence": 0.9999,
+            "position": [
+                471,
+                235,
+                504,
+                250
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9999,
+            "position": [
+                427,
+                255,
+                457,
+                270
+            ]
+        },
+        {
+            "text": "29.97",
+            "confidence": 1.0,
+            "position": [
+                471,
+                255,
+                504,
+                270
+            ]
+        },
+        {
+            "text": "Remarque: nom de roduit:  ",
+            "confidence": 0.7924,
+            "position": [
+                12,
+                265,
+                230,
+                279
+            ]
+        },
+        {
+            "text": "TVA",
+            "confidence": 0.9999,
+            "position": [
+                431,
+                273,
+                457,
+                289
+            ]
+        },
+        {
+            "text": "19%",
+            "confidence": 0.9999,
+            "position": [
+                475,
+                273,
+                502,
+                288
+            ]
+        },
+        {
+            "text": "     ",
+            "confidence": 0.8796,
+            "position": [
+                104,
+                296,
+                281,
+                310
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9999,
+            "position": [
+                413,
+                293,
+                457,
+                312
+            ]
+        },
+        {
+            "text": "37",
+            "confidence": 1.0,
+            "position": [
+                473,
+                293,
+                502,
+                313
+            ]
+        },
+        {
+            "text": "NB: CECI N'EST PAS UNE FACTRUE - LIVRAISON TRAITÉ DANS LES 24HRS, 48HRS SI POSSIBLE",
+            "confidence": 0.9952,
+            "position": [
+                55,
+                316,
+                468,
+                330
+            ]
+        },
+        {
+            "text": "Bon de livraison N°: BL-000189990",
+            "confidence": 0.9779,
+            "position": [
+                95,
+                369,
+                427,
+                390
+            ]
+        },
+        {
+            "text": "Transporteur : Droppex",
+            "confidence": 0.9973,
+            "position": [
+                318,
+                402,
+                458,
+                418
+            ]
+        },
+        {
+            "text": "Société De Livraison De Colis",
+            "confidence": 0.9972,
+            "position": [
+                284,
+                420,
+                417,
+                433
+            ]
+        },
+        {
+            "text": "RC : B09153332017",
+            "confidence": 0.9666,
+            "position": [
+                284,
+                434,
+                375,
+                447
+            ]
+        },
+        {
+            "text": "620888189998",
+            "confidence": 0.9141,
+            "position": [
+                92,
+                446,
+                175,
+                456
+            ]
+        },
+        {
+            "text": "Patente : 1524456/Z/A/M/000",
+            "confidence": 0.986,
+            "position": [
+                284,
+                448,
+                421,
+                461
+            ]
+        },
+        {
+            "text": "Coordonnée destinataire",
+            "confidence": 0.9805,
+            "position": [
+                62,
+                460,
+                207,
+                473
+            ]
+        },
+        {
+            "text": "Adresse : 4001 Rue Hedi Nouira, Sousse,",
+            "confidence": 0.9893,
+            "position": [
+                283,
+                463,
+                467,
+                476
+            ]
+        },
+        {
+            "text": "Nom & Prénom : ",
+            "confidence": 0.931,
+            "position": [
+                29,
+                477,
+                134,
+                492
+            ]
+        },
+        {
+            "text": "Tunisie.",
+            "confidence": 0.9993,
+            "position": [
+                283,
+                477,
+                323,
+                491
+            ]
+        },
+        {
+            "text": "Adresse: ",
+            "confidence": 0.9123,
+            "position": [
+                28,
+                491,
+                139,
+                506
+            ]
+        },
+        {
+            "text": "Gouvernorat : Kasserine - 1220",
+            "confidence": 0.9756,
+            "position": [
+                30,
+                505,
+                173,
+                519
+            ]
+        },
+        {
+            "text": "Coordonnées expediteur",
+            "confidence": 0.9993,
+            "position": [
+                316,
+                498,
+                461,
+                512
+            ]
+        },
+        {
+            "text": "Nom : Le panier vert",
+            "confidence": 0.9975,
+            "position": [
+                285,
+                515,
+                380,
+                528
+            ]
+        },
+        {
+            "text": "Adresse : Sfax - 20498811",
+            "confidence": 0.9789,
+            "position": [
+                284,
+                529,
+                410,
+                542
+            ]
+        },
+        {
+            "text": "Nombre de tentative:",
+            "confidence": 0.9996,
+            "position": [
+                17,
+                539,
+                114,
+                549
+            ]
+        },
+        {
+            "text": "Patente : 11009740",
+            "confidence": 0.9699,
+            "position": [
+                284,
+                543,
+                374,
+                556
+            ]
+        },
+        {
+            "text": "RC:",
+            "confidence": 0.9981,
+            "position": [
+                283,
+                557,
+                310,
+                572
+            ]
+        },
+        {
+            "text": "Référence",
+            "confidence": 0.9992,
+            "position": [
+                45,
+                578,
+                103,
+                593
+            ]
+        },
+        {
+            "text": "Cachet",
+            "confidence": 0.9999,
+            "position": [
+                153,
+                578,
+                195,
+                593
+            ]
+        },
+        {
+            "text": "Date creation",
+            "confidence": 0.9998,
+            "position": [
+                228,
+                578,
+                304,
+                593
+            ]
+        },
+        {
+            "text": "P.U.",
+            "confidence": 0.9997,
+            "position": [
+                337,
+                577,
+                364,
+                594
+            ]
+        },
+        {
+            "text": "Quantité",
+            "confidence": 0.9985,
+            "position": [
+                394,
+                578,
+                445,
+                593
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9999,
+            "position": [
+                472,
+                578,
+                504,
+                594
+            ]
+        },
+        {
+            "text": "620000189990",
+            "confidence": 0.9999,
+            "position": [
+                30,
+                599,
+                118,
+                612
+            ]
+        },
+        {
+            "text": "12/01/2024",
+            "confidence": 1.0,
+            "position": [
+                235,
+                597,
+                297,
+                611
+            ]
+        },
+        {
+            "text": "29.97",
+            "confidence": 1.0,
+            "position": [
+                334,
+                597,
+                368,
+                612
+            ]
+        },
+        {
+            "text": "1",
+            "confidence": 0.9998,
+            "position": [
+                414,
+                598,
+                424,
+                610
+            ]
+        },
+        {
+            "text": "29.97",
+            "confidence": 0.9998,
+            "position": [
+                471,
+                597,
+                504,
+                611
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9999,
+            "position": [
+                427,
+                616,
+                456,
+                631
+            ]
+        },
+        {
+            "text": "29.97",
+            "confidence": 0.9999,
+            "position": [
+                471,
+                616,
+                504,
+                631
+            ]
+        },
+        {
+            "text": "Remarque: nom de produit: ,ll il",
+            "confidence": 0.8703,
+            "position": [
+                12,
+                626,
+                230,
+                640
+            ]
+        },
+        {
+            "text": "TVA",
+            "confidence": 0.9998,
+            "position": [
+                431,
+                634,
+                456,
+                649
+            ]
+        },
+        {
+            "text": "19%",
+            "confidence": 1.0,
+            "position": [
+                475,
+                634,
+                502,
+                649
+            ]
+        },
+        {
+            "text": "     ",
+            "confidence": 0.8244,
+            "position": [
+                105,
+                656,
+                280,
+                670
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9999,
+            "position": [
+                413,
+                656,
+                457,
+                675
+            ]
+        },
+        {
+            "text": "37",
+            "confidence": 1.0,
+            "position": [
+                473,
+                655,
+                502,
+                675
+            ]
+        },
+        {
+            "text": "NB: CECI N'EST PAS UNE FACTRUE - LIVRAISON TRAITÉ DANS LES 24HRS, 48HRS SI POSSIBLE",
+            "confidence": 0.9904,
+            "position": [
+                54,
+                678,
+                469,
+                691
+            ]
+        }
+    ],
+    "number_of_lines": 76,
+    "average_confidence": 0.9773,
+    "processing_time_seconds": 41.586
+}

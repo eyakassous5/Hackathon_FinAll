@@ -1,0 +1,270 @@
+{
+    "filename": "recu_001_gray.png",
+    "language": "fr",
+    "raw_text": "151\nANNÉEISAIV/COMÉDIEFRANÇAISE\n10&\no QUARTIER ORE\nPETITES LOGES.\nJouw177h\n0C07\n00\nM. Na go. &r Baraina\n735.\nJe foussigué, chargé, par procurations en date du 28\nJanvier 1763, passée devane M°. Trutar & fons\nConfrere, Notaires au Châtelet de Pacis ; de la\nRecette générale des deniers provenanes du loyer dea pecitea\nLogea érablien à la Comé die Francaife, recommoia avoir\nrecu de M.\nla fonme Dep Com trouce Cing Liocen\npour le loyer one moer eadogeM0. hplo\nann eend Rany cresdu loy\npendan lq  17.\nA Paria ce i-epi eccudemil fepe cen\nfoixane-Lraye\nDeMu\nNoda febetien Johe Da Chastas\nNecu Goott Suckare\nRecos l present Jike fus Grüokory",
+    "lines": [
+        {
+            "text": "151",
+            "confidence": 0.9984,
+            "position": [
+                368,
+                8,
+                403,
+                28
+            ]
+        },
+        {
+            "text": "ANNÉEISAIV/COMÉDIEFRANÇAISE",
+            "confidence": 0.7771,
+            "position": [
+                23,
+                33,
+                351,
+                55
+            ]
+        },
+        {
+            "text": "10&",
+            "confidence": 0.4198,
+            "position": [
+                21,
+                60,
+                120,
+                79
+            ]
+        },
+        {
+            "text": "o QUARTIER ORE",
+            "confidence": 0.8151,
+            "position": [
+                6,
+                73,
+                111,
+                88
+            ]
+        },
+        {
+            "text": "PETITES LOGES.",
+            "confidence": 0.9471,
+            "position": [
+                158,
+                75,
+                322,
+                98
+            ]
+        },
+        {
+            "text": "Jouw177h",
+            "confidence": 0.706,
+            "position": [
+                16,
+                82,
+                115,
+                104
+            ]
+        },
+        {
+            "text": "0C07",
+            "confidence": 0.4434,
+            "position": [
+                80,
+                111,
+                126,
+                139
+            ]
+        },
+        {
+            "text": "00",
+            "confidence": 0.3623,
+            "position": [
+                154,
+                119,
+                176,
+                136
+            ]
+        },
+        {
+            "text": "M. Na go. &r Baraina",
+            "confidence": 0.6224,
+            "position": [
+                58,
+                125,
+                280,
+                172
+            ]
+        },
+        {
+            "text": "735.",
+            "confidence": 0.9578,
+            "position": [
+                321,
+                133,
+                371,
+                159
+            ]
+        },
+        {
+            "text": "Je foussigué, chargé, par procurations en date du 28",
+            "confidence": 0.8993,
+            "position": [
+                64,
+                197,
+                354,
+                219
+            ]
+        },
+        {
+            "text": "Janvier 1763, passée devane M°. Trutar & fons",
+            "confidence": 0.8546,
+            "position": [
+                49,
+                218,
+                353,
+                235
+            ]
+        },
+        {
+            "text": "Confrere, Notaires au Châtelet de Pacis ; de la",
+            "confidence": 0.845,
+            "position": [
+                48,
+                234,
+                353,
+                254
+            ]
+        },
+        {
+            "text": "Recette générale des deniers provenanes du loyer dea pecitea",
+            "confidence": 0.8272,
+            "position": [
+                49,
+                252,
+                354,
+                269
+            ]
+        },
+        {
+            "text": "Logea érablien à la Comé die Francaife, recommoia avoir",
+            "confidence": 0.8258,
+            "position": [
+                47,
+                266,
+                356,
+                289
+            ]
+        },
+        {
+            "text": "recu de M.",
+            "confidence": 0.9741,
+            "position": [
+                48,
+                283,
+                121,
+                305
+            ]
+        },
+        {
+            "text": "la fonme Dep Com trouce Cing Liocen",
+            "confidence": 0.6814,
+            "position": [
+                48,
+                292,
+                321,
+                324
+            ]
+        },
+        {
+            "text": "pour le loyer one moer eadogeM0. hplo",
+            "confidence": 0.6332,
+            "position": [
+                44,
+                315,
+                408,
+                343
+            ]
+        },
+        {
+            "text": "ann eend Rany cresdu loy",
+            "confidence": 0.5272,
+            "position": [
+                48,
+                333,
+                258,
+                358
+            ]
+        },
+        {
+            "text": "pendan lq  17.",
+            "confidence": 0.5503,
+            "position": [
+                48,
+                351,
+                351,
+                375
+            ]
+        },
+        {
+            "text": "A Paria ce i-epi eccudemil fepe cen",
+            "confidence": 0.6077,
+            "position": [
+                62,
+                369,
+                359,
+                392
+            ]
+        },
+        {
+            "text": "foixane-Lraye",
+            "confidence": 0.7216,
+            "position": [
+                47,
+                387,
+                173,
+                414
+            ]
+        },
+        {
+            "text": "DeMu",
+            "confidence": 0.8174,
+            "position": [
+                161,
+                384,
+                279,
+                421
+            ]
+        },
+        {
+            "text": "Noda febetien Johe Da Chastas",
+            "confidence": 0.5055,
+            "position": [
+                17,
+                437,
+                285,
+                469
+            ]
+        },
+        {
+            "text": "Necu Goott Suckare",
+            "confidence": 0.6717,
+            "position": [
+                82,
+                461,
+                321,
+                510
+            ]
+        },
+        {
+            "text": "Recos l present Jike fus Grüokory",
+            "confidence": 0.7022,
+            "position": [
+                34,
+                491,
+                370,
+                542
+            ]
+        }
+    ],
+    "number_of_lines": 26,
+    "average_confidence": 0.719,
+    "processing_time_seconds": 15.284
+}
