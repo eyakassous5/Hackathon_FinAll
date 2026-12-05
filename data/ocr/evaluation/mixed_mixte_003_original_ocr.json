@@ -1,0 +1,830 @@
+{
+    "filename": "mixte_003.jpg",
+    "language": "fr",
+    "raw_text": "05/10/2021 15:25\nDocument\n     \nSOCIETE NATIONALE D'EXPLOITATION ET DE DISTRIBUTION DES\nSONEDE\nSONEDE\nCllent:\nAdresse:-  1002\nContrat : [4019281\nDuplicata de facture:\n164950452\n2021-02\nDate : 2607/2021\nLibelle\nQuantité\nPrix unitaire\nMontant HT\nMomtant IVA\nMontant ITC\nFrais de coupure d'eau suite à non\npaiement\n1\n7,600\n7,600\n1,444\n0,043\nRedevance variable pour usage\ndomestique\n20\n0,257\n5,140\n0.000\n5,140\nRedevance variable pour usage\ndemestique\n23\n0,408\n9,384\n0.000\n9,384\nRedevance fixe domestique ONAS\n1\n5,865\n5,865\n0,000\n5,865\nComsommation EAU\n43\n0,810\n34,830\n6,618\n41,448\nFrais fixe\n1\n9,000\n9,000\n3.710\n10.710\nAncien report\n1\n0.012\n0.012\n0.000\n0.012\nNouveau report\n1\n-0,003\n-0.003\n0,000\n-0,003\nMoutant total HT =\n71,828\nMontant total TVA=\n9.772\nMontant total TTC -\n81,600\n2092-2\nTel : 71 887 000 \nR.C.C0111892008\nAV.Slimane ben slimane el manar 2 - tunis 2092\nFAX:71 871 000 a Matricule fiscal 1455J/A/M/000 3 \nE-mail:sonede@sonede.comtkty ",
+    "lines": [
+        {
+            "text": "05/10/2021 15:25",
+            "confidence": 0.983,
+            "position": [
+                7,
+                0,
+                71,
+                11
+            ]
+        },
+        {
+            "text": "Document",
+            "confidence": 0.9977,
+            "position": [
+                293,
+                0,
+                335,
+                12
+            ]
+        },
+        {
+            "text": "     ",
+            "confidence": 0.6162,
+            "position": [
+                156,
+                59,
+                377,
+                79
+            ]
+        },
+        {
+            "text": "SOCIETE NATIONALE D'EXPLOITATION ET DE DISTRIBUTION DES",
+            "confidence": 0.988,
+            "position": [
+                95,
+                80,
+                435,
+                94
+            ]
+        },
+        {
+            "text": "SONEDE",
+            "confidence": 0.9999,
+            "position": [
+                16,
+                98,
+                84,
+                119
+            ]
+        },
+        {
+            "text": "SONEDE",
+            "confidence": 0.9998,
+            "position": [
+                452,
+                98,
+                522,
+                120
+            ]
+        },
+        {
+            "text": "Cllent:",
+            "confidence": 0.7212,
+            "position": [
+                30,
+                215,
+                144,
+                228
+            ]
+        },
+        {
+            "text": "Adresse:-  1002",
+            "confidence": 0.7988,
+            "position": [
+                29,
+                226,
+                169,
+                239
+            ]
+        },
+        {
+            "text": "Contrat : [4019281",
+            "confidence": 0.9113,
+            "position": [
+                31,
+                238,
+                101,
+                249
+            ]
+        },
+        {
+            "text": "Duplicata de facture:",
+            "confidence": 0.9918,
+            "position": [
+                221,
+                263,
+                301,
+                276
+            ]
+        },
+        {
+            "text": "164950452",
+            "confidence": 0.9657,
+            "position": [
+                241,
+                275,
+                283,
+                286
+            ]
+        },
+        {
+            "text": "2021-02",
+            "confidence": 0.9948,
+            "position": [
+                242,
+                286,
+                280,
+                297
+            ]
+        },
+        {
+            "text": "Date : 2607/2021",
+            "confidence": 0.9415,
+            "position": [
+                228,
+                297,
+                293,
+                308
+            ]
+        },
+        {
+            "text": "Libelle",
+            "confidence": 0.9508,
+            "position": [
+                15,
+                320,
+                47,
+                335
+            ]
+        },
+        {
+            "text": "Quantité",
+            "confidence": 0.9012,
+            "position": [
+                162,
+                320,
+                200,
+                335
+            ]
+        },
+        {
+            "text": "Prix unitaire",
+            "confidence": 0.9687,
+            "position": [
+                211,
+                322,
+                262,
+                333
+            ]
+        },
+        {
+            "text": "Montant HT",
+            "confidence": 0.9242,
+            "position": [
+                283,
+                319,
+                336,
+                333
+            ]
+        },
+        {
+            "text": "Momtant IVA",
+            "confidence": 0.8977,
+            "position": [
+                356,
+                319,
+                413,
+                333
+            ]
+        },
+        {
+            "text": "Montant ITC",
+            "confidence": 0.9734,
+            "position": [
+                431,
+                321,
+                486,
+                332
+            ]
+        },
+        {
+            "text": "Frais de coupure d'eau suite à non",
+            "confidence": 0.9848,
+            "position": [
+                22,
+                339,
+                147,
+                352
+            ]
+        },
+        {
+            "text": "paiement",
+            "confidence": 0.9544,
+            "position": [
+                20,
+                351,
+                62,
+                368
+            ]
+        },
+        {
+            "text": "1",
+            "confidence": 0.9781,
+            "position": [
+                167,
+                345,
+                180,
+                359
+            ]
+        },
+        {
+            "text": "7,600",
+            "confidence": 0.9209,
+            "position": [
+                216,
+                345,
+                243,
+                360
+            ]
+        },
+        {
+            "text": "7,600",
+            "confidence": 0.8903,
+            "position": [
+                290,
+                345,
+                317,
+                360
+            ]
+        },
+        {
+            "text": "1,444",
+            "confidence": 0.7856,
+            "position": [
+                363,
+                345,
+                391,
+                360
+            ]
+        },
+        {
+            "text": "0,043",
+            "confidence": 0.7636,
+            "position": [
+                436,
+                345,
+                463,
+                360
+            ]
+        },
+        {
+            "text": "Redevance variable pour usage",
+            "confidence": 0.9941,
+            "position": [
+                21,
+                371,
+                136,
+                386
+            ]
+        },
+        {
+            "text": "domestique",
+            "confidence": 0.9603,
+            "position": [
+                22,
+                386,
+                68,
+                400
+            ]
+        },
+        {
+            "text": "20",
+            "confidence": 0.9992,
+            "position": [
+                168,
+                379,
+                184,
+                392
+            ]
+        },
+        {
+            "text": "0,257",
+            "confidence": 0.9648,
+            "position": [
+                215,
+                376,
+                244,
+                394
+            ]
+        },
+        {
+            "text": "5,140",
+            "confidence": 0.9752,
+            "position": [
+                291,
+                379,
+                316,
+                391
+            ]
+        },
+        {
+            "text": "0.000",
+            "confidence": 0.8982,
+            "position": [
+                364,
+                379,
+                390,
+                391
+            ]
+        },
+        {
+            "text": "5,140",
+            "confidence": 0.9844,
+            "position": [
+                436,
+                378,
+                463,
+                393
+            ]
+        },
+        {
+            "text": "Redevance variable pour usage",
+            "confidence": 0.9853,
+            "position": [
+                22,
+                405,
+                136,
+                418
+            ]
+        },
+        {
+            "text": "demestique",
+            "confidence": 0.8911,
+            "position": [
+                22,
+                418,
+                69,
+                432
+            ]
+        },
+        {
+            "text": "23",
+            "confidence": 0.9982,
+            "position": [
+                168,
+                411,
+                183,
+                425
+            ]
+        },
+        {
+            "text": "0,408",
+            "confidence": 0.9826,
+            "position": [
+                216,
+                411,
+                243,
+                426
+            ]
+        },
+        {
+            "text": "9,384",
+            "confidence": 0.9738,
+            "position": [
+                290,
+                412,
+                318,
+                425
+            ]
+        },
+        {
+            "text": "0.000",
+            "confidence": 0.8687,
+            "position": [
+                363,
+                412,
+                391,
+                425
+            ]
+        },
+        {
+            "text": "9,384",
+            "confidence": 0.9109,
+            "position": [
+                436,
+                412,
+                462,
+                424
+            ]
+        },
+        {
+            "text": "Redevance fixe domestique ONAS",
+            "confidence": 0.9548,
+            "position": [
+                22,
+                437,
+                147,
+                450
+            ]
+        },
+        {
+            "text": "1",
+            "confidence": 0.9961,
+            "position": [
+                168,
+                437,
+                181,
+                450
+            ]
+        },
+        {
+            "text": "5,865",
+            "confidence": 0.9958,
+            "position": [
+                216,
+                436,
+                243,
+                451
+            ]
+        },
+        {
+            "text": "5,865",
+            "confidence": 0.9811,
+            "position": [
+                290,
+                436,
+                318,
+                451
+            ]
+        },
+        {
+            "text": "0,000",
+            "confidence": 0.9376,
+            "position": [
+                364,
+                437,
+                390,
+                449
+            ]
+        },
+        {
+            "text": "5,865",
+            "confidence": 0.9947,
+            "position": [
+                436,
+                436,
+                463,
+                451
+            ]
+        },
+        {
+            "text": "Comsommation EAU",
+            "confidence": 0.9413,
+            "position": [
+                23,
+                458,
+                99,
+                468
+            ]
+        },
+        {
+            "text": "43",
+            "confidence": 0.9995,
+            "position": [
+                168,
+                457,
+                184,
+                470
+            ]
+        },
+        {
+            "text": "0,810",
+            "confidence": 0.9946,
+            "position": [
+                217,
+                457,
+                242,
+                469
+            ]
+        },
+        {
+            "text": "34,830",
+            "confidence": 0.995,
+            "position": [
+                290,
+                456,
+                320,
+                470
+            ]
+        },
+        {
+            "text": "6,618",
+            "confidence": 0.9364,
+            "position": [
+                364,
+                457,
+                390,
+                469
+            ]
+        },
+        {
+            "text": "41,448",
+            "confidence": 0.9733,
+            "position": [
+                436,
+                456,
+                468,
+                470
+            ]
+        },
+        {
+            "text": "Frais fixe",
+            "confidence": 0.9949,
+            "position": [
+                21,
+                475,
+                62,
+                489
+            ]
+        },
+        {
+            "text": "1",
+            "confidence": 0.9964,
+            "position": [
+                167,
+                475,
+                181,
+                488
+            ]
+        },
+        {
+            "text": "9,000",
+            "confidence": 0.8732,
+            "position": [
+                216,
+                474,
+                243,
+                489
+            ]
+        },
+        {
+            "text": "9,000",
+            "confidence": 0.912,
+            "position": [
+                290,
+                474,
+                317,
+                489
+            ]
+        },
+        {
+            "text": "3.710",
+            "confidence": 0.9046,
+            "position": [
+                362,
+                474,
+                391,
+                489
+            ]
+        },
+        {
+            "text": "10.710",
+            "confidence": 0.9698,
+            "position": [
+                435,
+                474,
+                468,
+                489
+            ]
+        },
+        {
+            "text": "Ancien report",
+            "confidence": 0.993,
+            "position": [
+                23,
+                496,
+                76,
+                507
+            ]
+        },
+        {
+            "text": "1",
+            "confidence": 0.9965,
+            "position": [
+                167,
+                494,
+                180,
+                508
+            ]
+        },
+        {
+            "text": "0.012",
+            "confidence": 0.9112,
+            "position": [
+                216,
+                493,
+                243,
+                508
+            ]
+        },
+        {
+            "text": "0.012",
+            "confidence": 0.9667,
+            "position": [
+                290,
+                493,
+                317,
+                508
+            ]
+        },
+        {
+            "text": "0.000",
+            "confidence": 0.9357,
+            "position": [
+                363,
+                493,
+                391,
+                508
+            ]
+        },
+        {
+            "text": "0.012",
+            "confidence": 0.9688,
+            "position": [
+                436,
+                493,
+                463,
+                508
+            ]
+        },
+        {
+            "text": "Nouveau report",
+            "confidence": 0.9513,
+            "position": [
+                22,
+                513,
+                83,
+                526
+            ]
+        },
+        {
+            "text": "1",
+            "confidence": 0.9715,
+            "position": [
+                168,
+                515,
+                179,
+                525
+            ]
+        },
+        {
+            "text": "-0,003",
+            "confidence": 0.9646,
+            "position": [
+                217,
+                512,
+                246,
+                526
+            ]
+        },
+        {
+            "text": "-0.003",
+            "confidence": 0.9184,
+            "position": [
+                290,
+                512,
+                319,
+                526
+            ]
+        },
+        {
+            "text": "0,000",
+            "confidence": 0.8764,
+            "position": [
+                363,
+                512,
+                390,
+                526
+            ]
+        },
+        {
+            "text": "-0,003",
+            "confidence": 0.9904,
+            "position": [
+                436,
+                512,
+                465,
+                526
+            ]
+        },
+        {
+            "text": "Moutant total HT =",
+            "confidence": 0.9376,
+            "position": [
+                277,
+                528,
+                350,
+                538
+            ]
+        },
+        {
+            "text": "71,828",
+            "confidence": 0.9958,
+            "position": [
+                411,
+                527,
+                439,
+                540
+            ]
+        },
+        {
+            "text": "Montant total TVA=",
+            "confidence": 0.9784,
+            "position": [
+                277,
+                539,
+                354,
+                551
+            ]
+        },
+        {
+            "text": "9.772",
+            "confidence": 0.9623,
+            "position": [
+                411,
+                537,
+                439,
+                552
+            ]
+        },
+        {
+            "text": "Montant total TTC -",
+            "confidence": 0.8816,
+            "position": [
+                274,
+                547,
+                355,
+                562
+            ]
+        },
+        {
+            "text": "81,600",
+            "confidence": 0.9189,
+            "position": [
+                410,
+                548,
+                440,
+                563
+            ]
+        },
+        {
+            "text": "2092-2",
+            "confidence": 0.8755,
+            "position": [
+                19,
+                571,
+                167,
+                584
+            ]
+        },
+        {
+            "text": "Tel : 71 887 000 ",
+            "confidence": 0.9195,
+            "position": [
+                229,
+                567,
+                326,
+                582
+            ]
+        },
+        {
+            "text": "R.C.C0111892008",
+            "confidence": 0.7963,
+            "position": [
+                359,
+                568,
+                517,
+                581
+            ]
+        },
+        {
+            "text": "AV.Slimane ben slimane el manar 2 - tunis 2092",
+            "confidence": 0.9387,
+            "position": [
+                20,
+                589,
+                208,
+                602
+            ]
+        },
+        {
+            "text": "FAX:71 871 000 a Matricule fiscal 1455J/A/M/000 3 ",
+            "confidence": 0.8742,
+            "position": [
+                228,
+                585,
+                516,
+                601
+            ]
+        },
+        {
+            "text": "E-mail:sonede@sonede.comtkty ",
+            "confidence": 0.8743,
+            "position": [
+                196,
+                607,
+                372,
+                620
+            ]
+        }
+    ],
+    "number_of_lines": 82,
+    "average_confidence": 0.9383,
+    "processing_time_seconds": 33.344
+}

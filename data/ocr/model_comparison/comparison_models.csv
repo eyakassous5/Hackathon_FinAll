@@ -1,0 +1,11 @@
+﻿filename;model;confidence_percent;number_of_lines;time_seconds
+facture_001.jpg;server;99.5;24;17.561
+facture_004.jpg;server;85.63;87;31.458
+ticket_001.jpg;server;94.92;18;9.066
+ticket_002.jpg;server;90.88;47;29.404
+mixte_002.jpg;server;80.13;155;73.828
+facture_001.jpg;mobile;99.85;24;8.766
+facture_004.jpg;mobile;84.26;88;27.358
+ticket_001.jpg;mobile;93.36;19;5.06
+ticket_002.jpg;mobile;89.77;42;12.832
+mixte_002.jpg;mobile;76.93;156;38.906

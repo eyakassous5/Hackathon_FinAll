@@ -1,0 +1,460 @@
+{
+    "filename": "ticket_002_contrast.png",
+    "language": "fr",
+    "raw_text": "REWE\nBallindamm 40\n20095 Hamburg\nTel. : 040-27169854\nUID Nr. : DE812706034\nEUR\nSMOOTHIE REWE\n0,99 \nBANANE BIO\n0, 640 kg ×\n1,99 EUR/kg\n1,27 B\nAPFEL HONEYCRISP\n2,99 B\n5 GUM SWEET\n0,99 B\nSUMME\nEUR\n6,24\nGeg. BAR\nEURUR\n21,54\nRückgeld BAR\n1, 30\nSteuer\n%\nNetto\nSteuer\n2,0%\n8:30\nGesantbetrag\n\n27.10.2018\n17:00\nBon-Nr. :5499\nMarkt:0112\nKasse:5\nBed. :959595\n**\nNoch keine PAYBACK Karte?\nFür diesen Einkauf hätten Sie\n3 Punkte erhalten!\nGleich hier am REwE Service-Punkt im Markt\nanmelden oder auf www. rewe. de/payback\n***********************",
+    "lines": [
+        {
+            "text": "REWE",
+            "confidence": 0.9991,
+            "position": [
+                248,
+                104,
+                293,
+                132
+            ]
+        },
+        {
+            "text": "Ballindamm 40",
+            "confidence": 0.9762,
+            "position": [
+                203,
+                118,
+                327,
+                150
+            ]
+        },
+        {
+            "text": "20095 Hamburg",
+            "confidence": 0.9798,
+            "position": [
+                203,
+                136,
+                326,
+                165
+            ]
+        },
+        {
+            "text": "Tel. : 040-27169854",
+            "confidence": 0.9067,
+            "position": [
+                183,
+                151,
+                355,
+                182
+            ]
+        },
+        {
+            "text": "UID Nr. : DE812706034",
+            "confidence": 0.9303,
+            "position": [
+                173,
+                167,
+                363,
+                199
+            ]
+        },
+        {
+            "text": "EUR",
+            "confidence": 0.9996,
+            "position": [
+                403,
+                190,
+                439,
+                214
+            ]
+        },
+        {
+            "text": "SMOOTHIE REWE",
+            "confidence": 0.9967,
+            "position": [
+                92,
+                210,
+                213,
+                235
+            ]
+        },
+        {
+            "text": "0,99 ",
+            "confidence": 0.8687,
+            "position": [
+                392,
+                205,
+                461,
+                233
+            ]
+        },
+        {
+            "text": "BANANE BIO",
+            "confidence": 0.9584,
+            "position": [
+                90,
+                227,
+                186,
+                251
+            ]
+        },
+        {
+            "text": "0, 640 kg ×",
+            "confidence": 0.8924,
+            "position": [
+                105,
+                242,
+                208,
+                267
+            ]
+        },
+        {
+            "text": "1,99 EUR/kg",
+            "confidence": 0.9932,
+            "position": [
+                225,
+                242,
+                331,
+                263
+            ]
+        },
+        {
+            "text": "1,27 B",
+            "confidence": 0.8737,
+            "position": [
+                395,
+                241,
+                458,
+                266
+            ]
+        },
+        {
+            "text": "APFEL HONEYCRISP",
+            "confidence": 0.9978,
+            "position": [
+                86,
+                260,
+                237,
+                286
+            ]
+        },
+        {
+            "text": "2,99 B",
+            "confidence": 0.9611,
+            "position": [
+                393,
+                261,
+                458,
+                285
+            ]
+        },
+        {
+            "text": "5 GUM SWEET",
+            "confidence": 0.7141,
+            "position": [
+                84,
+                277,
+                191,
+                305
+            ]
+        },
+        {
+            "text": "0,99 B",
+            "confidence": 0.9008,
+            "position": [
+                394,
+                277,
+                460,
+                302
+            ]
+        },
+        {
+            "text": "SUMME",
+            "confidence": 0.9991,
+            "position": [
+                83,
+                315,
+                133,
+                338
+            ]
+        },
+        {
+            "text": "EUR",
+            "confidence": 0.9994,
+            "position": [
+                306,
+                314,
+                344,
+                340
+            ]
+        },
+        {
+            "text": "6,24",
+            "confidence": 0.9951,
+            "position": [
+                394,
+                313,
+                441,
+                339
+            ]
+        },
+        {
+            "text": "Geg. BAR",
+            "confidence": 0.9898,
+            "position": [
+                78,
+                348,
+                159,
+                377
+            ]
+        },
+        {
+            "text": "EURUR",
+            "confidence": 0.6931,
+            "position": [
+                300,
+                345,
+                347,
+                400
+            ]
+        },
+        {
+            "text": "21,54",
+            "confidence": 0.9941,
+            "position": [
+                384,
+                351,
+                441,
+                378
+            ]
+        },
+        {
+            "text": "Rückgeld BAR",
+            "confidence": 0.9745,
+            "position": [
+                79,
+                368,
+                196,
+                394
+            ]
+        },
+        {
+            "text": "1, 30",
+            "confidence": 0.8366,
+            "position": [
+                386,
+                368,
+                441,
+                395
+            ]
+        },
+        {
+            "text": "Steuer",
+            "confidence": 0.9826,
+            "position": [
+                77,
+                407,
+                125,
+                426
+            ]
+        },
+        {
+            "text": "%",
+            "confidence": 0.7132,
+            "position": [
+                133,
+                411,
+                142,
+                421
+            ]
+        },
+        {
+            "text": "Netto",
+            "confidence": 0.998,
+            "position": [
+                208,
+                406,
+                251,
+                428
+            ]
+        },
+        {
+            "text": "Steuer",
+            "confidence": 0.989,
+            "position": [
+                302,
+                406,
+                354,
+                432
+            ]
+        },
+        {
+            "text": "2,0%",
+            "confidence": 0.6397,
+            "position": [
+                112,
+                434,
+                141,
+                451
+            ]
+        },
+        {
+            "text": "8:30",
+            "confidence": 0.8497,
+            "position": [
+                318,
+                433,
+                352,
+                467
+            ]
+        },
+        {
+            "text": "Gesantbetrag",
+            "confidence": 0.9801,
+            "position": [
+                73,
+                444,
+                164,
+                469
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                433,
+                435,
+                455,
+                448
+            ]
+        },
+        {
+            "text": "27.10.2018",
+            "confidence": 0.9951,
+            "position": [
+                81,
+                478,
+                182,
+                502
+            ]
+        },
+        {
+            "text": "17:00",
+            "confidence": 0.9998,
+            "position": [
+                222,
+                478,
+                280,
+                503
+            ]
+        },
+        {
+            "text": "Bon-Nr. :5499",
+            "confidence": 0.9605,
+            "position": [
+                321,
+                479,
+                449,
+                507
+            ]
+        },
+        {
+            "text": "Markt:0112",
+            "confidence": 0.9748,
+            "position": [
+                81,
+                497,
+                179,
+                522
+            ]
+        },
+        {
+            "text": "Kasse:5",
+            "confidence": 0.9969,
+            "position": [
+                220,
+                497,
+                297,
+                524
+            ]
+        },
+        {
+            "text": "Bed. :959595",
+            "confidence": 0.9669,
+            "position": [
+                320,
+                499,
+                439,
+                527
+            ]
+        },
+        {
+            "text": "**",
+            "confidence": 0.6655,
+            "position": [
+                68,
+                515,
+                470,
+                545
+            ]
+        },
+        {
+            "text": "Noch keine PAYBACK Karte?",
+            "confidence": 0.9651,
+            "position": [
+                138,
+                554,
+                397,
+                586
+            ]
+        },
+        {
+            "text": "Für diesen Einkauf hätten Sie",
+            "confidence": 0.9939,
+            "position": [
+                106,
+                591,
+                407,
+                628
+            ]
+        },
+        {
+            "text": "3 Punkte erhalten!",
+            "confidence": 0.9931,
+            "position": [
+                165,
+                613,
+                353,
+                647
+            ]
+        },
+        {
+            "text": "Gleich hier am REwE Service-Punkt im Markt",
+            "confidence": 0.985,
+            "position": [
+                53,
+                652,
+                489,
+                697
+            ]
+        },
+        {
+            "text": "anmelden oder auf www. rewe. de/payback",
+            "confidence": 0.986,
+            "position": [
+                74,
+                672,
+                458,
+                719
+            ]
+        },
+        {
+            "text": "***********************",
+            "confidence": 0.6519,
+            "position": [
+                47,
+                713,
+                329,
+                747
+            ]
+        }
+    ],
+    "number_of_lines": 45,
+    "average_confidence": 0.9048,
+    "processing_time_seconds": 29.792
+}

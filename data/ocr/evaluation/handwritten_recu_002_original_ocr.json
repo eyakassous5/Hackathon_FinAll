@@ -1,0 +1,370 @@
+{
+    "filename": "recu_002.jpg",
+    "language": "fr",
+    "raw_text": "No\nDote\nProprietaire\nQUITTANCE DE LOYER\nLocotaire\nR\nNo\nAcresse de location\nRecu de M/Mme\nla Sorme\nde\n€\na payé\ne\nau titre du palement du loyer et des charges du logement/local sis\nLoyer du //\nau / /\npour lo pêriode de location\nDate durèglement:/./\ndu/ /\nau //\nDate du réglement://\nDont quittance, ef sous réserve de fous mes droits\nDétails de la quittance de loyer\nDetals de lo quittance de loyer\nLoyer\nLoyer\nA\nProvision de charges\nProvision de charges\nLe / /\nSignoture :\nRégul. annuelle (+ ou -)\nRêgul annuele (+ ou -)\nTotal\nTotal",
+    "lines": [
+        {
+            "text": "No",
+            "confidence": 0.6849,
+            "position": [
+                0,
+                19,
+                30,
+                47
+            ]
+        },
+        {
+            "text": "Dote",
+            "confidence": 0.8864,
+            "position": [
+                117,
+                27,
+                148,
+                46
+            ]
+        },
+        {
+            "text": "Proprietaire",
+            "confidence": 0.9177,
+            "position": [
+                247,
+                19,
+                305,
+                37
+            ]
+        },
+        {
+            "text": "QUITTANCE DE LOYER",
+            "confidence": 0.9906,
+            "position": [
+                397,
+                19,
+                683,
+                46
+            ]
+        },
+        {
+            "text": "Locotaire",
+            "confidence": 0.9634,
+            "position": [
+                2,
+                48,
+                49,
+                62
+            ]
+        },
+        {
+            "text": "R",
+            "confidence": 0.944,
+            "position": [
+                219,
+                44,
+                236,
+                61
+            ]
+        },
+        {
+            "text": "No",
+            "confidence": 0.5808,
+            "position": [
+                581,
+                54,
+                608,
+                76
+            ]
+        },
+        {
+            "text": "Acresse de location",
+            "confidence": 0.971,
+            "position": [
+                2,
+                65,
+                94,
+                82
+            ]
+        },
+        {
+            "text": "Recu de M/Mme",
+            "confidence": 0.9558,
+            "position": [
+                248,
+                85,
+                343,
+                103
+            ]
+        },
+        {
+            "text": "la Sorme",
+            "confidence": 0.9026,
+            "position": [
+                640,
+                88,
+                690,
+                104
+            ]
+        },
+        {
+            "text": "de",
+            "confidence": 0.9989,
+            "position": [
+                249,
+                107,
+                265,
+                121
+            ]
+        },
+        {
+            "text": "€",
+            "confidence": 0.9954,
+            "position": [
+                677,
+                106,
+                690,
+                122
+            ]
+        },
+        {
+            "text": "a payé",
+            "confidence": 0.9254,
+            "position": [
+                0,
+                120,
+                43,
+                141
+            ]
+        },
+        {
+            "text": "e",
+            "confidence": 0.8226,
+            "position": [
+                109,
+                124,
+                123,
+                138
+            ]
+        },
+        {
+            "text": "au titre du palement du loyer et des charges du logement/local sis",
+            "confidence": 0.9743,
+            "position": [
+                249,
+                124,
+                542,
+                138
+            ]
+        },
+        {
+            "text": "Loyer du //",
+            "confidence": 0.814,
+            "position": [
+                2,
+                142,
+                92,
+                158
+            ]
+        },
+        {
+            "text": "au / /",
+            "confidence": 0.6387,
+            "position": [
+                109,
+                142,
+                176,
+                158
+            ]
+        },
+        {
+            "text": "pour lo pêriode de location",
+            "confidence": 0.9651,
+            "position": [
+                566,
+                142,
+                689,
+                155
+            ]
+        },
+        {
+            "text": "Date durèglement:/./",
+            "confidence": 0.8914,
+            "position": [
+                3,
+                162,
+                144,
+                176
+            ]
+        },
+        {
+            "text": "du/ /",
+            "confidence": 0.8708,
+            "position": [
+                247,
+                157,
+                311,
+                174
+            ]
+        },
+        {
+            "text": "au //",
+            "confidence": 0.634,
+            "position": [
+                331,
+                158,
+                395,
+                174
+            ]
+        },
+        {
+            "text": "Date du réglement://",
+            "confidence": 0.9045,
+            "position": [
+                471,
+                159,
+                606,
+                172
+            ]
+        },
+        {
+            "text": "Dont quittance, ef sous réserve de fous mes droits",
+            "confidence": 0.9758,
+            "position": [
+                472,
+                177,
+                689,
+                190
+            ]
+        },
+        {
+            "text": "Détails de la quittance de loyer",
+            "confidence": 0.9463,
+            "position": [
+                4,
+                188,
+                140,
+                202
+            ]
+        },
+        {
+            "text": "Detals de lo quittance de loyer",
+            "confidence": 0.9675,
+            "position": [
+                250,
+                188,
+                386,
+                202
+            ]
+        },
+        {
+            "text": "Loyer",
+            "confidence": 0.9496,
+            "position": [
+                1,
+                215,
+                33,
+                230
+            ]
+        },
+        {
+            "text": "Loyer",
+            "confidence": 0.9887,
+            "position": [
+                247,
+                214,
+                279,
+                231
+            ]
+        },
+        {
+            "text": "A",
+            "confidence": 0.9933,
+            "position": [
+                486,
+                212,
+                498,
+                225
+            ]
+        },
+        {
+            "text": "Provision de charges",
+            "confidence": 0.9823,
+            "position": [
+                2,
+                228,
+                86,
+                245
+            ]
+        },
+        {
+            "text": "Provision de charges",
+            "confidence": 0.9693,
+            "position": [
+                247,
+                228,
+                332,
+                245
+            ]
+        },
+        {
+            "text": "Le / /",
+            "confidence": 0.6695,
+            "position": [
+                486,
+                233,
+                544,
+                247
+            ]
+        },
+        {
+            "text": "Signoture :",
+            "confidence": 0.9356,
+            "position": [
+                590,
+                233,
+                642,
+                247
+            ]
+        },
+        {
+            "text": "Régul. annuelle (+ ou -)",
+            "confidence": 0.9094,
+            "position": [
+                2,
+                243,
+                97,
+                260
+            ]
+        },
+        {
+            "text": "Rêgul annuele (+ ou -)",
+            "confidence": 0.8353,
+            "position": [
+                247,
+                242,
+                344,
+                261
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9897,
+            "position": [
+                2,
+                278,
+                30,
+                294
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9812,
+            "position": [
+                246,
+                276,
+                275,
+                295
+            ]
+        }
+    ],
+    "number_of_lines": 36,
+    "average_confidence": 0.8979,
+    "processing_time_seconds": 17.24
+}

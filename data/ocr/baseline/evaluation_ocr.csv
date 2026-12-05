@@ -1,0 +1,15 @@
+﻿filename;document_type;language;lines;confidence_percent;time_seconds;status;error
+facture_001.jpg;printed;fr;24;99.5;18.048;success;
+facture_002.jpg;printed;fr;41;77.4;28.567;success;
+facture_004.jpg;printed;fr;87;85.63;42.005;success;
+facture_005.jpg;printed;fr;72;99.62;29.673;success;
+facture_006.jpg;printed;fr;78;96.61;31.636;success;
+ticket_001.jpg;receipts;fr;18;94.92;9.953;success;
+ticket_002.jpg;receipts;fr;3;73.1;23.442;success;
+recu_001.jpg;handwritten;fr;25;69.44;13.397;success;
+recu_002.jpg;handwritten;fr;36;89.79;15.245;success;
+arabe_001.jpg;arabic;ar;46;81.84;7.266;success;
+arabe_002.jpg;arabic;ar;20;90.73;6.953;success;
+mixte_001.jpg;mixed;fr;20;62.7;9.261;success;
+mixte_002.jpg;mixed;fr;155;80.13;64.858;success;
+mixte_003.jpg;mixed;fr;82;93.83;44.453;success;

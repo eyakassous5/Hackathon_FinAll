@@ -1,0 +1,420 @@
+{
+    "filename": "facture_002_gray.png",
+    "language": "fr",
+    "raw_text": "MANUFACTURE DE TISSUS ET BRODERIES ARTISTIQUES\nPOUR AMEUBLEMENT\nLouis REVOIN\nDÉCORS DE FENÊTRES TENTURES MURALES\n11, Rue de l'Annonciade .. LYOM\nRIDEAUX BLANCS. STORES ET BRISE-BISE\n- - Téléphone 4.92  \nDENTELLES, TULLES. TISSUS BLANCS\nAdresse Telégraphique:\nPEINTURE DÉCORATIVE\nREVOIN-LYON\n\nTheir Betande\nCODE: A. B. C.$ ÉDITION\n10.10GJh\n1919\n38ree Jartouncone\nDoi les marchandises suivantes\n(Ad.) Meulore\nprises et payables à Lyon\nbule\n6\nde's\ndelom0\nt\nA\nde I m,\nde en10\n210\nde eG.\n3.20\n/\n19\n39.\n20,3p\nFottal\n15\ndérogent en rien au lien de paiement dans Lyon\nejena\n410\npp op xnaa v oda, of - VoN",
+    "lines": [
+        {
+            "text": "MANUFACTURE DE TISSUS ET BRODERIES ARTISTIQUES",
+            "confidence": 0.9863,
+            "position": [
+                70,
+                22,
+                510,
+                44
+            ]
+        },
+        {
+            "text": "POUR AMEUBLEMENT",
+            "confidence": 0.9923,
+            "position": [
+                257,
+                47,
+                455,
+                67
+            ]
+        },
+        {
+            "text": "Louis REVOIN",
+            "confidence": 0.9958,
+            "position": [
+                26,
+                65,
+                198,
+                106
+            ]
+        },
+        {
+            "text": "DÉCORS DE FENÊTRES TENTURES MURALES",
+            "confidence": 0.9983,
+            "position": [
+                254,
+                80,
+                542,
+                100
+            ]
+        },
+        {
+            "text": "11, Rue de l'Annonciade .. LYOM",
+            "confidence": 0.9343,
+            "position": [
+                28,
+                106,
+                196,
+                124
+            ]
+        },
+        {
+            "text": "RIDEAUX BLANCS. STORES ET BRISE-BISE",
+            "confidence": 0.9719,
+            "position": [
+                231,
+                111,
+                440,
+                124
+            ]
+        },
+        {
+            "text": "- - Téléphone 4.92  ",
+            "confidence": 0.8466,
+            "position": [
+                28,
+                126,
+                196,
+                145
+            ]
+        },
+        {
+            "text": "DENTELLES, TULLES. TISSUS BLANCS",
+            "confidence": 0.9871,
+            "position": [
+                352,
+                133,
+                542,
+                148
+            ]
+        },
+        {
+            "text": "Adresse Telégraphique:",
+            "confidence": 0.9041,
+            "position": [
+                69,
+                150,
+                158,
+                164
+            ]
+        },
+        {
+            "text": "PEINTURE DÉCORATIVE",
+            "confidence": 0.9746,
+            "position": [
+                248,
+                153,
+                374,
+                173
+            ]
+        },
+        {
+            "text": "REVOIN-LYON",
+            "confidence": 0.9962,
+            "position": [
+                30,
+                163,
+                119,
+                180
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                124,
+                163,
+                197,
+                180
+            ]
+        },
+        {
+            "text": "Their Betande",
+            "confidence": 0.6178,
+            "position": [
+                316,
+                169,
+                523,
+                213
+            ]
+        },
+        {
+            "text": "CODE: A. B. C.$ ÉDITION",
+            "confidence": 0.868,
+            "position": [
+                33,
+                183,
+                191,
+                206
+            ]
+        },
+        {
+            "text": "10.10GJh",
+            "confidence": 0.4325,
+            "position": [
+                23,
+                196,
+                141,
+                238
+            ]
+        },
+        {
+            "text": "1919",
+            "confidence": 0.7382,
+            "position": [
+                174,
+                203,
+                205,
+                230
+            ]
+        },
+        {
+            "text": "38ree Jartouncone",
+            "confidence": 0.6084,
+            "position": [
+                329,
+                207,
+                503,
+                238
+            ]
+        },
+        {
+            "text": "Doi les marchandises suivantes",
+            "confidence": 0.9844,
+            "position": [
+                58,
+                236,
+                279,
+                262
+            ]
+        },
+        {
+            "text": "(Ad.) Meulore",
+            "confidence": 0.6005,
+            "position": [
+                310,
+                236,
+                512,
+                278
+            ]
+        },
+        {
+            "text": "prises et payables à Lyon",
+            "confidence": 0.9783,
+            "position": [
+                77,
+                259,
+                257,
+                285
+            ]
+        },
+        {
+            "text": "bule",
+            "confidence": 0.6167,
+            "position": [
+                113,
+                290,
+                151,
+                320
+            ]
+        },
+        {
+            "text": "6",
+            "confidence": 0.9864,
+            "position": [
+                92,
+                327,
+                110,
+                345
+            ]
+        },
+        {
+            "text": "de's",
+            "confidence": 0.6204,
+            "position": [
+                115,
+                321,
+                145,
+                346
+            ]
+        },
+        {
+            "text": "delom0",
+            "confidence": 0.5426,
+            "position": [
+                152,
+                321,
+                231,
+                349
+            ]
+        },
+        {
+            "text": "t",
+            "confidence": 0.2317,
+            "position": [
+                267,
+                321,
+                303,
+                350
+            ]
+        },
+        {
+            "text": "A",
+            "confidence": 0.6173,
+            "position": [
+                90,
+                346,
+                108,
+                359
+            ]
+        },
+        {
+            "text": "de I m,",
+            "confidence": 0.7517,
+            "position": [
+                148,
+                340,
+                213,
+                361
+            ]
+        },
+        {
+            "text": "de en10",
+            "confidence": 0.8203,
+            "position": [
+                145,
+                357,
+                223,
+                375
+            ]
+        },
+        {
+            "text": "210",
+            "confidence": 0.7692,
+            "position": [
+                274,
+                350,
+                312,
+                378
+            ]
+        },
+        {
+            "text": "de eG.",
+            "confidence": 0.7249,
+            "position": [
+                139,
+                371,
+                227,
+                396
+            ]
+        },
+        {
+            "text": "3.20",
+            "confidence": 0.565,
+            "position": [
+                267,
+                367,
+                310,
+                397
+            ]
+        },
+        {
+            "text": "/",
+            "confidence": 0.978,
+            "position": [
+                98,
+                378,
+                104,
+                387
+            ]
+        },
+        {
+            "text": "19",
+            "confidence": 0.8195,
+            "position": [
+                360,
+                378,
+                418,
+                424
+            ]
+        },
+        {
+            "text": "39.",
+            "confidence": 0.6421,
+            "position": [
+                398,
+                370,
+                476,
+                425
+            ]
+        },
+        {
+            "text": "20,3p",
+            "confidence": 0.7621,
+            "position": [
+                260,
+                386,
+                309,
+                420
+            ]
+        },
+        {
+            "text": "Fottal",
+            "confidence": 0.8103,
+            "position": [
+                288,
+                433,
+                369,
+                483
+            ]
+        },
+        {
+            "text": "15",
+            "confidence": 0.6401,
+            "position": [
+                424,
+                449,
+                472,
+                482
+            ]
+        },
+        {
+            "text": "dérogent en rien au lien de paiement dans Lyon",
+            "confidence": 0.9452,
+            "position": [
+                538,
+                450,
+                548,
+                603
+            ]
+        },
+        {
+            "text": "ejena",
+            "confidence": 0.6757,
+            "position": [
+                154,
+                441,
+                235,
+                497
+            ]
+        },
+        {
+            "text": "410",
+            "confidence": 0.7855,
+            "position": [
+                409,
+                475,
+                473,
+                518
+            ]
+        },
+        {
+            "text": "pp op xnaa v oda, of - VoN",
+            "confidence": 0.4808,
+            "position": [
+                21,
+                573,
+                31,
+                700
+            ]
+        }
+    ],
+    "number_of_lines": 41,
+    "average_confidence": 0.761,
+    "processing_time_seconds": 22.831
+}

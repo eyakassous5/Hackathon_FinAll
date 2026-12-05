@@ -1,0 +1,210 @@
+{
+    "filename": "mixte_001_denoise.png",
+    "language": "fr",
+    "raw_text": "Fournisseur\n\nFACTURE\n\n№°\n\nClient\n\nDate\n\nQt0\nDésignations \nUMont \nMedalité de paiement\nA   a à  \n  \nCo\nMontast TTC\nLe Réceptisnaie \nLe Foarnisr ",
+    "lines": [
+        {
+            "text": "Fournisseur",
+            "confidence": 0.9521,
+            "position": [
+                12,
+                13,
+                56,
+                28
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                122,
+                12,
+                157,
+                32
+            ]
+        },
+        {
+            "text": "FACTURE",
+            "confidence": 0.9981,
+            "position": [
+                203,
+                8,
+                264,
+                26
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                277,
+                4,
+                337,
+                29
+            ]
+        },
+        {
+            "text": "№°",
+            "confidence": 0.6829,
+            "position": [
+                218,
+                28,
+                236,
+                45
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                291,
+                31,
+                318,
+                47
+            ]
+        },
+        {
+            "text": "Client",
+            "confidence": 0.9062,
+            "position": [
+                196,
+                55,
+                223,
+                71
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                310,
+                52,
+                347,
+                75
+            ]
+        },
+        {
+            "text": "Date",
+            "confidence": 0.9971,
+            "position": [
+                9,
+                81,
+                32,
+                97
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                151,
+                79,
+                185,
+                103
+            ]
+        },
+        {
+            "text": "Qt0",
+            "confidence": 0.633,
+            "position": [
+                9,
+                103,
+                50,
+                122
+            ]
+        },
+        {
+            "text": "Désignations ",
+            "confidence": 0.9462,
+            "position": [
+                96,
+                107,
+                186,
+                121
+            ]
+        },
+        {
+            "text": "UMont ",
+            "confidence": 0.603,
+            "position": [
+                236,
+                107,
+                341,
+                121
+            ]
+        },
+        {
+            "text": "Medalité de paiement",
+            "confidence": 0.9531,
+            "position": [
+                10,
+                366,
+                73,
+                376
+            ]
+        },
+        {
+            "text": "A   a à  ",
+            "confidence": 0.6026,
+            "position": [
+                9,
+                377,
+                121,
+                390
+            ]
+        },
+        {
+            "text": "  ",
+            "confidence": 0.6751,
+            "position": [
+                150,
+                376,
+                231,
+                393
+            ]
+        },
+        {
+            "text": "Co",
+            "confidence": 0.5481,
+            "position": [
+                241,
+                376,
+                279,
+                394
+            ]
+        },
+        {
+            "text": "Montast TTC",
+            "confidence": 0.9408,
+            "position": [
+                241,
+                387,
+                286,
+                398
+            ]
+        },
+        {
+            "text": "Le Réceptisnaie ",
+            "confidence": 0.6803,
+            "position": [
+                33,
+                413,
+                106,
+                428
+            ]
+        },
+        {
+            "text": "Le Foarnisr ",
+            "confidence": 0.7273,
+            "position": [
+                265,
+                411,
+                329,
+                425
+            ]
+        }
+    ],
+    "number_of_lines": 20,
+    "average_confidence": 0.5923,
+    "processing_time_seconds": 11.235
+}

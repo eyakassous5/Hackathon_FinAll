@@ -1,0 +1,930 @@
+{
+    "filename": "facture_004_denoise.png",
+    "language": "fr",
+    "raw_text": "Pym\nFACTURE\nFASHION\nTUNISIE\nRESIDENT\nDATE\nN° CLIENT\nNUMÉRO\nSOFI PROD\n30-09-2024\nC2018\nFA242312\n036 RUE ALHOUDAYBIA LA SOUKRA\n2036 LA SOUKRA\nTUNIS TUNISIE\nAdresse Livraison :\nSOFIPROD\nCommande Client :\nMF1596486CAM000\n2001\nCODE ARTICLE\nDÉSIGNATIONARTICLE\n \nQUANTITÉ\n251\n6\nREMOSE\n\nPRIX U.\nTOTAL\n€\n€\nTND\nBL N°\nBL313835\nDU 18-09-2024\nKO-HSP62162\nHSPEC-THERM N/REPERE\n200\n2.15\n430.00 €\n1452.80001\nKO-OL75162\nPAP CRAFT BRUN NON PERFORE 75/B5gn\n162CM\n150\n1,20\n1$0.00 €\n608.250DT\nPRYM FASERON FUNISTE\nImpasaa\n4 86031\nTel 71 830 3 - Fax: 71 206 852\n2.. La Chayupia- 2035 Tures\nLag th No\nvy\nLon\na\n30108120\n23\n3361\neagi\nMarchandise demeure notre propriété jusqu'au règlement de cette facture\nMONTANT TOTAL EN\n:\n610,00 €\n2 061,068 DINARS\nSoit an toutes lattres2061\nNombre de Colis : Nb. Cols\n14\nPoids Total : Poids Total:\n.350.000\nMode de Paiement :\nPaiement Par ChèqSAβiESR NS'di'sd24F17 00012801 BHB T T, Ouvert Chez la Banque de l'Habitat.\nCompte N° :\nAgence Charguia Tunis\nCompte en DTC : TN59 14 902 902 1017 004371 31 BHBK TN TT, Ouvert Chez la Banque de l'Habitat\nAgence Charguia Tunis\nPrym Fashion Tunisie\n\nimp N°1, Rue 8603 Z.J. la Charguia 1 - 2035 Tunis\n71.206.85282-71.80.205\n13, 8007 1M\nTel:00216.71.850.325 - Fax : 00216.71.206.852\nE-mall : pfit@ignet.tn\nPym\nR.C. : B 17675 1997\nEP\nphigt.nyh\n8 (7675 (9g\nIF : N° 341616 ZIA/M/000\n343614 ZA/M6006-3",
+    "lines": [
+        {
+            "text": "Pym",
+            "confidence": 0.7978,
+            "position": [
+                242,
+                6,
+                321,
+                54
+            ]
+        },
+        {
+            "text": "FACTURE",
+            "confidence": 0.9999,
+            "position": [
+                37,
+                54,
+                111,
+                67
+            ]
+        },
+        {
+            "text": "FASHION",
+            "confidence": 0.9891,
+            "position": [
+                255,
+                55,
+                311,
+                72
+            ]
+        },
+        {
+            "text": "TUNISIE",
+            "confidence": 0.9951,
+            "position": [
+                256,
+                68,
+                309,
+                78
+            ]
+        },
+        {
+            "text": "RESIDENT",
+            "confidence": 0.9995,
+            "position": [
+                389,
+                59,
+                437,
+                68
+            ]
+        },
+        {
+            "text": "DATE",
+            "confidence": 0.9994,
+            "position": [
+                31,
+                85,
+                63,
+                99
+            ]
+        },
+        {
+            "text": "N° CLIENT",
+            "confidence": 0.9728,
+            "position": [
+                103,
+                86,
+                158,
+                97
+            ]
+        },
+        {
+            "text": "NUMÉRO",
+            "confidence": 0.9931,
+            "position": [
+                188,
+                84,
+                236,
+                98
+            ]
+        },
+        {
+            "text": "SOFI PROD",
+            "confidence": 0.9953,
+            "position": [
+                374,
+                89,
+                435,
+                100
+            ]
+        },
+        {
+            "text": "30-09-2024",
+            "confidence": 0.9995,
+            "position": [
+                48,
+                104,
+                96,
+                115
+            ]
+        },
+        {
+            "text": "C2018",
+            "confidence": 0.9999,
+            "position": [
+                113,
+                106,
+                143,
+                117
+            ]
+        },
+        {
+            "text": "FA242312",
+            "confidence": 0.9978,
+            "position": [
+                205,
+                105,
+                263,
+                119
+            ]
+        },
+        {
+            "text": "036 RUE ALHOUDAYBIA LA SOUKRA",
+            "confidence": 0.9859,
+            "position": [
+                373,
+                109,
+                530,
+                119
+            ]
+        },
+        {
+            "text": "2036 LA SOUKRA",
+            "confidence": 0.955,
+            "position": [
+                370,
+                128,
+                447,
+                140
+            ]
+        },
+        {
+            "text": "TUNIS TUNISIE",
+            "confidence": 0.9919,
+            "position": [
+                372,
+                121,
+                440,
+                131
+            ]
+        },
+        {
+            "text": "Adresse Livraison :",
+            "confidence": 0.996,
+            "position": [
+                12,
+                132,
+                104,
+                146
+            ]
+        },
+        {
+            "text": "SOFIPROD",
+            "confidence": 0.9984,
+            "position": [
+                129,
+                137,
+                180,
+                148
+            ]
+        },
+        {
+            "text": "Commande Client :",
+            "confidence": 0.9987,
+            "position": [
+                12,
+                147,
+                105,
+                160
+            ]
+        },
+        {
+            "text": "MF1596486CAM000",
+            "confidence": 0.9981,
+            "position": [
+                374,
+                141,
+                460,
+                151
+            ]
+        },
+        {
+            "text": "2001",
+            "confidence": 0.5334,
+            "position": [
+                21,
+                162,
+                86,
+                177
+            ]
+        },
+        {
+            "text": "CODE ARTICLE",
+            "confidence": 0.9949,
+            "position": [
+                10,
+                174,
+                90,
+                187
+            ]
+        },
+        {
+            "text": "DÉSIGNATIONARTICLE",
+            "confidence": 0.9994,
+            "position": [
+                150,
+                174,
+                271,
+                187
+            ]
+        },
+        {
+            "text": " ",
+            "confidence": 0.493,
+            "position": [
+                174,
+                166,
+                250,
+                176
+            ]
+        },
+        {
+            "text": "QUANTITÉ",
+            "confidence": 0.9421,
+            "position": [
+                327,
+                171,
+                383,
+                188
+            ]
+        },
+        {
+            "text": "251",
+            "confidence": 0.7585,
+            "position": [
+                334,
+                166,
+                377,
+                176
+            ]
+        },
+        {
+            "text": "6",
+            "confidence": 0.2883,
+            "position": [
+                398,
+                162,
+                440,
+                179
+            ]
+        },
+        {
+            "text": "REMOSE",
+            "confidence": 0.9654,
+            "position": [
+                459,
+                173,
+                487,
+                184
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                504,
+                164,
+                547,
+                178
+            ]
+        },
+        {
+            "text": "PRIX U.",
+            "confidence": 0.9616,
+            "position": [
+                401,
+                176,
+                440,
+                187
+            ]
+        },
+        {
+            "text": "TOTAL",
+            "confidence": 0.9996,
+            "position": [
+                508,
+                176,
+                545,
+                187
+            ]
+        },
+        {
+            "text": "€",
+            "confidence": 0.4761,
+            "position": [
+                408,
+                190,
+                417,
+                199
+            ]
+        },
+        {
+            "text": "€",
+            "confidence": 0.8744,
+            "position": [
+                478,
+                190,
+                487,
+                199
+            ]
+        },
+        {
+            "text": "TND",
+            "confidence": 0.9998,
+            "position": [
+                510,
+                189,
+                533,
+                200
+            ]
+        },
+        {
+            "text": "BL N°",
+            "confidence": 0.9463,
+            "position": [
+                108,
+                206,
+                138,
+                216
+            ]
+        },
+        {
+            "text": "BL313835",
+            "confidence": 0.9999,
+            "position": [
+                142,
+                206,
+                188,
+                217
+            ]
+        },
+        {
+            "text": "DU 18-09-2024",
+            "confidence": 0.9819,
+            "position": [
+                203,
+                204,
+                276,
+                220
+            ]
+        },
+        {
+            "text": "KO-HSP62162",
+            "confidence": 0.9911,
+            "position": [
+                33,
+                240,
+                92,
+                251
+            ]
+        },
+        {
+            "text": "HSPEC-THERM N/REPERE",
+            "confidence": 0.9768,
+            "position": [
+                110,
+                241,
+                208,
+                251
+            ]
+        },
+        {
+            "text": "200",
+            "confidence": 0.9999,
+            "position": [
+                341,
+                240,
+                361,
+                252
+            ]
+        },
+        {
+            "text": "2.15",
+            "confidence": 0.9446,
+            "position": [
+                419,
+                240,
+                442,
+                251
+            ]
+        },
+        {
+            "text": "430.00 €",
+            "confidence": 0.9632,
+            "position": [
+                447,
+                240,
+                488,
+                251
+            ]
+        },
+        {
+            "text": "1452.80001",
+            "confidence": 0.9952,
+            "position": [
+                490,
+                240,
+                534,
+                250
+            ]
+        },
+        {
+            "text": "KO-OL75162",
+            "confidence": 0.995,
+            "position": [
+                32,
+                271,
+                87,
+                282
+            ]
+        },
+        {
+            "text": "PAP CRAFT BRUN NON PERFORE 75/B5gn",
+            "confidence": 0.9395,
+            "position": [
+                109,
+                270,
+                265,
+                285
+            ]
+        },
+        {
+            "text": "162CM",
+            "confidence": 0.9996,
+            "position": [
+                110,
+                281,
+                138,
+                292
+            ]
+        },
+        {
+            "text": "150",
+            "confidence": 0.9997,
+            "position": [
+                342,
+                272,
+                361,
+                284
+            ]
+        },
+        {
+            "text": "1,20",
+            "confidence": 0.9336,
+            "position": [
+                421,
+                272,
+                444,
+                283
+            ]
+        },
+        {
+            "text": "1$0.00 €",
+            "confidence": 0.876,
+            "position": [
+                442,
+                272,
+                488,
+                283
+            ]
+        },
+        {
+            "text": "608.250DT",
+            "confidence": 0.9875,
+            "position": [
+                492,
+                272,
+                534,
+                282
+            ]
+        },
+        {
+            "text": "PRYM FASERON FUNISTE",
+            "confidence": 0.8825,
+            "position": [
+                280,
+                382,
+                399,
+                401
+            ]
+        },
+        {
+            "text": "Impasaa",
+            "confidence": 0.7035,
+            "position": [
+                288,
+                397,
+                334,
+                409
+            ]
+        },
+        {
+            "text": "4 86031",
+            "confidence": 0.4978,
+            "position": [
+                337,
+                393,
+                384,
+                408
+            ]
+        },
+        {
+            "text": "Tel 71 830 3 - Fax: 71 206 852",
+            "confidence": 0.8114,
+            "position": [
+                281,
+                411,
+                401,
+                428
+            ]
+        },
+        {
+            "text": "2.. La Chayupia- 2035 Tures",
+            "confidence": 0.7552,
+            "position": [
+                290,
+                402,
+                390,
+                419
+            ]
+        },
+        {
+            "text": "Lag th No",
+            "confidence": 0.4561,
+            "position": [
+                59,
+                417,
+                166,
+                465
+            ]
+        },
+        {
+            "text": "vy",
+            "confidence": 0.3651,
+            "position": [
+                68,
+                464,
+                96,
+                485
+            ]
+        },
+        {
+            "text": "Lon",
+            "confidence": 0.5366,
+            "position": [
+                91,
+                452,
+                133,
+                480
+            ]
+        },
+        {
+            "text": "a",
+            "confidence": 0.2657,
+            "position": [
+                77,
+                485,
+                97,
+                503
+            ]
+        },
+        {
+            "text": "30108120",
+            "confidence": 0.7857,
+            "position": [
+                90,
+                455,
+                187,
+                504
+            ]
+        },
+        {
+            "text": "23",
+            "confidence": 0.866,
+            "position": [
+                178,
+                475,
+                224,
+                506
+            ]
+        },
+        {
+            "text": "3361",
+            "confidence": 0.9999,
+            "position": [
+                194,
+                502,
+                231,
+                530
+            ]
+        },
+        {
+            "text": "eagi",
+            "confidence": 0.5065,
+            "position": [
+                189,
+                517,
+                234,
+                544
+            ]
+        },
+        {
+            "text": "Marchandise demeure notre propriété jusqu'au règlement de cette facture",
+            "confidence": 0.9736,
+            "position": [
+                106,
+                557,
+                425,
+                572
+            ]
+        },
+        {
+            "text": "MONTANT TOTAL EN",
+            "confidence": 0.9826,
+            "position": [
+                12,
+                586,
+                118,
+                599
+            ]
+        },
+        {
+            "text": ":",
+            "confidence": 0.9531,
+            "position": [
+                177,
+                589,
+                185,
+                599
+            ]
+        },
+        {
+            "text": "610,00 €",
+            "confidence": 0.9829,
+            "position": [
+                482,
+                583,
+                535,
+                600
+            ]
+        },
+        {
+            "text": "2 061,068 DINARS",
+            "confidence": 0.9906,
+            "position": [
+                444,
+                597,
+                535,
+                612
+            ]
+        },
+        {
+            "text": "Soit an toutes lattres2061",
+            "confidence": 0.9265,
+            "position": [
+                41,
+                610,
+                152,
+                626
+            ]
+        },
+        {
+            "text": "Nombre de Colis : Nb. Cols",
+            "confidence": 0.9701,
+            "position": [
+                10,
+                626,
+                137,
+                642
+            ]
+        },
+        {
+            "text": "14",
+            "confidence": 0.9999,
+            "position": [
+                138,
+                628,
+                151,
+                636
+            ]
+        },
+        {
+            "text": "Poids Total : Poids Total:",
+            "confidence": 0.9461,
+            "position": [
+                165,
+                626,
+                279,
+                642
+            ]
+        },
+        {
+            "text": ".350.000",
+            "confidence": 0.9601,
+            "position": [
+                274,
+                624,
+                312,
+                638
+            ]
+        },
+        {
+            "text": "Mode de Paiement :",
+            "confidence": 0.9951,
+            "position": [
+                311,
+                628,
+                400,
+                643
+            ]
+        },
+        {
+            "text": "Paiement Par ChèqSAβiESR NS'di'sd24F17 00012801 BHB T T, Ouvert Chez la Banque de l'Habitat.",
+            "confidence": 0.732,
+            "position": [
+                5,
+                647,
+                521,
+                673
+            ]
+        },
+        {
+            "text": "Compte N° :",
+            "confidence": 0.943,
+            "position": [
+                7,
+                665,
+                65,
+                676
+            ]
+        },
+        {
+            "text": "Agence Charguia Tunis",
+            "confidence": 0.9931,
+            "position": [
+                94,
+                664,
+                199,
+                677
+            ]
+        },
+        {
+            "text": "Compte en DTC : TN59 14 902 902 1017 004371 31 BHBK TN TT, Ouvert Chez la Banque de l'Habitat",
+            "confidence": 0.9664,
+            "position": [
+                91,
+                674,
+                522,
+                690
+            ]
+        },
+        {
+            "text": "Agence Charguia Tunis",
+            "confidence": 0.9986,
+            "position": [
+                93,
+                685,
+                199,
+                698
+            ]
+        },
+        {
+            "text": "Prym Fashion Tunisie",
+            "confidence": 0.9926,
+            "position": [
+                24,
+                698,
+                147,
+                711
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                450,
+                697,
+                548,
+                716
+            ]
+        },
+        {
+            "text": "imp N°1, Rue 8603 Z.J. la Charguia 1 - 2035 Tunis",
+            "confidence": 0.9384,
+            "position": [
+                25,
+                714,
+                181,
+                724
+            ]
+        },
+        {
+            "text": "71.206.85282-71.80.205",
+            "confidence": 0.6821,
+            "position": [
+                452,
+                722,
+                547,
+                734
+            ]
+        },
+        {
+            "text": "13, 8007 1M",
+            "confidence": 0.4952,
+            "position": [
+                480,
+                713,
+                547,
+                725
+            ]
+        },
+        {
+            "text": "Tel:00216.71.850.325 - Fax : 00216.71.206.852",
+            "confidence": 0.9449,
+            "position": [
+                26,
+                723,
+                175,
+                733
+            ]
+        },
+        {
+            "text": "E-mall : pfit@ignet.tn",
+            "confidence": 0.8871,
+            "position": [
+                25,
+                733,
+                92,
+                743
+            ]
+        },
+        {
+            "text": "Pym",
+            "confidence": 0.9632,
+            "position": [
+                242,
+                730,
+                277,
+                752
+            ]
+        },
+        {
+            "text": "R.C. : B 17675 1997",
+            "confidence": 0.938,
+            "position": [
+                25,
+                741,
+                90,
+                752
+            ]
+        },
+        {
+            "text": "EP",
+            "confidence": 0.9955,
+            "position": [
+                298,
+                734,
+                316,
+                747
+            ]
+        },
+        {
+            "text": "phigt.nyh",
+            "confidence": 0.4166,
+            "position": [
+                476,
+                735,
+                546,
+                742
+            ]
+        },
+        {
+            "text": "8 (7675 (9g",
+            "confidence": 0.4911,
+            "position": [
+                480,
+                741,
+                547,
+                751
+            ]
+        },
+        {
+            "text": "IF : N° 341616 ZIA/M/000",
+            "confidence": 0.9267,
+            "position": [
+                25,
+                751,
+                107,
+                761
+            ]
+        },
+        {
+            "text": "343614 ZA/M6006-3",
+            "confidence": 0.5186,
+            "position": [
+                489,
+                753,
+                546,
+                760
+            ]
+        }
+    ],
+    "number_of_lines": 92,
+    "average_confidence": 0.8523,
+    "processing_time_seconds": 35.821
+}

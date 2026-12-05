@@ -1,0 +1,210 @@
+{
+    "filename": "mixte_001.jpg",
+    "language": "fr",
+    "raw_text": "Fournisseur\nFACTURE\nL\n\nN°\nd\nClient\n\nDate\n\nQué\nDésignations \nPUiMontant \nMedalité de paiement\nA   a à  \n   \nCo\nMontant TTC\nLe Réceptisnaie \nLe Foarnisseur ",
+    "lines": [
+        {
+            "text": "Fournisseur",
+            "confidence": 0.9406,
+            "position": [
+                10,
+                9,
+                57,
+                29
+            ]
+        },
+        {
+            "text": "FACTURE",
+            "confidence": 0.9977,
+            "position": [
+                203,
+                8,
+                264,
+                26
+            ]
+        },
+        {
+            "text": "L",
+            "confidence": 0.4752,
+            "position": [
+                276,
+                2,
+                338,
+                29
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                122,
+                12,
+                157,
+                32
+            ]
+        },
+        {
+            "text": "N°",
+            "confidence": 0.7351,
+            "position": [
+                219,
+                30,
+                234,
+                44
+            ]
+        },
+        {
+            "text": "d",
+            "confidence": 0.344,
+            "position": [
+                292,
+                31,
+                318,
+                46
+            ]
+        },
+        {
+            "text": "Client",
+            "confidence": 0.9145,
+            "position": [
+                196,
+                55,
+                223,
+                71
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                310,
+                52,
+                348,
+                74
+            ]
+        },
+        {
+            "text": "Date",
+            "confidence": 0.9815,
+            "position": [
+                9,
+                81,
+                32,
+                97
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                152,
+                81,
+                185,
+                101
+            ]
+        },
+        {
+            "text": "Qué",
+            "confidence": 0.5746,
+            "position": [
+                10,
+                103,
+                50,
+                122
+            ]
+        },
+        {
+            "text": "Désignations ",
+            "confidence": 0.9542,
+            "position": [
+                96,
+                106,
+                187,
+                120
+            ]
+        },
+        {
+            "text": "PUiMontant ",
+            "confidence": 0.5801,
+            "position": [
+                236,
+                107,
+                341,
+                120
+            ]
+        },
+        {
+            "text": "Medalité de paiement",
+            "confidence": 0.9399,
+            "position": [
+                9,
+                366,
+                73,
+                376
+            ]
+        },
+        {
+            "text": "A   a à  ",
+            "confidence": 0.5972,
+            "position": [
+                9,
+                377,
+                121,
+                390
+            ]
+        },
+        {
+            "text": "   ",
+            "confidence": 0.6733,
+            "position": [
+                151,
+                377,
+                231,
+                391
+            ]
+        },
+        {
+            "text": "Co",
+            "confidence": 0.5669,
+            "position": [
+                241,
+                376,
+                279,
+                394
+            ]
+        },
+        {
+            "text": "Montant TTC",
+            "confidence": 0.9279,
+            "position": [
+                241,
+                388,
+                286,
+                398
+            ]
+        },
+        {
+            "text": "Le Réceptisnaie ",
+            "confidence": 0.6954,
+            "position": [
+                33,
+                413,
+                107,
+                428
+            ]
+        },
+        {
+            "text": "Le Foarnisseur ",
+            "confidence": 0.6409,
+            "position": [
+                266,
+                411,
+                330,
+                425
+            ]
+        }
+    ],
+    "number_of_lines": 20,
+    "average_confidence": 0.627,
+    "processing_time_seconds": 14.349
+}

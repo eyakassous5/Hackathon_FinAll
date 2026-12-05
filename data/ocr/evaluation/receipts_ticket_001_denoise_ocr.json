@@ -1,0 +1,180 @@
+{
+    "filename": "ticket_001_denoise.png",
+    "language": "fr",
+    "raw_text": "* FACTURE *\nTABLE N\n172\nT1me In: 26-07 09:35\n1 P.D Berbere\n18,500\n1 P.D Matin-Sale\n19,500\nTotal\n38,000\nEspèces\n38,000\nDIMANCHE 26- 7-2020 9:24:15\nMED SAAD\nCOMMANDE N°: 10019\nMERCI DE\nVOTRE VISITE",
+    "lines": [
+        {
+            "text": "* FACTURE *",
+            "confidence": 0.9869,
+            "position": [
+                63,
+                180,
+                203,
+                204
+            ]
+        },
+        {
+            "text": "TABLE N",
+            "confidence": 0.9954,
+            "position": [
+                62,
+                195,
+                156,
+                217
+            ]
+        },
+        {
+            "text": "172",
+            "confidence": 1.0,
+            "position": [
+                281,
+                201,
+                321,
+                219
+            ]
+        },
+        {
+            "text": "T1me In: 26-07 09:35",
+            "confidence": 0.9574,
+            "position": [
+                61,
+                224,
+                190,
+                247
+            ]
+        },
+        {
+            "text": "1 P.D Berbere",
+            "confidence": 0.9967,
+            "position": [
+                72,
+                240,
+                161,
+                262
+            ]
+        },
+        {
+            "text": "18,500",
+            "confidence": 0.9969,
+            "position": [
+                281,
+                243,
+                323,
+                262
+            ]
+        },
+        {
+            "text": "1 P.D Matin-Sale",
+            "confidence": 0.9826,
+            "position": [
+                73,
+                256,
+                179,
+                276
+            ]
+        },
+        {
+            "text": "19,500",
+            "confidence": 0.9924,
+            "position": [
+                282,
+                259,
+                324,
+                277
+            ]
+        },
+        {
+            "text": "Total",
+            "confidence": 0.9996,
+            "position": [
+                84,
+                288,
+                122,
+                318
+            ]
+        },
+        {
+            "text": "38,000",
+            "confidence": 0.9838,
+            "position": [
+                280,
+                286,
+                327,
+                320
+            ]
+        },
+        {
+            "text": "Espèces",
+            "confidence": 0.9992,
+            "position": [
+                57,
+                328,
+                154,
+                361
+            ]
+        },
+        {
+            "text": "38,000",
+            "confidence": 0.9574,
+            "position": [
+                246,
+                326,
+                328,
+                360
+            ]
+        },
+        {
+            "text": "DIMANCHE 26- 7-2020 9:24:15",
+            "confidence": 0.9814,
+            "position": [
+                55,
+                368,
+                246,
+                389
+            ]
+        },
+        {
+            "text": "MED SAAD",
+            "confidence": 0.9758,
+            "position": [
+                191,
+                384,
+                272,
+                402
+            ]
+        },
+        {
+            "text": "COMMANDE N°: 10019",
+            "confidence": 0.9707,
+            "position": [
+                55,
+                402,
+                293,
+                433
+            ]
+        },
+        {
+            "text": "MERCI DE",
+            "confidence": 0.9836,
+            "position": [
+                136,
+                442,
+                242,
+                466
+            ]
+        },
+        {
+            "text": "VOTRE VISITE",
+            "confidence": 0.9939,
+            "position": [
+                111,
+                461,
+                269,
+                483
+            ]
+        }
+    ],
+    "number_of_lines": 17,
+    "average_confidence": 0.9855,
+    "processing_time_seconds": 15.144
+}

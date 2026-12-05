@@ -1,0 +1,250 @@
+{
+    "filename": "facture_001_gray.png",
+    "language": "fr",
+    "raw_text": "MERCERIE AMINA\nFournitures textiles — Nabeul, Tunisie\nFACTURE N° F001\nDate : 05/12/2026\nClient : Atelier Baya\nProduit\nQté\nTotal DT\nTissu coton\n5\n100.000\nBobines de fil\n5\n25.000\nEmballages\n10\n10.000\nTOTAL TTC\n135.000 DT\nMode de paiement\nEspèces\nStatut\nPayée\nDOCUMENT FICTIF — TEST RIZ9I",
+    "lines": [
+        {
+            "text": "MERCERIE AMINA",
+            "confidence": 0.9617,
+            "position": [
+                126,
+                27,
+                326,
+                48
+            ]
+        },
+        {
+            "text": "Fournitures textiles — Nabeul, Tunisie",
+            "confidence": 0.9952,
+            "position": [
+                85,
+                71,
+                366,
+                88
+            ]
+        },
+        {
+            "text": "FACTURE N° F001",
+            "confidence": 0.9867,
+            "position": [
+                20,
+                148,
+                192,
+                169
+            ]
+        },
+        {
+            "text": "Date : 05/12/2026",
+            "confidence": 0.9846,
+            "position": [
+                18,
+                191,
+                157,
+                211
+            ]
+        },
+        {
+            "text": "Client : Atelier Baya",
+            "confidence": 0.9774,
+            "position": [
+                17,
+                228,
+                167,
+                251
+            ]
+        },
+        {
+            "text": "Produit",
+            "confidence": 0.9999,
+            "position": [
+                17,
+                276,
+                82,
+                298
+            ]
+        },
+        {
+            "text": "Qté",
+            "confidence": 0.9998,
+            "position": [
+                221,
+                275,
+                261,
+                301
+            ]
+        },
+        {
+            "text": "Total DT",
+            "confidence": 0.9998,
+            "position": [
+                363,
+                277,
+                435,
+                299
+            ]
+        },
+        {
+            "text": "Tissu coton",
+            "confidence": 0.9999,
+            "position": [
+                17,
+                321,
+                108,
+                341
+            ]
+        },
+        {
+            "text": "5",
+            "confidence": 1.0,
+            "position": [
+                220,
+                320,
+                243,
+                342
+            ]
+        },
+        {
+            "text": "100.000",
+            "confidence": 0.9997,
+            "position": [
+                368,
+                321,
+                435,
+                342
+            ]
+        },
+        {
+            "text": "Bobines de fil",
+            "confidence": 0.9983,
+            "position": [
+                18,
+                364,
+                125,
+                385
+            ]
+        },
+        {
+            "text": "5",
+            "confidence": 1.0,
+            "position": [
+                220,
+                363,
+                243,
+                386
+            ]
+        },
+        {
+            "text": "25.000",
+            "confidence": 0.999,
+            "position": [
+                376,
+                364,
+                435,
+                386
+            ]
+        },
+        {
+            "text": "Emballages",
+            "confidence": 0.9999,
+            "position": [
+                16,
+                407,
+                109,
+                434
+            ]
+        },
+        {
+            "text": "10",
+            "confidence": 0.9989,
+            "position": [
+                222,
+                409,
+                251,
+                431
+            ]
+        },
+        {
+            "text": "10.000",
+            "confidence": 0.9999,
+            "position": [
+                376,
+                408,
+                436,
+                433
+            ]
+        },
+        {
+            "text": "TOTAL TTC",
+            "confidence": 0.9988,
+            "position": [
+                17,
+                460,
+                117,
+                484
+            ]
+        },
+        {
+            "text": "135.000 DT",
+            "confidence": 0.9999,
+            "position": [
+                309,
+                461,
+                434,
+                486
+            ]
+        },
+        {
+            "text": "Mode de paiement",
+            "confidence": 0.9978,
+            "position": [
+                17,
+                509,
+                186,
+                533
+            ]
+        },
+        {
+            "text": "Espèces",
+            "confidence": 0.999,
+            "position": [
+                360,
+                509,
+                434,
+                535
+            ]
+        },
+        {
+            "text": "Statut",
+            "confidence": 1.0,
+            "position": [
+                16,
+                553,
+                77,
+                578
+            ]
+        },
+        {
+            "text": "Payée",
+            "confidence": 0.9998,
+            "position": [
+                375,
+                552,
+                436,
+                582
+            ]
+        },
+        {
+            "text": "DOCUMENT FICTIF — TEST RIZ9I",
+            "confidence": 0.9927,
+            "position": [
+                103,
+                632,
+                349,
+                649
+            ]
+        }
+    ],
+    "number_of_lines": 24,
+    "average_confidence": 0.9954,
+    "processing_time_seconds": 22.734
+}

@@ -16,7 +16,9 @@ folders = {
     "printed": "fr",
     "receipts": "fr",
     "handwritten": "fr",
-    "arabic": "ar"
+    "arabic": "ar",
+    "mixed": "fr",
+    "digital": "fr"
 }
 
 # Extensions acceptees

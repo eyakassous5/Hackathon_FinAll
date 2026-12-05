@@ -1,0 +1,260 @@
+{
+    "filename": "recu_001_denoise.png",
+    "language": "fr",
+    "raw_text": "ANNÉEIVSÀIV/COMÉDIEFRANÇAISE.\no QUARTIER ORE\now  1774\nPETITES LOGES.\nM. c qp. & aisa\n0007\n00\n735\nJe foussigué, chargé, par procurations en Date du 28\nJanvier 1763, passée devane M°. Trutar & fons\nConfrere , Notaires au Châtelet de Paxis ; de la\nRecette générale des deniers provenants du loyer dea petitea\nLoges érablies à la Come die Françaife, reconmoia avoir\nrecu de M.\nlafonme ep Cou trouce Cing Livcen\npour le loyer one moe eladogano ghylo\"\nan evnd eRang cireydu loy\npedane l\nA Pai ce en eil fepe ce\nfoixane-Lrayo\nDeMee\n\nNoda fihetin foh Da Chastrs\nNecu Boot Suckape\nRecos lo prosent Jide fus Guokorg",
+    "lines": [
+        {
+            "text": "ANNÉEIVSÀIV/COMÉDIEFRANÇAISE.",
+            "confidence": 0.7795,
+            "position": [
+                23,
+                34,
+                351,
+                55
+            ]
+        },
+        {
+            "text": "o QUARTIER ORE",
+            "confidence": 0.8472,
+            "position": [
+                6,
+                73,
+                110,
+                88
+            ]
+        },
+        {
+            "text": "ow  1774",
+            "confidence": 0.7347,
+            "position": [
+                17,
+                82,
+                112,
+                103
+            ]
+        },
+        {
+            "text": "PETITES LOGES.",
+            "confidence": 0.9648,
+            "position": [
+                158,
+                76,
+                322,
+                98
+            ]
+        },
+        {
+            "text": "M. c qp. & aisa",
+            "confidence": 0.5762,
+            "position": [
+                57,
+                124,
+                278,
+                172
+            ]
+        },
+        {
+            "text": "0007",
+            "confidence": 0.6052,
+            "position": [
+                79,
+                111,
+                126,
+                139
+            ]
+        },
+        {
+            "text": "00",
+            "confidence": 0.26,
+            "position": [
+                154,
+                120,
+                175,
+                136
+            ]
+        },
+        {
+            "text": "735",
+            "confidence": 0.9794,
+            "position": [
+                323,
+                138,
+                363,
+                156
+            ]
+        },
+        {
+            "text": "Je foussigué, chargé, par procurations en Date du 28",
+            "confidence": 0.9001,
+            "position": [
+                64,
+                197,
+                353,
+                220
+            ]
+        },
+        {
+            "text": "Janvier 1763, passée devane M°. Trutar & fons",
+            "confidence": 0.8416,
+            "position": [
+                49,
+                218,
+                353,
+                235
+            ]
+        },
+        {
+            "text": "Confrere , Notaires au Châtelet de Paxis ; de la",
+            "confidence": 0.866,
+            "position": [
+                47,
+                233,
+                353,
+                254
+            ]
+        },
+        {
+            "text": "Recette générale des deniers provenants du loyer dea petitea",
+            "confidence": 0.8317,
+            "position": [
+                49,
+                252,
+                354,
+                269
+            ]
+        },
+        {
+            "text": "Loges érablies à la Come die Françaife, reconmoia avoir",
+            "confidence": 0.8485,
+            "position": [
+                47,
+                267,
+                356,
+                288
+            ]
+        },
+        {
+            "text": "recu de M.",
+            "confidence": 0.9821,
+            "position": [
+                48,
+                284,
+                121,
+                304
+            ]
+        },
+        {
+            "text": "lafonme ep Cou trouce Cing Livcen",
+            "confidence": 0.6597,
+            "position": [
+                49,
+                293,
+                320,
+                323
+            ]
+        },
+        {
+            "text": "pour le loyer one moe eladogano ghylo\"",
+            "confidence": 0.6404,
+            "position": [
+                44,
+                315,
+                409,
+                343
+            ]
+        },
+        {
+            "text": "an evnd eRang cireydu loy",
+            "confidence": 0.6003,
+            "position": [
+                47,
+                333,
+                257,
+                358
+            ]
+        },
+        {
+            "text": "pedane l",
+            "confidence": 0.6291,
+            "position": [
+                46,
+                347,
+                347,
+                377
+            ]
+        },
+        {
+            "text": "A Pai ce en eil fepe ce",
+            "confidence": 0.6447,
+            "position": [
+                62,
+                369,
+                359,
+                392
+            ]
+        },
+        {
+            "text": "foixane-Lrayo",
+            "confidence": 0.771,
+            "position": [
+                47,
+                388,
+                177,
+                415
+            ]
+        },
+        {
+            "text": "DeMee",
+            "confidence": 0.7133,
+            "position": [
+                164,
+                386,
+                279,
+                422
+            ]
+        },
+        {
+            "text": "",
+            "confidence": 0.0,
+            "position": [
+                322,
+                419,
+                356,
+                456
+            ]
+        },
+        {
+            "text": "Noda fihetin foh Da Chastrs",
+            "confidence": 0.5056,
+            "position": [
+                18,
+                438,
+                284,
+                468
+            ]
+        },
+        {
+            "text": "Necu Boot Suckape",
+            "confidence": 0.7258,
+            "position": [
+                84,
+                460,
+                322,
+                512
+            ]
+        },
+        {
+            "text": "Recos lo prosent Jide fus Guokorg",
+            "confidence": 0.6917,
+            "position": [
+                37,
+                494,
+                371,
+                541
+            ]
+        }
+    ],
+    "number_of_lines": 25,
+    "average_confidence": 0.7039,
+    "processing_time_seconds": 16.109
+}
