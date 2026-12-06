@@ -1,6 +1,6 @@
 
-import { useState, useEffect } from "react";
-import { scanDocument } from "./ocrApi";
+import { useState, useEffect, useRef } from "react";
+import { confirmOcrTransaction, scanDocument } from "./ocrApi";
 import "./ocr.css";
 
 // ==========================================
@@ -39,8 +39,7 @@ const translations = {
     correct: "Je veux corriger",
     confirm: "Oui, c'est correct",
     question: "Ces informations sont-elles correctes ?",
-    verified: "Informations vérifiées !",
-    notSaved: "Mode test : aucune opération enregistrée.",
+    verified: "Opération enregistrée !",
     newDocument: "Ajouter une autre facture",
     developer: "Mode développeur",
     finish: "Terminer la correction",
@@ -51,8 +50,15 @@ const translations = {
     yes: "Oui",
     no: "Non",
     review: "Certaines informations doivent être vérifiées.",
-    unsupported: "Ce document ne peut pas être confirmé comme transaction.",
+    unsupported: "Pour le moment, seules les factures peuvent être enregistrées.",
     foreign: "La devise de cette facture doit être vérifiée.",
+    fullPaidOnly: "Pour le moment, seules les factures entièrement payées peuvent être enregistrées.",
+    saveInvalid: "Vérifiez le montant, la date et la catégorie, puis réessayez.",
+    saveError: "L’opération n’a pas été enregistrée. Vérifiez votre connexion puis réessayez. Vos informations sont conservées.",
+    saving: "Enregistrement de votre opération…",
+    savedAmount: "Montant enregistré",
+    savedType: "Nature de l’opération",
+    viewMoney: "Voir mon argent",
     voiceUnavailable: "La lecture vocale n'est pas disponible sur cet appareil.",
     paidAmount: "Déjà payé",
     receivedAmount: "Déjà reçu",
@@ -100,9 +106,8 @@ const translations = {
     correct: "نحب نصلّح",
     confirm: "إي، صحيح",
     question: "المعلومات هاذي صحيحة؟",
-    verified: "تثبتنا من المعلومات!",
-    notSaved: "هذا اختبار، العملية مازالت ما تسجلتش",
-    newDocument: "زيد فاتورة أخرى",
+    verified: "تسجّلت العملية!",
+    newDocument: "نزيد فاتورة أخرى",
     developer: "المعلومات التقنية",
     finish: "كمّلت التصليح",
     selectImage: "اختار فاتورة قبل",
@@ -112,8 +117,15 @@ const translations = {
     yes: "إي",
     no: "لا",
     review: "فما معلومات يلزم تتثبت منها",
-    unsupported: "الوثيقة هاذي ما تتسجلش كعملية مالية",
+    unsupported: "في الوقت الحالي، نسجّلوا كان الفواتير",
     foreign: "يلزم تتثبت من العملة",
+    fullPaidOnly: "في الوقت الحالي، نسجّلوا كان الفاتورة اللي تخلّصت كاملة.",
+    saveInvalid: "ثبّت في المبلغ والتاريخ والصنف، وعاود جرّب.",
+    saveError: "ما تسجّلتش العملية. ثبّت في الاتصال وعاود جرّب. معلوماتك مازالت موجودة.",
+    saving: "قاعدين نسجّلوا العملية…",
+    savedAmount: "المبلغ اللي تسجّل",
+    savedType: "نوع العملية",
+    viewMoney: "نشوف فلوسي",
     voiceUnavailable: "الصوت موش متوفر في الجهاز هذا",
     paidAmount: "اللي خلّصتو",
     receivedAmount: "الفلوس اللي قبضتها",
@@ -153,7 +165,30 @@ const categories = {
   ]
 };
 
-export default function OCRScanner() {
+function createSubmissionId() {
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+function fitsDatabaseAmount(value) {
+  const cents = value * 100;
+  const roundedCents = Math.round(cents);
+  return (
+    Number.isSafeInteger(roundedCents) &&
+    Math.abs(cents - roundedCents) < 1e-7 &&
+    value <= 99_999_999.99
+  );
+}
+
+export default function OCRScanner({
+  userId = 1,
+  onNavigate,
+  onLanguageChange,
+} = {}) {
 
   // ==========================================
   // ETATS REACT
@@ -174,6 +209,10 @@ export default function OCRScanner() {
 
   const [amountReviewed, setAmountReviewed] = useState(false);
   const [paymentReviewed, setPaymentReviewed] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [savedTransaction, setSavedTransaction] = useState(null);
+  const submissionId = useRef(null);
+  const savingRef = useRef(false);
 
   const [error, setError] = useState("");
   const [technicalError, setTechnicalError] = useState("");
@@ -220,6 +259,22 @@ export default function OCRScanner() {
 
   }
 
+  function changeLanguage(nextLanguage) {
+
+    stopSpeech();
+    setLanguage(nextLanguage);
+    onLanguageChange?.(nextLanguage);
+    if (!onLanguageChange) {
+      try {
+        localStorage.setItem("riz9i-lang", nextLanguage);
+      } catch {
+        // The standalone OCR page can be used with storage disabled.
+      }
+    }
+    setError("");
+
+  }
+
   // ==========================================
   // IMPORTATION DU DOCUMENT
   // ==========================================
@@ -238,6 +293,8 @@ export default function OCRScanner() {
     setError("");
     setTechnicalError("");
     setValidated(false);
+    setSavedTransaction(null);
+    submissionId.current = null;
     setEditing(false);
     setAmountReviewed(false);
     setPaymentReviewed(false);
@@ -317,6 +374,8 @@ export default function OCRScanner() {
   function updateField(field, value) {
 
     stopSpeech();
+    submissionId.current = null;
+    setSavedTransaction(null);
 
     setFinancial(previous => ({
       ...previous,
@@ -358,9 +417,7 @@ export default function OCRScanner() {
     detectedTotal !== originalLLMAmount;
 
   const supportedDocument =
-    ["Invoice", "Receipt", "Photo"].includes(
-      financial?.document_type
-    );
+    financial?.document_type === "Invoice";
 
   const availableCategories =
     categories[financial?.transaction_type] || [];
@@ -531,6 +588,8 @@ export default function OCRScanner() {
   function useSuggestedAmount() {
 
     stopSpeech();
+    submissionId.current = null;
+    setSavedTransaction(null);
 
     if (detectedTotal == null) return;
 
@@ -681,10 +740,12 @@ export default function OCRScanner() {
   }
 
   // ==========================================
-  // CONFIRMATION LOCALE
+  // CONFIRMATION ET ENREGISTREMENT
   // ==========================================
 
-  function confirmResult() {
+  async function confirmResult() {
+
+    if (savingRef.current) return;
 
     const categoryValid =
       availableCategories.some(
@@ -732,6 +793,14 @@ export default function OCRScanner() {
 
     }
 
+    if (financial.payment_status !== "Paid") {
+
+      setError(t.fullPaidOnly);
+      setEditing(true);
+      return;
+
+    }
+
     if (!amountReviewed) {
 
       setError(t.verifyAmount);
@@ -757,6 +826,24 @@ export default function OCRScanner() {
 
     }
 
+    if (!fitsDatabaseAmount(total)) {
+
+      setError(t.saveInvalid);
+      setEditing(true);
+      return;
+
+    }
+
+    if (paidAmount == null || paidAmount !== total) {
+
+      setError(t.fullPaidOnly);
+      setEditing(true);
+      return;
+
+    }
+
+    savingRef.current = true;
+    setSaving(true);
     setFinancial(previous => ({
       ...previous,
       amount: total,
@@ -765,10 +852,40 @@ export default function OCRScanner() {
 
     setError("");
     setEditing(false);
-    setValidated(true);
 
-    // Confirmation locale seulement.
-    // Aucune insertion dans Supabase.
+    try {
+
+      if (!submissionId.current) {
+        submissionId.current = createSubmissionId();
+      }
+
+      const saved = await confirmOcrTransaction({
+        submission_id: submissionId.current,
+        user_id: userId,
+        document_type: financial.document_type,
+        currency: financial.currency,
+        transaction_date: financial.transaction_date,
+        transaction_type: financial.transaction_type,
+        category: financial.category,
+        amount_tnd: total,
+        paid_amount_tnd: paidAmount,
+        payment_status: financial.payment_status,
+        is_business_transaction: financial.is_business_transaction
+      });
+
+      setSavedTransaction(saved);
+      setValidated(true);
+
+    } catch (saveError) {
+
+      setError(saveError.status === 422 ? t.saveInvalid : t.saveError);
+
+    } finally {
+
+      savingRef.current = false;
+      setSaving(false);
+
+    }
 
   }
 
@@ -785,6 +902,10 @@ export default function OCRScanner() {
     setResult(null);
     setFinancial(null);
     setValidated(false);
+    setSavedTransaction(null);
+    submissionId.current = null;
+    savingRef.current = false;
+    setSaving(false);
     setEditing(false);
     setAmountReviewed(false);
     setPaymentReviewed(false);
@@ -826,22 +947,14 @@ export default function OCRScanner() {
 
           <button
             className={language === "fr" ? "active" : ""}
-            onClick={() => {
-              stopSpeech();
-              setLanguage("fr");
-              setError("");
-            }}
+            onClick={() => changeLanguage("fr")}
           >
             Français
           </button>
 
           <button
             className={language === "ar" ? "active" : ""}
-            onClick={() => {
-              stopSpeech();
-              setLanguage("ar");
-              setError("");
-            }}
+            onClick={() => changeLanguage("ar")}
           >
             تونسي
           </button>
@@ -1504,6 +1617,8 @@ export default function OCRScanner() {
                     value={financial.transaction_type ?? ""}
                     onChange={e => {
 
+                      submissionId.current = null;
+                      setSavedTransaction(null);
                       setFinancial(previous => ({
                         ...previous,
                         transaction_type: e.target.value,
@@ -1677,17 +1792,27 @@ export default function OCRScanner() {
 
                 <h3>{t.question}</h3>
 
+                {saving && (
+                  <div className="baya-saving" role="status">
+                    <span className="baya-spinner" aria-hidden="true" />
+                    {t.saving}
+                  </div>
+                )}
+
                 <div className="baya-action-grid">
 
                   <button
                     className="baya-primary"
+                    disabled={saving}
+                    aria-busy={saving}
                     onClick={confirmResult}
                   >
-                    ✓ {t.confirm}
+                    {saving ? t.saving : `✓ ${t.confirm}`}
                   </button>
 
                   <button
                     className="baya-secondary"
+                    disabled={saving}
                     onClick={() => setEditing(true)}
                   >
                     ✎ {t.correct}
@@ -1709,17 +1834,33 @@ export default function OCRScanner() {
 
                 <h2>{t.verified}</h2>
 
-                <p>{t.notSaved}</p>
+                <p>
+                  <strong>{t.savedType} :</strong>{" "}
+                  {savedTransaction?.transaction_type === "Income" ? t.income : t.expense}
+                </p>
 
-                <button
-                  className="baya-secondary"
-                  onClick={() => {
-                    setValidated(false);
-                    setEditing(true);
-                  }}
-                >
-                  {t.correct}
-                </button>
+                <p>
+                  <strong>{t.savedAmount} :</strong>{" "}
+                  {money(savedTransaction?.amount_tnd)}
+                </p>
+
+                <div className="baya-success-actions">
+                  <a
+                    className="baya-primary"
+                    href="/mon-argent"
+                    onClick={(event) => {
+                      if (onNavigate) {
+                        onLanguageChange?.(language);
+                        onNavigate(event, "/mon-argent");
+                      }
+                    }}
+                  >
+                    {t.viewMoney}
+                  </a>
+                  <button className="baya-secondary" onClick={resetDocument}>
+                    {t.newDocument}
+                  </button>
+                </div>
 
               </div>
 

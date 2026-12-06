@@ -3,16 +3,18 @@ import Dashboard from "./pages/Dashboard.jsx";
 import Home from "./pages/Home.jsx";
 import Money from "./pages/Money.jsx";
 import VoiceAssistant from "./pages/VoiceAssistant.jsx";
+import FinancialTwin from "./pages/FinancialTwin.jsx";
 import OCRScanner from "./ocr/OCRScanner.jsx";
 import { useLang } from "./i18n.jsx";
 
 export default function App({ userId }) {
   const [pathname, setPathname] = useState(window.location.pathname);
-  const { t, lang } = useLang();
+  const { t, lang, setLang } = useLang();
   const isHomePage = pathname === "/" || pathname === "/index.html";
   const isDashboardPage = pathname === "/passeport-financier";
   const isVoicePage = pathname === "/assistant-vocal";
   const isMoneyPage = pathname === "/mon-argent";
+  const isFinancialTwinPage = pathname === "/tester-une-idee";
   const isScannerPage = pathname === "/scanner-facture";
 
   useEffect(() => {
@@ -24,13 +26,15 @@ export default function App({ userId }) {
         ? "RIZ9I – Mon assistant vocal"
         : isMoneyPage
           ? lang === "ar" ? "RIZ9I – فلوسي" : "RIZ9I – Mon argent"
+          : isFinancialTwinPage
+            ? lang === "ar" ? "RIZ9I – نجرّب فكرة" : "RIZ9I – Tester une idée"
           : isScannerPage
             ? lang === "ar" ? "RIZ9I – الفواتير متاعي" : "RIZ9I – Mon espace factures"
             : isDashboardPage
               ? lang === "ar" ? "RIZ9I – ملفي المالي" : "RIZ9I – Mon passeport financier"
               : "RIZ9I";
     return () => window.removeEventListener("popstate", updatePath);
-  }, [isDashboardPage, isHomePage, isMoneyPage, isScannerPage, isVoicePage, lang, t]);
+  }, [isDashboardPage, isFinancialTwinPage, isHomePage, isMoneyPage, isScannerPage, isVoicePage, lang, t]);
 
   function navigate(event, path) {
     if (
@@ -86,9 +90,17 @@ export default function App({ userId }) {
       {isHomePage ? (
         <Home onNavigate={navigate} />
       ) : isScannerPage ? (
-        <main className="ocr-web-page"><OCRScanner /></main>
+        <main className="ocr-web-page">
+          <OCRScanner
+            userId={userId}
+            onNavigate={navigate}
+            onLanguageChange={setLang}
+          />
+        </main>
       ) : isVoicePage ? (
         <VoiceAssistant userId={userId} />
+      ) : isFinancialTwinPage ? (
+        <FinancialTwin userId={userId} />
       ) : isMoneyPage ? (
         <Money userId={userId} />
       ) : (

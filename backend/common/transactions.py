@@ -43,20 +43,29 @@ def category_id(name: str, transaction_type: str) -> int:
 
 def create_transaction(tx: TransactionCreate) -> dict:
     """Enregistre une transaction en attente de confirmation par l'artisane."""
+    category = category_id(tx.category, tx.transaction_type)
     rows = db.execute(
         """
-        INSERT INTO transactions (user_id, transaction_date, transaction_type, category_id,
-                                  amount_tnd, input_source, payment_status, order_id)
-        VALUES (%s, COALESCE(%s, CURRENT_DATE), %s, %s, %s, %s, %s, %s)
-        RETURNING transaction_id
+        WITH inserted AS (
+            INSERT INTO transactions (user_id, transaction_date, transaction_type, category_id,
+                                      amount_tnd, input_source, payment_status, order_id)
+            VALUES (%s, COALESCE(%s, CURRENT_DATE), %s, %s, %s, %s, %s, %s)
+            RETURNING transaction_id, user_id, transaction_date, transaction_type, category_id,
+                      amount_tnd, input_source, confirmation_status, evidence_status,
+                      payment_status, order_id
+        )
+        SELECT i.transaction_id, i.user_id, i.transaction_date, i.transaction_type,
+               c.category_name AS category, i.amount_tnd::float AS amount_tnd, i.input_source,
+               i.confirmation_status, i.evidence_status, i.payment_status, i.order_id
+        FROM inserted i JOIN categories c ON c.category_id = i.category_id
         """,
         (
             tx.user_id, tx.transaction_date, tx.transaction_type,
-            category_id(tx.category, tx.transaction_type),
+            category,
             tx.amount_tnd, tx.input_source, tx.payment_status, tx.order_id,
         ),
     )
-    return get_transaction(rows[0]["transaction_id"])
+    return rows[0]
 
 
 def get_transaction(transaction_id: int) -> dict | None:

@@ -7,6 +7,7 @@ const DESTINATIONS = [
   { key: "money", path: "/mon-argent", icon: "wallet" },
   { key: "voice", path: "/assistant-vocal", icon: "voice" },
   { key: "passport", path: "/passeport-financier", icon: "passport" },
+  { key: "twin", path: "/tester-une-idee", icon: "twin" },
 ];
 
 function CardIcon({ name }) {
@@ -33,6 +34,15 @@ function CardIcon({ name }) {
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <rect x="18" y="7" width="12" height="24" rx="6" />
         <path d="M11 23a13 13 0 0 0 26 0M24 36v6m-8 0h16" />
+      </svg>
+    );
+  }
+  if (name === "twin") {
+    return (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 5v8m0 22v8M5 24h8m22 0h8M10.6 10.6l5.7 5.7m15.4 15.4 5.7 5.7m0-26.8-5.7 5.7m-15.4 15.4-5.7 5.7" />
+        <circle cx="24" cy="24" r="8" />
+        <path d="m21 24 2 2 4-5" />
       </svg>
     );
   }

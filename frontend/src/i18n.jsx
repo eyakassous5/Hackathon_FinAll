@@ -25,6 +25,7 @@ const TEXTES = {
     "home.card.money": "Voir mon argent",
     "home.card.voice": "Parler à mon assistant",
     "home.card.passport": "Mon passeport financier",
+    "home.card.twin": "Tester une idée",
 
     "app.loading": "Chargement des chiffres…",
     "app.error": "Impossible de joindre le backend. Est-il lancé sur le port 8000 ?",
@@ -141,6 +142,7 @@ const TEXTES = {
     "home.card.money": "نشوف فلوسي",
     "home.card.voice": "نحكي مع المساعد",
     "home.card.passport": "ملفي المالي",
+    "home.card.twin": "نجرّب فكرة",
 
     "app.loading": "جاري تحميل الأرقام…",
     "app.error": "ما نجّمناش نتّصلو بالخادم. ثبّت إلّي هو خدّام على المنفذ 8000.",

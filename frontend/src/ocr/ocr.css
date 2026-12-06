@@ -347,6 +347,42 @@
   background: var(--light-green);
 }
 
+.baya-card a.baya-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.baya-success-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.baya-success-actions > * {
+  margin: 0;
+}
+
+.baya-saving {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-weight: 650;
+}
+
+.baya-saving .baya-spinner {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  margin: 0;
+  border-width: 3px;
+}
+
 .baya-listen {
   background: #e0f2fe;
   color: #0369a1;
@@ -360,6 +396,11 @@
 .baya-card button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.baya-card a:focus-visible {
+  outline: 3px solid #7cc4a8;
+  outline-offset: 3px;
 }
 
 .baya-action-grid {
@@ -900,7 +941,8 @@
   }
 
   .baya-financial-grid,
-  .baya-action-grid {
+  .baya-action-grid,
+  .baya-success-actions {
     grid-template-columns: 1fr;
   }
 

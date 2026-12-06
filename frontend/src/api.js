@@ -96,6 +96,16 @@ export const api = {
   dashboard: (userId, period = "all") =>
     request(`/dashboard/${userId}?period=${encodeURIComponent(period)}`),
 
+  financialTwinOrders: (userId) =>
+    request(`/financial-twin/${userId}/orders`),
+
+  calculateFinancialTwin: (scenario, options = {}) =>
+    request("/financial-twin/calculate", {
+      method: "POST",
+      body: JSON.stringify(scenario),
+      ...options,
+    }),
+
   transactions: (userId, limit = 500) =>
     request(`/transactions/user/${userId}?limit=${limit}`),
 

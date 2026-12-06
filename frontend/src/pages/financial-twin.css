@@ -1,0 +1,278 @@
+.twin-page {
+  min-height: calc(100vh - 64px);
+  padding: clamp(24px, 5vw, 56px) 16px;
+  background: var(--soft);
+}
+.twin-wrap {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  display: grid;
+  gap: 20px;
+}
+.twin-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 5vw, 44px);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 86% 16%, #7a9d4929, transparent 30%),
+    var(--g);
+  color: #fff;
+}
+.twin-hero .langs { flex: 0 0 auto; }
+.twin-eyebrow {
+  margin: 0 0 8px;
+  color: var(--lime);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.twin-hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 48px);
+}
+.twin-hero p:last-child {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: #e1ece6;
+  font-size: clamp(17px, 2vw, 20px);
+}
+.twin-section {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: 0 8px 26px #10231e0a;
+}
+.twin-section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(21px, 2.5vw, 27px);
+}
+.twin-scenarios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.twin-scenario {
+  min-height: 104px;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 18px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+.twin-scenario:hover,
+.twin-scenario[aria-pressed="true"] {
+  border-color: #398272;
+  background: var(--soft);
+}
+.twin-scenario strong { font-size: 18px; }
+.twin-scenario span,
+.twin-muted { color: var(--mute); font-size: 14px; }
+.twin-order-section > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.twin-order-section select {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 17px;
+}
+.twin-retry {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--g);
+  border-radius: 10px;
+  background: var(--g);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.twin-order-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin-top: 16px;
+}
+.twin-order-facts p {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.twin-order-facts p span,
+.twin-order-facts p strong { display: block; }
+.twin-order-facts p span { color: var(--mute); font-size: 13px; }
+.twin-order-facts p strong { margin-top: 3px; }
+.twin-order-facts .twin-order-help {
+  grid-column: 1 / -1;
+  color: var(--mute);
+  background: transparent;
+  padding-inline: 0;
+}
+.twin-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.twin-field {
+  display: grid;
+  gap: 7px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.twin-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.twin-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 18px;
+  align-items: center;
+  margin-top: 24px;
+  font-weight: 700;
+}
+.twin-slider output {
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: var(--lime);
+  color: var(--g);
+  font-variant-numeric: tabular-nums;
+}
+.twin-slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--g);
+  cursor: pointer;
+}
+.twin-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.twin-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--g);
+}
+.twin-repayment-fields { margin-block: 16px; }
+.twin-calculating,
+.twin-error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--mute);
+  text-align: center;
+  font-weight: 650;
+}
+.twin-error { color: var(--coral); }
+.twin-results { border-color: #95b9a7; }
+.twin-result-headings,
+.twin-result-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.twin-result-headings {
+  color: var(--mute);
+  font-size: 14px;
+}
+.twin-result-row strong { font-size: 16px; }
+.twin-result-row span {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.twin-explanation {
+  margin: 18px 0 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--soft);
+  font-size: 17px;
+}
+.twin-listen {
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1px solid var(--g);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--g);
+  font-weight: 700;
+  cursor: pointer;
+}
+.twin-listen span { margin-inline-end: 8px; }
+.twin-repayment-result {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.twin-repayment-result h3 { margin: 0 0 10px; font-size: 19px; }
+.twin-repayment-result dl { margin: 0; }
+.twin-repayment-result dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.twin-repayment-result dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.twin-repayment-result p,
+.twin-disclaimer {
+  margin: 12px 0 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+.twin-disclaimer {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+:root[lang="ar"] .twin-page { font-family: "Noto Sans Arabic", Inter, sans-serif; }
+:root[lang="ar"] .twin-hero h1 { line-height: 1.35; }
+@media (max-width: 700px) {
+  .twin-hero { flex-direction: column; }
+  .twin-scenarios { grid-template-columns: minmax(0, 1fr); }
+  .twin-order-facts,
+  .twin-fields { grid-template-columns: minmax(0, 1fr); }
+  .twin-result-headings,
+  .twin-result-row { grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .twin-result-headings { font-size: 12px; }
+  .twin-result-row strong { font-size: 14px; }
+  .twin-result-row span { font-size: 15px; }
+}

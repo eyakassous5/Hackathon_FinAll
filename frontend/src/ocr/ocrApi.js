@@ -1,3 +1,19 @@
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "http://localhost:8000"
+).replace(/\/+$/, "");
+
+async function throwApiError(response, fallback) {
+  const body = await response.json().catch(() => null);
+  const error = new Error(
+    typeof body?.detail === "string"
+      ? body.detail
+      : `${fallback} (${response.status})`
+  );
+  error.status = response.status;
+  throw error;
+}
+
 export async function scanDocument(file, lang = "fr") {
 
   const formData = new FormData();
@@ -5,13 +21,7 @@ export async function scanDocument(file, lang = "fr") {
   formData.append("file", file);
   formData.append("lang", lang);
 
-  const baseURL = (
-    import.meta.env.VITE_API_URL ||
-    "http://localhost:8000"
-  ).replace(/\/+$/, "");
-
-  const response = await fetch(
-    `${baseURL}/ocr/extract`,
+  const response = await fetch(`${API_URL}/ocr/extract`,
     {
       method: "POST",
       body: formData
@@ -19,14 +29,21 @@ export async function scanDocument(file, lang = "fr") {
   );
 
   if (!response.ok) {
+    await throwApiError(response, "Erreur API OCR");
+  }
 
-    const error = await response.json().catch(() => ({}));
+  return response.json();
+}
 
-    throw new Error(
-      typeof error.detail === "string"
-        ? error.detail
-        : `Erreur API OCR (${response.status})`
-    );
+export async function confirmOcrTransaction(transaction) {
+  const response = await fetch(`${API_URL}/ocr/confirm`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(transaction),
+  });
+
+  if (!response.ok) {
+    await throwApiError(response, "Enregistrement impossible");
   }
 
   return response.json();
