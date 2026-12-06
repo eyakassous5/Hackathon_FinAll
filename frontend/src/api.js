@@ -96,6 +96,9 @@ export const api = {
   dashboard: (userId, period = "all") =>
     request(`/dashboard/${userId}?period=${encodeURIComponent(period)}`),
 
+  transactions: (userId, limit = 500) =>
+    request(`/transactions/user/${userId}?limit=${limit}`),
+
   suggestions: () => request("/assistant/suggestions"),
 
   resume: (userId, period = "all", lang = "fr") =>
