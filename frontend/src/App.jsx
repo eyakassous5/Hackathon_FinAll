@@ -4,6 +4,7 @@ import Home from "./pages/Home.jsx";
 import Money from "./pages/Money.jsx";
 import VoiceAssistant from "./pages/VoiceAssistant.jsx";
 import FinancialTwin from "./pages/FinancialTwin.jsx";
+import MicrofinanceReadiness from "./pages/MicrofinanceReadiness.jsx";
 import OCRScanner from "./ocr/OCRScanner.jsx";
 import { useLang } from "./i18n.jsx";
 
@@ -15,6 +16,7 @@ export default function App({ userId }) {
   const isVoicePage = pathname === "/assistant-vocal";
   const isMoneyPage = pathname === "/mon-argent";
   const isFinancialTwinPage = pathname === "/tester-une-idee";
+  const isScoringPage = pathname === "/dossier-financement";
   const isScannerPage = pathname === "/scanner-facture";
 
   useEffect(() => {
@@ -28,13 +30,15 @@ export default function App({ userId }) {
           ? lang === "ar" ? "RIZ9I – فلوسي" : "RIZ9I – Mon argent"
           : isFinancialTwinPage
             ? lang === "ar" ? "RIZ9I – نجرّب فكرة" : "RIZ9I – Tester une idée"
-          : isScannerPage
-            ? lang === "ar" ? "RIZ9I – الفواتير متاعي" : "RIZ9I – Mon espace factures"
-            : isDashboardPage
-              ? lang === "ar" ? "RIZ9I – ملفي المالي" : "RIZ9I – Mon passeport financier"
-              : "RIZ9I";
+            : isScoringPage
+              ? lang === "ar" ? "RIZ9I – ملف التمويل" : "RIZ9I – Dossier de financement"
+              : isScannerPage
+                ? lang === "ar" ? "RIZ9I – الفواتير متاعي" : "RIZ9I – Mon espace factures"
+                : isDashboardPage
+                  ? lang === "ar" ? "RIZ9I – ملفي المالي" : "RIZ9I – Mon passeport financier"
+                  : "RIZ9I";
     return () => window.removeEventListener("popstate", updatePath);
-  }, [isDashboardPage, isFinancialTwinPage, isHomePage, isMoneyPage, isScannerPage, isVoicePage, lang, t]);
+  }, [isDashboardPage, isFinancialTwinPage, isHomePage, isMoneyPage, isScannerPage, isScoringPage, isVoicePage, lang, t]);
 
   function navigate(event, path) {
     if (
@@ -85,6 +89,13 @@ export default function App({ userId }) {
           >
             {t("nav.voice")}
           </a>
+          <a
+            href="/dossier-financement"
+            aria-current={isScoringPage ? "page" : undefined}
+            onClick={(event) => navigate(event, "/dossier-financement")}
+          >
+            {t("nav.scoring")}
+          </a>
         </nav>
       </header>
       {isHomePage ? (
@@ -101,6 +112,8 @@ export default function App({ userId }) {
         <VoiceAssistant userId={userId} />
       ) : isFinancialTwinPage ? (
         <FinancialTwin userId={userId} />
+      ) : isScoringPage ? (
+        <MicrofinanceReadiness userId={userId} />
       ) : isMoneyPage ? (
         <Money userId={userId} />
       ) : (

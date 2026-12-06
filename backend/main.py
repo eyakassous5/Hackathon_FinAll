@@ -8,6 +8,7 @@ from backend.dashboard.router import router as dashboard_router
 from backend.assistant.router import router as assistant_router
 from backend.transactions.router import router as transactions_router
 from backend.financial_twin.router import router as financial_twin_router
+from backend.scoring.router import router as scoring_router
 
 
 # Creation de l'application
@@ -34,6 +35,7 @@ app.include_router(dashboard_router)
 app.include_router(assistant_router)
 app.include_router(transactions_router)
 app.include_router(financial_twin_router)
+app.include_router(scoring_router)
 
 
 # Page principale

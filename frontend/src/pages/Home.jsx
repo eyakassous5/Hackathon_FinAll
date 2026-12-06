@@ -8,6 +8,7 @@ const DESTINATIONS = [
   { key: "voice", path: "/assistant-vocal", icon: "voice" },
   { key: "passport", path: "/passeport-financier", icon: "passport" },
   { key: "twin", path: "/tester-une-idee", icon: "twin" },
+  { key: "scoring", path: "/dossier-financement", icon: "passport" },
 ];
 
 function CardIcon({ name }) {

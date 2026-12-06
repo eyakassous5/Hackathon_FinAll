@@ -106,6 +106,15 @@ export const api = {
       ...options,
     }),
 
+  scoringReadiness: (userId) =>
+    request(`/scoring/${userId}`),
+
+  simulateFinancing: (scenario) =>
+    request("/scoring/simulate-financing", {
+      method: "POST",
+      body: JSON.stringify(scenario),
+    }),
+
   transactions: (userId, limit = 500) =>
     request(`/transactions/user/${userId}?limit=${limit}`),
 

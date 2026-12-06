@@ -18,6 +18,7 @@ const TEXTES = {
     "nav.passport": "Mon passeport",
     "nav.money": "Mon argent",
     "nav.voice": "Assistant vocal",
+    "nav.scoring": "Dossier de financement",
 
     "home.greeting": "Bonjour Baya",
     "home.welcome": "Bienvenue dans ton espace. Que veux-tu faire aujourd’hui ?",
@@ -26,6 +27,7 @@ const TEXTES = {
     "home.card.voice": "Parler à mon assistant",
     "home.card.passport": "Mon passeport financier",
     "home.card.twin": "Tester une idée",
+    "home.card.scoring": "Préparer mon dossier",
 
     "app.loading": "Chargement des chiffres…",
     "app.error": "Impossible de joindre le backend. Est-il lancé sur le port 8000 ?",
@@ -135,6 +137,7 @@ const TEXTES = {
     "nav.passport": "ملفي المالي",
     "nav.money": "فلوسي",
     "nav.voice": "المساعد الصوتي",
+    "nav.scoring": "ملف التمويل",
 
     "home.greeting": "عسلامة يا بيّة",
     "home.welcome": "مرحبا بيك. شنوة تحبّي تعمل اليوم؟",
@@ -143,6 +146,7 @@ const TEXTES = {
     "home.card.voice": "نحكي مع المساعد",
     "home.card.passport": "ملفي المالي",
     "home.card.twin": "نجرّب فكرة",
+    "home.card.scoring": "نحضّر ملف التمويل",
 
     "app.loading": "جاري تحميل الأرقام…",
     "app.error": "ما نجّمناش نتّصلو بالخادم. ثبّت إلّي هو خدّام على المنفذ 8000.",
