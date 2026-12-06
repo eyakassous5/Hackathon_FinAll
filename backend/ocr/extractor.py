@@ -19,6 +19,8 @@ def extract_financial_data(raw_text):
 
     # Extraction intelligente avec Qwen
     data = analyze_text(raw_text)
+    original_llm_data = dict(data)
+    llm_elapsed = round(time.perf_counter() - start, 3)
 
     # Verification des regles financieres
     data = validate_financial_data(
@@ -29,11 +31,9 @@ def extract_financial_data(raw_text):
     return {
 
         "financial_data": data,
+        "original_llm_data": original_llm_data,
 
-        "llm_time_seconds": round(
-            time.perf_counter() - start,
-            3
-        ),
+        "llm_time_seconds": llm_elapsed,
 
         "requires_user_confirmation": True
     }

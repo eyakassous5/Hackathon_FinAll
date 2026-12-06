@@ -34,6 +34,7 @@ def analyze_document(image_path, lang="fr"):
         "ocr": ocr_result,
 
         "financial_data": financial_data,
+        "original_llm_data": llm_result["original_llm_data"],
 
         "llm_time_seconds": llm_result[
             "llm_time_seconds"

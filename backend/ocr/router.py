@@ -15,7 +15,7 @@ from fastapi import (
 
 from PIL import Image, UnidentifiedImageError
 from backend.ocr.service import analyze_document
-from backend.ocr.financial_parser import extract_total_tnd
+from backend.ocr.financial_parser import extract_financial_fields
 
 
 router = APIRouter(
@@ -95,7 +95,8 @@ def extract_ocr(
 
             raw_text = result["ocr"]["raw_text"]
 
-            detected_amount = extract_total_tnd(raw_text)
+            checks = extract_financial_fields(raw_text)
+            detected_amount = checks["total_tnd"]
 
             result["deterministic_checks"] = {
                 "detected_total_tnd": (
@@ -105,7 +106,11 @@ def extract_ocr(
                 ),
 
                 "original_llm_amount_tnd":
-                    result["financial_data"]["amount_tnd"]
+                    result["original_llm_data"]["amount_tnd"],
+                "detected_payment_status": checks["payment_status"],
+                "detected_date": checks["transaction_date"],
+                "detected_paid_amount_tnd": float(checks["paid_amount_tnd"]) if checks["paid_amount_tnd"] is not None else None,
+                "multiple_documents": checks["multiple_documents"]
             }
 
             result["filename"] = file.filename
