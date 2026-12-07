@@ -11,20 +11,29 @@ import Reliability from "../components/Reliability.jsx";
 import OrdersTable from "../components/OrdersTable.jsx";
 import TransactionsTable from "../components/TransactionsTable.jsx";
 
-export default function Dashboard({ userId }) {
+export default function Dashboard({ userId, databaseMode }) {
   const { t, money, moisLong, moisNom, lib, lang, setLang } = useLang();
   const [period, setPeriod] = useState("all");
   const [data, setData] = useState(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState(null);
   const [version, setVersion] = useState(0); // +1 à chaque rechargement des données
 
   // Recharge les données depuis le backend (qui lit Supabase)
   const load = useCallback(() => {
     api
       .dashboard(userId, period)
-      .then((d) => { setData(d); setError(false); setVersion((v) => v + 1); })
-      .catch(() => setError(true));
-  }, [userId, period]);
+      .then((d) => {
+        if (databaseMode === "local_v2" && d.database_mode !== "local_v2") {
+          setData(null);
+          setError("mode");
+          return;
+        }
+        setData(d);
+        setError(null);
+        setVersion((v) => v + 1);
+      })
+      .catch(() => setError("request"));
+  }, [userId, period, databaseMode]);
 
   useEffect(load, [load]);
 
@@ -35,7 +44,7 @@ export default function Dashboard({ userId }) {
     </div>
   );
 
-  if (error) return <div className="state error">{langSwitch}<p>{t("app.error")}</p></div>;
+  if (error) return <div className="state error">{langSwitch}<p>{t(error === "mode" ? "app.mode.error" : "app.error")}</p></div>;
   if (!data) return <p className="state">{t("app.loading")}</p>;
 
   const { client, kpis, kpis_mois_precedent, par_mois, mois_disponibles } = data;
@@ -43,10 +52,16 @@ export default function Dashboard({ userId }) {
   const premier = par_mois[0];
   const titre =
     period === "all"
-      ? dernier.revenus_confirmes >= 2 * premier.revenus_confirmes
+      ? !dernier
+        ? t("app.title.empty")
+        : dernier.revenus_confirmes >= 2 * premier.revenus_confirmes
         ? t("app.title.doubled", { m1: moisNom(premier.mois), x: money(dernier.revenus_confirmes), m2: moisNom(dernier.mois) })
         : t("app.title.all", { x: money(kpis.revenus_confirmes) })
-      : t("app.title.month", { m: moisLong(period), r: money(kpis.revenus_confirmes), s: money(kpis.solde_net) });
+      : t("app.title.month", {
+        m: moisLong(period),
+        r: money(kpis.revenus_confirmes),
+        s: money(kpis.difference_ventes_depenses ?? kpis.solde_net),
+      });
 
   return (
     <>
@@ -73,7 +88,7 @@ export default function Dashboard({ userId }) {
             </div>
           </div>
           <MonthSummary userId={userId} period={period} refresh={version} />
-          <KpiCards kpis={kpis} previous={kpis_mois_precedent} />
+          <KpiCards kpis={kpis} previous={kpis_mois_precedent} v2={data.database_mode === "local_v2"} />
           <MonthlyChart
             months={par_mois}
             selected={period}

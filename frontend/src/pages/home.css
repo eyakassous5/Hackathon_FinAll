@@ -93,6 +93,42 @@
   font-weight: 700;
   line-height: 1.35;
 }
+.home-card[data-primary] {
+  grid-column: 1 / -1;
+  min-height: 210px;
+  border-color: #b6d2c0;
+  background: linear-gradient(110deg, #fff 60%, #eef6ee);
+}
+.home-card[data-primary] .home-card-icon {
+  width: 84px;
+  height: 84px;
+}
+.home-card-description {
+  color: #53665b;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.collection-actions { padding-top: 20px; }
+.collection-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--g);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.collection-card {
+  position: relative;
+  min-height: 260px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 14px;
+}
+.collection-card .home-card-arrow {
+  position: absolute;
+  inset-inline-end: 24px;
+  bottom: 24px;
+}
 .home-card-arrow {
   margin-inline-start: auto;
   color: var(--g);
@@ -108,7 +144,10 @@
 @media (max-width: 700px) {
   .home-hero-inner { flex-direction: column; }
   .home-grid { grid-template-columns: minmax(0, 1fr); }
+  .collection-grid { grid-template-columns: minmax(0, 1fr); }
   .home-card { min-height: 132px; }
+  .home-card[data-primary] { min-height: 160px; }
+  .collection-card { min-height: 210px; }
 }
 @media (max-width: 420px) {
   .home-card { gap: 14px; padding: 18px; }

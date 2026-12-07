@@ -303,3 +303,66 @@ Les niveaux « bloquante », « élevée », « moyenne » et « faible » expri
 4. **P3 — Démo.** Parcourir en français et en derja les vues quotidiennes et conseiller, au clavier et à largeur réduite. Vérifier les écrans vides, les messages d’erreur, la provenance des données et la lisibilité RTL.
 
 La prochaine intervention prioritaire est le rétablissement de Voice en commençant par `/voice/chat` en texte et `/voice/transcribe` avec un fichier local. Ces deux contrôles permettent de diagnostiquer chaque service avant de mobiliser le micro et la confirmation.
+
+## Phase 4 — Stabilisation OCR et opérations financières — 7 décembre 2026
+
+Cette section remplace, pour les parcours OCR, Voice et saisie manuelle, les constats antérieurs indiquant que leur raccordement à `/finance/v2` restait à faire. La base Supabase et les modèles PaddleOCR, Whisper et Qwen n’ont pas été modifiés.
+
+- En `local_v2`, OCR peut poursuivre les factures et les `Receipt` après clarification du rôle du document. Un ticket commercial peut passer par la correction et la confirmation financière; un justificatif de versement doit être rapproché d’une opération existante. Il ne crée pas une nouvelle transaction. Devis, bons de livraison et transactions non professionnelles ne sont pas autorisés comme écritures. En `supabase_v1`, la restriction historique aux factures est conservée.
+- Répondre oui au caractère professionnel mène aux informations manquantes et à la revue financière, sans écrire en base. Les tickets et versements restent sur `/finance/v2`, sans repli vers `/ocr/confirm`. L’identifiant du document est présenté comme une référence de document en V2.
+- FinanceReview conserve le choix humain et la confirmation finale. Les identifiants de rejeu sont conservés après une erreur réseau; les soumissions et les sélections d’opération existante sont protégées contre les doubles clics. Choisir une opération pour un versement ne crée pas une deuxième opération. Aucun rattachement ou archivage de fichier n’est annoncé par ces parcours.
+- Les soldes inconnus restent inconnus : `payments: null` n’est pas assimilé à `payments: []`. Les catégories sont traduites uniquement à l’affichage; leurs valeurs canoniques envoyées à l’API ne changent pas. Les composants financiers existants et la correction CTranslate2 avant PaddleOCR dans `backend/main.py` sont conservés.
+
+### Validation de phase 4
+
+- `venv\Scripts\python.exe -m unittest discover -s backend\tests -v` : **8 tests réussis**.
+- `database\local_v2.ps1 -PgBin <PostgreSQL 17 bin> -Action test -ApiPort 8012` : assertions SQL annulées par `ROLLBACK` et **6 tests**, dont un garde V1 et cinq tests HTTP V2; couvre notamment 523,440 TND / 300,000 TND / reste 223,440 TND, les doublons, les rejeux, et la distinction entre paiement inconnu et zéro confirmé. Une première invocation sans `-PgBin` a échoué avant les tests; la commande relancée avec le chemin PostgreSQL local a terminé avec succès.
+- `C:\nvm4w\nodejs\npm.cmd --prefix frontend run build` : réussi. Avertissement de taille préexistant : bundle principal 536,87 kB minifié.
+- `venv\Scripts\python.exe -m unittest discover -s tests -v` : **0 test découvert**; ce n’est pas une validation réussie.
+- Le navigateur a exercé avec réponses API simulées le ticket partiellement payé en OCR, le rejeu après erreur avec les mêmes identifiants, le blocage du double clic, le doublon Voice et le choix d’une opération existante sans confirmation de nouvelle transaction. La saisie manuelle a montré payé et reste « Inconnu » et a été annulée avant écriture. Ces essais ne valident ni la vraie extraction IA ni la persistance navigateur.
+- Non validés de bout en bout dans cette intervention : OCR réel avec un document lisible, justificatif de versement visuel relié à une opération, facture entièrement payée visuellement, rejet non professionnel, correction de montant en Voice, ordre Voice puis OCR et écriture depuis chaque interface. Les tests backend ne remplacent pas ces parcours navigateur.
+
+### Vérifications manuelles restantes
+
+Avec le lanceur local V2, vérifier `/environment` = `local_v2`, backend `127.0.0.1:8012`, frontend `127.0.0.1:5174`, et confirmer qu’aucun test n’écrit sur Supabase. Dans l’interface, parcourir successivement : un ticket commercial partiellement payé avec type/catégorie/rôle à confirmer; une facture entièrement payée; un justificatif de versement rattaché à une opération existante; un document non professionnel; correction de montant; annulation; doublon potentiel; double clic et rejeu après erreur; saisie manuelle. Vérifier qu’aucun parcours incomplet n’annonce une écriture réussie et qu’un versement existant ne crée pas une opération supplémentaire.
+
+## Finalisation — accès unifié aux modes de collecte — 7 décembre 2026
+
+- L’accueil présente maintenant une carte principale « Enregistrer une opération » / « نسجّل عملية » et conserve les quatre espaces Mon argent, Passeport financier, Tester une idée et Préparer mon financement.
+- La carte commune ouvre une sélection bilingue et RTL/LTR : Scanner un document, Parler avec l’assistant ou Écrire une opération. Les deux premiers réutilisent leurs pages existantes; le troisième ouvre Mon argent avec le formulaire ManualFinance existant développé. La navigation interne garde correctement la route avec son ancre.
+- Les trois modes restent des parcours séparés : le brouillon OCR n’est pas encore partagé avec Voice ou Manual. Cette intégration impliquerait de mutualiser leur état et les validations/idempotences; elle est laissée hors de cette finalisation pour éviter les doubles écritures.
+- Le test navigateur local, avec réponses OCR simulées et sans appel d’extraction IA ni confirmation d’écriture, a vérifié qu’une facture et un `Receipt` clarifié comme ticket commercial sont acceptés par le parcours V2 et que le bouton « Oui » ouvre les champs de correction. Montant, fournisseur/client, référence, date, type, catégorie et paiement sont accessibles. Pour le ticket témoin, l’aperçu affiche 523,44 DT, 300 DT payés et 223,44 DT restants. La date de facture 05/12/2026 est conservée, tandis que la date de paiement reste vide. Continuer sans cette date affiche l’instruction de la saisir et n’appelle pas `/finance/v2/operations`.
+- Les tests locaux V2 couvrent aussi la vente de 450 DT, avance de 150 DT et reste de 300 DT, ainsi que le ticket partiel de 523,440 DT et son doublon Voice; les scénarios sont annulés par le harness de test.
+
+### Validation de cette finalisation
+
+- `venv\Scripts\python.exe -m unittest discover -s backend\tests -v` : **8 réussis**.
+- `venv\Scripts\python.exe -m unittest discover -s backend\ocr\tests -v` : **7 réussis**, incluant les restrictions du contrat historique `/ocr/confirm` sur reçus, versements, paiements partiels et montants.
+- `database\local_v2.ps1 -PgBin <PostgreSQL 17 bin> -Action test -ApiPort 8012` : assertions SQL avec `ROLLBACK`, **6 tests réussis** (garde V1 et cinq tests HTTP V2).
+- `C:\nvm4w\nodejs\npm.cmd --prefix frontend run build` : réussi; avertissement de bundle principal à 539,46 kB minifié.
+- Navigateur sur `127.0.0.1:5174` : accueil à cinq cartes, sélection des trois modes en français et en arabe (RTL), et accès au formulaire manuel ouvert sur Mon argent. `/environment` sur `127.0.0.1:8012` a confirmé `local_v2`; PostgreSQL répond sur `127.0.0.1:55432`.
+- `git diff --check` : réussi. Aucun test de persistance navigateur ni d’extraction PaddleOCR réelle n’a été exécuté. La séquence complète Voice puis OCR et le partage d’un brouillon ne sont pas validés. CTranslate2 reste importé avant les routeurs qui initialisent PaddleOCR dans `backend/main.py`; aucun modèle, prompt, dépendance, schéma, migration ou configuration Supabase n’a été modifié.
+
+## Passeport financier — indicateurs V2 et chatbot local — 7 décembre 2026
+
+- En `local_v2`, le dashboard lit les opérations de `riz9i_finance.v_transactions` et les agrégats de `riz9i_finance.v_dashboard_monthly`. Les KPI distinguent ventes et dépenses confirmées, leur différence, encaissements et décaissements par date de paiement, restes connus à recevoir/à payer et le nombre d’opérations dont l’historique de paiement reste inconnu. Les montants gardent jusqu’à trois décimales. La différence ventes-dépenses est explicitement présentée comme différente de la trésorerie disponible.
+- Mon argent utilise le dashboard V2 sans refaire sa page; les détails montrent le total, le réglé et le restant, avec « Ajouter un versement » uniquement quand un solde confirmé est connu. Le formulaire de versement existant est ciblé sur cette transaction; il garde l’idempotence après erreur réseau et recharge les indicateurs après la réponse serveur. Les montants historiques inconnus restent affichés comme inconnus.
+- Le chatbot utilise uniquement Ollama sur une adresse loopback et le modèle `OLLAMA_MODEL` (par défaut `qwen2.5:3b-instruct`); l’ancien réglage d’URL LLM externe est ignoré et les hôtes externes sont refusés avant toute requête. Les cinq questions prédéfinies sont calculées depuis les opérations, les vues V2 et Python, sans appel au modèle. Une demande non calculable retourne une limite explicite au lieu d’un résumé annuel hors sujet. Le résumé du passeport distingue également la différence comptable de la trésorerie.
+- Validation locale V2 : 14 tests ciblés dashboard, assistant et Finance V2 réussis; le test Finance V2 a annulé ses écritures. Un `TestClient` en lecture seule a répondu 200 sur `/dashboard/1` et `/assistant/ask`; mode observé `local_v2`, champs de règlements présents et source de réponse `calcul`. Les tests Ollama mockés ont accepté `localhost` et refusé une URL externe sans requête réseau.
+- Build React depuis `frontend/` : réussi; Vite signale un chunk principal supérieur à 500 kB. Aucune écriture n’a été faite sur Supabase, aucune migration, dépendance ou modèle n’a été modifié. Le test d’ajout de versement depuis l’interface reste à faire après redémarrage du backend local V2.
+- Le navigateur avait confirmé le RTL et l’affichage des détails de règlement inconnus. Lors de cette correction, le backend actif sur `8012` a de nouveau été vérifié : `/environment` renvoie `local_v2` et `/dashboard/1` contient les champs de règlement attendus. Il n’a pas été redémarré. Aucun versement n’a été soumis depuis le navigateur.
+
+## Correction finale — confirmation OCR V2 et retour Mon argent — 7 décembre 2026
+
+- En local V2, les factures et les tickets commerciaux clarifiés passent par Finance V2. Les champs obligatoires absents ouvrent le formulaire de correction avec la liste des éléments à vérifier; une devise manquante peut être renseignée explicitement. Les devis affichent maintenant pourquoi ils ne peuvent pas devenir des dépenses réelles. Le contrat OCR historique reste réservé à Supabase V1.
+- FinanceReview affiche « Confirmer et enregistrer » pour le parcours OCR et, à la différence des parcours Voice et Manual, expose le message réel de l’API V2. Les doublons, l’annulation, le verrou contre les doubles clics et les clés d’idempotence conservées lors d’un rejeu restent actifs.
+- Après le succès de Finance V2, l’interface rejoint automatiquement `/mon-argent?transaction_id=…`; la transaction cible est défilée à l’écran et mise en évidence. `database/LOCAL_V2.md` décrit le nouveau libellé et le retour automatique.
+- PostgreSQL local V2 a été vérifié sur `127.0.0.1:55432`; `/environment` sur `127.0.0.1:8012` a retourné `local_v2`. Les tests Finance confirment par insertion réelle dans le clone local, puis annulent les écritures. Les fixtures couvrent Mercerie Amina (135 DT payé), Boutique Jasmin (vente 450 DT, avance 150 DT), et Tissus El Medina (référence 78452, 523,440 DT, 300 DT payés, reste 223,440 DT).
+- Essais navigateur sur `127.0.0.1:5174`, avec réponses OCR et Finance simulées sans écriture : parcours payé et redirection/surlignage; ticket clarifié avec les montants 523,440 / 300 / 223,440; erreur API affichée puis rejeu avec les mêmes identifiants d’opération et de versement; devis DV-122 de 890 DT sans appel Finance V2 ni legacy; champs de date, type et catégorie affichés pour un document incomplet. Les dates de paiement saisies durant ces essais étaient des valeurs de test uniquement, pas des dates extraites ou enregistrées.
+
+### Validation de la correction OCR
+
+- `database\local_v2.ps1 -PgBin <PostgreSQL 17 bin> -Action test -ApiPort 8012` : assertions SQL avec `ROLLBACK`, **6 tests réussis** sur le clone V2; les tests HTTP confirment les insertions et vérifient les soldes dans leurs transactions annulées.
+- `C:\nvm4w\nodejs\npm.cmd --prefix frontend run build` : réussi. Avertissement de taille préexistant : bundle principal 543,26 kB minifié.
+- `git diff --check` : réussi.
+- Aucun nouvel essai PaddleOCR réel ni aucune écriture navigateur persistante. Les dates de paiement doivent toujours être confirmées à partir du justificatif ou de Baya; l’application ne les déduit pas de la date de facture. Aucun modèle, prompt, dépendance, schéma, migration ou accès Supabase n’a été modifié.

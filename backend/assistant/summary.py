@@ -7,6 +7,7 @@ Principe (pour éviter que l'IA invente des chiffres) :
    le résumé s'affiche toujours.
 """
 import re
+from decimal import Decimal, ROUND_HALF_UP
 
 from backend.assistant.llm import ask_llm
 from backend.dashboard import data, kpis
@@ -27,12 +28,13 @@ _cache: dict[tuple, str] = {}
 # Espace insécable (\u00a0) entre les milliers : sinon, en arabe (droite à gauche),
 # « 2 322 » s'afficherait « 322 2 ».
 def _dt(x: float) -> str:
-    return f"{x:,.0f}".replace(",", "\u00a0") + "\u00a0DT"
+    amount = Decimal(str(x)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+    return f"{amount:,.3f}".replace(",", "\u00a0").rstrip("0").rstrip(".") + "\u00a0DT"
 
 
 def _dinar(x: float) -> str:
-    # \u2066 … \u2069 isolent le nombre : il reste lisible de gauche à droite dans le texte arabe
-    return "\u2066" + f"{x:,.0f}".replace(",", "\u00a0") + "\u2069\u00a0دينار"
+    amount = Decimal(str(x)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+    return "\u2066" + f"{amount:,.3f}".replace(",", "\u00a0").rstrip("0").rstrip(".") + "\u2069\u00a0دينار"
 
 
 def _label(period: str, lang: str) -> str:
@@ -45,13 +47,19 @@ def _label(period: str, lang: str) -> str:
 def facts(user_id: str, period: str) -> dict:
     """Les chiffres du résumé, tous calculés en Python."""
     rows = data.transactions(user_id)
+    financial_data = data.financial_metrics(user_id)
     selected = kpis.for_period(rows, period)
-    k = kpis.summary(selected)
+    metrics = financial_data["all"] if period == "all" and financial_data else (
+        financial_data["months"].get(period) if financial_data else None
+    )
+    k = kpis.summary(selected, metrics)
 
     previous = None
-    months = kpis.months(rows)
+    months = kpis.months(rows, financial_data)
     if period in months and months.index(period) > 0:
-        previous = kpis.summary(kpis.for_period(rows, months[months.index(period) - 1]))
+        previous_month = months[months.index(period) - 1]
+        previous_metrics = financial_data["months"].get(previous_month) if financial_data else None
+        previous = kpis.summary(kpis.for_period(rows, previous_month), previous_metrics)
 
     expenses = kpis.by_category(selected, "Expense")
     open_orders = [kpis.order_view(o) for o in data.orders(user_id) if o["OrderStatus"] != "Delivered"]
@@ -59,9 +67,11 @@ def facts(user_id: str, period: str) -> dict:
 
     return {
         "periode": period,
-        "revenus": round(k["revenus_confirmes"]),
-        "depenses": round(k["depenses_confirmees"]),
-        "solde_net": round(k["solde_net"]),
+        "revenus": float(k["revenus_confirmes"]),
+        "depenses": float(k["depenses_confirmees"]),
+        "difference_ventes_depenses": float(k["difference_ventes_depenses"]),
+        "encaissements_connus": float(k["revenus_encaisses"]),
+        "decaissements_connus": float(k["depenses_decaissees"]),
         "marge_pct": round(k["marge_nette"] * 100),
         "evolution_revenus_pct": (
             round((k["revenus_confirmes"] - previous["revenus_confirmes"]) / previous["revenus_confirmes"] * 100)
@@ -69,7 +79,9 @@ def facts(user_id: str, period: str) -> dict:
         ),
         "plus_grosse_depense": expenses[0]["categorie"] if expenses else None,
         "plus_grosse_depense_pct": round(expenses[0]["part"] * 100) if expenses else None,
-        "creances": round(k["creances"]),
+        "creances_connues": float(k["creances"]),
+        "dettes_connues": float(k["dettes"]),
+        "paiements_historiques_inconnus": k["paiements_historiques_inconnus"],
         "a_confirmer": sum(t["ConfirmationStatus"] != "Confirmed" for t in selected),
         "justificatifs_pct": round(k["taux_justificatif"] * 100),
         "commandes_en_cours": len(open_orders),
@@ -82,7 +94,10 @@ def template(f: dict, lang: str) -> str:
     p = _label(f["periode"], lang)
     if lang == "ar":
         debut = p if f["periode"] == "all" else f"في {p}"
-        s = [f"{debut}، دخلت {_dinar(f['revenus'])} وصرفت {_dinar(f['depenses'])}، يعني بقالك {_dinar(f['solde_net'])}."]
+        s = [f"{debut}، سجّلت {_dinar(f['revenus'])} بيوعات و{_dinar(f['depenses'])} مصاريف. "
+             f"الفرق بينهم {_dinar(f['difference_ventes_depenses'])}، وهذا موش الفلوس الموجودة عندك."]
+        s.append(f"المقبوض المعروف {_dinar(f['encaissements_connus'])} والمدفوع المعروف "
+                 f"{_dinar(f['decaissements_connus'])}.")
         if f["plus_grosse_depense"]:
             cat = CAT_AR.get(f["plus_grosse_depense"], f["plus_grosse_depense"])
             s.append(f"أكثر حاجة تصرف فيها هي {cat}: \u2066{f['plus_grosse_depense_pct']}٪\u2069 من المصاريف.")
@@ -93,8 +108,10 @@ def template(f: dict, lang: str) -> str:
         return " ".join(s)
 
     start = "Depuis le début" if f["periode"] == "all" else f"En {p}"
-    s = [f"{start}, tu as gagné {_dt(f['revenus'])} et dépensé {_dt(f['depenses'])} : "
-         f"il te reste {_dt(f['solde_net'])}."]
+    s = [f"{start}, tu as enregistré {_dt(f['revenus'])} de ventes et {_dt(f['depenses'])} de dépenses. "
+         f"La différence est de {_dt(f['difference_ventes_depenses'])}; ce n'est pas ta trésorerie."]
+    s.append(f"Les encaissements connus sont de {_dt(f['encaissements_connus'])} et les décaissements "
+             f"connus de {_dt(f['decaissements_connus'])}.")
     if f["evolution_revenus_pct"] is not None:
         sens = "de plus" if f["evolution_revenus_pct"] >= 0 else "de moins"
         s[0] += f" C'est {abs(f['evolution_revenus_pct'])} % {sens} que le mois d'avant."
@@ -110,7 +127,7 @@ def template(f: dict, lang: str) -> str:
 
 PROMPT_FR = """Tu écris le résumé financier qu'une artisane tunisienne entend en ouvrant son application.
 Écris EXACTEMENT 3 phrases courtes, en français simple, en tutoyant, sans markdown ni liste :
-1) ce qu'elle a gagné, dépensé et ce qu'il lui reste ;
+1) les ventes et dépenses confirmées, en distinguant clairement leur différence de la trésorerie ;
 2) le point principal à surveiller ;
 3) un conseil concret et réaliste.
 Recopie les montants EXACTEMENT comme dans les FAITS, suivis de « DT ». N'invente aucun montant.
@@ -120,7 +137,7 @@ FAITS : {faits}"""
 
 PROMPT_AR = """Tu écris le résumé financier qu'une artisane tunisienne entend en ouvrant son application.
 Écris EXACTEMENT 3 phrases courtes en dialecte tunisien (derja), en tutoyant, sans markdown ni liste :
-1) ce qu'elle a gagné, dépensé et ce qu'il lui reste ;
+1) les ventes et dépenses confirmées, en distinguant clairement leur différence de la trésorerie ;
 2) le point principal à surveiller ;
 3) un conseil concret et réaliste.
 

@@ -1,6 +1,19 @@
 .database-mode { margin: .5rem auto; padding: 0 1rem; max-width: 75rem; }
 .finance-review { margin-block: 1rem; padding: 1rem; border: 1px solid #b6c9bc; border-radius: .75rem; }
-.finance-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-.finance-review button { min-height: 2.75rem; padding: .4rem .8rem; cursor: pointer; }
+.finance-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.finance-review button { min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid transparent; border-radius: .55rem; font: inherit; font-weight: 650; cursor: pointer; }
+.finance-review .finance-button-primary { color: #fff; background: #167447; border-color: #12643d; }
+.finance-review .finance-button-primary:hover:not(:disabled) { background: #105f39; }
+.finance-review .finance-button-secondary { color: #214c37; background: #f3f7f4; border-color: #b6c9bc; }
+.finance-review .finance-button-secondary:hover:not(:disabled) { background: #e7f0e9; }
+.finance-review button:focus-visible, .finance-review input:focus-visible, .finance-review select:focus-visible, .finance-review textarea:focus-visible { outline: 3px solid #75b992; outline-offset: 2px; }
+.finance-review button:disabled { cursor: not-allowed; opacity: .6; }
 .finance-review label { display: flex; flex-direction: column; gap: .2rem; margin-block: .5rem; }
-.finance-review input, .finance-review select { min-height: 2.5rem; max-width: 100%; }
+.finance-review input, .finance-review select, .finance-review textarea { box-sizing: border-box; min-height: 2.5rem; width: min(100%, 32rem); padding: .4rem .6rem; border: 1px solid #9aafa0; border-radius: .4rem; font: inherit; }
+.finance-review [role="alert"] { margin-block: .75rem; padding: .75rem 1rem; color: #842626; background: #fff0ef; border: 1px solid #d9908a; border-radius: .5rem; }
+.finance-review [role="status"] { color: #315541; }
+.finance-review form { display: grid; gap: .35rem; }
+@media (max-width: 40rem) {
+  .finance-actions { align-items: stretch; flex-direction: column; }
+  .finance-actions button { width: 100%; }
+}

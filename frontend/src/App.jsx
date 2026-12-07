@@ -5,6 +5,7 @@ import Money from "./pages/Money.jsx";
 import VoiceAssistant from "./pages/VoiceAssistant.jsx";
 import FinancialTwin from "./pages/FinancialTwin.jsx";
 import MicrofinanceReadiness from "./pages/MicrofinanceReadiness.jsx";
+import CollectionModes from "./pages/CollectionModes.jsx";
 import OCRScanner from "./ocr/OCRScanner.jsx";
 import { useLang } from "./i18n.jsx";
 import useDatabaseMode from "./useDatabaseMode";
@@ -22,6 +23,7 @@ export default function App({ userId }) {
   const isFinancialTwinPage = pathname === "/tester-une-idee";
   const isScoringPage = pathname === "/dossier-financement";
   const isScannerPage = pathname === "/scanner-facture";
+  const isCollectionPage = pathname === "/enregistrer-operation";
 
   useEffect(() => {
     const updatePath = () => setPathname(window.location.pathname);
@@ -30,6 +32,8 @@ export default function App({ userId }) {
       ? `${t("home.greeting")} – RIZ9I`
       : isVoicePage
         ? "RIZ9I – Mon assistant vocal"
+        : isCollectionPage
+          ? lang === "ar" ? "RIZ9I – نسجّل عملية" : "RIZ9I – Enregistrer une opération"
         : isMoneyPage
           ? lang === "ar" ? "RIZ9I – فلوسي" : "RIZ9I – Mon argent"
           : isFinancialTwinPage
@@ -44,6 +48,12 @@ export default function App({ userId }) {
     return () => window.removeEventListener("popstate", updatePath);
   }, [isDashboardPage, isFinancialTwinPage, isHomePage, isMoneyPage, isScannerPage, isScoringPage, isVoicePage, lang, t]);
 
+  function navigateTo(path) {
+    window.history.pushState({}, "", path);
+    setPathname(window.location.pathname);
+    window.scrollTo(0, 0);
+  }
+
   function navigate(event, path) {
     if (
       event.button !== 0 ||
@@ -55,9 +65,7 @@ export default function App({ userId }) {
       return;
     }
     event.preventDefault();
-    window.history.pushState({}, "", path);
-    setPathname(path);
-    window.scrollTo(0, 0);
+    navigateTo(path);
   }
 
   return (
@@ -117,12 +125,15 @@ export default function App({ userId }) {
         </main>
       ) : isHomePage ? (
         <Home onNavigate={navigate} />
+      ) : isCollectionPage ? (
+        <CollectionModes onNavigate={navigate} />
       ) : isScannerPage ? (
         <main className="ocr-web-page">
           <OCRScanner
             userId={userId}
             databaseMode={databaseMode}
             onNavigate={navigate}
+            onNavigateTo={navigateTo}
             onLanguageChange={setLang}
           />
         </main>
@@ -135,7 +146,7 @@ export default function App({ userId }) {
       ) : isMoneyPage ? (
         <Money userId={userId} databaseMode={databaseMode} />
       ) : (
-        <Dashboard userId={userId} />
+        <Dashboard userId={userId} databaseMode={databaseMode} />
       )}
     </>
   );

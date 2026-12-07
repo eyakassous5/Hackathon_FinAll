@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../api.js";
 import { useLang } from "../i18n.jsx";
 import ManualFinance from "../components/ManualFinance.jsx";
+import VoiceFinance from "../components/VoiceFinance.jsx";
 
 import "./money.css";
 
@@ -54,26 +55,70 @@ function TransactionIcon({ type }) {
 export default function Money({ userId, databaseMode }) {
   const { t, lang, setLang, lib, dateFr, num } = useLang();
   const [transactions, setTransactions] = useState(null);
+  const [v2Kpis, setV2Kpis] = useState(null);
   const [filter, setFilter] = useState("all");
   const [reload, setReload] = useState(0);
+  const [paymentFor, setPaymentFor] = useState(null);
+  const highlightedTransactionId = new URLSearchParams(window.location.search).get("transaction_id");
 
   useEffect(() => {
     let active = true;
     setTransactions(null);
-    api.transactions(userId)
+    setV2Kpis(null);
+    const request = databaseMode === "local_v2"
+      ? api.dashboard(userId).then((dashboard) => {
+        const requiredMetrics = [
+          "difference_ventes_depenses",
+          "depenses_decaissees",
+          "dettes",
+          "paiements_historiques_inconnus",
+        ];
+        if (dashboard.database_mode !== "local_v2"
+          || requiredMetrics.some((key) => !(key in (dashboard.kpis || {})))) {
+          const error = new Error("Le backend n'expose pas les indicateurs financiers V2.");
+          error.code = "V2_METRICS_MISSING";
+          throw error;
+        }
+        if (active) setV2Kpis(dashboard.kpis);
+        return dashboard.transactions.map((item) => ({
+          transaction_id: item.id,
+          transaction_date: item.date,
+          transaction_type: item.type,
+          category: item.categorie,
+          amount_tnd: item.montant,
+          input_source: item.saisie,
+          confirmation_status: item.confirmee ? "Confirmed" : "Pending",
+          payment_status: item.paiement,
+          known_paid_tnd: item.montant_regle,
+          remaining_tnd: item.montant_restant,
+          payment_history_verified: item.historique_paiement_verifie,
+        }))
+      })
+      : api.transactions(userId);
+    request
       .then((rows) => {
         if (!Array.isArray(rows)) throw new Error("Réponse transactions invalide");
         if (active) setTransactions(rows);
       })
-      .catch(() => {
-        if (active) setTransactions("error");
+      .catch((error) => {
+        if (active) setTransactions(error.code === "V2_METRICS_MISSING" ? "mode_error" : "error");
       });
     return () => { active = false; };
-  }, [userId, reload]);
+  }, [databaseMode, userId, reload]);
 
   useEffect(() => () => {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }, []);
+
+  useEffect(() => {
+    if (!highlightedTransactionId || !Array.isArray(transactions)) return;
+    const exists = transactions.some(
+      (item) => String(item.transaction_id) === highlightedTransactionId,
+    );
+    if (!exists) return;
+    document.getElementById(`money-transaction-${highlightedTransactionId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [highlightedTransactionId, transactions]);
 
   const amountFormatter = useMemo(
     () => new Intl.NumberFormat(lang === "ar" ? "ar-TN" : "fr-TN", { maximumFractionDigits: 3 }),
@@ -85,7 +130,7 @@ export default function Money({ userId, databaseMode }) {
   const confirmed = Array.isArray(transactions)
     ? transactions.filter((item) => item.confirmation_status === "Confirmed")
     : [];
-  const totals = {
+  const transactionTotals = {
     sales: confirmed
       .filter((item) => item.transaction_type === "Income")
       .reduce((sum, item) => sum + Number(item.amount_tnd), 0),
@@ -93,6 +138,13 @@ export default function Money({ userId, databaseMode }) {
       .filter((item) => item.transaction_type === "Expense")
       .reduce((sum, item) => sum + Number(item.amount_tnd), 0),
   };
+  const totals = v2Kpis
+    ? {
+      sales: Number(v2Kpis.revenus_confirmes),
+      purchases: Number(v2Kpis.depenses_confirmees),
+    }
+    : transactionTotals;
+  const isV2 = databaseMode === "local_v2";
   const visible = Array.isArray(transactions)
     ? transactions.filter((item) => filter === "all" || item.transaction_type === filter)
     : [];
@@ -122,7 +174,7 @@ export default function Money({ userId, databaseMode }) {
             <h2 id="money-overview-title">{t("money.summary")}</h2>
             {Array.isArray(transactions) ? (
               <>
-                <div className="money-totals">
+                <div className={`money-totals${isV2 ? " money-totals-v2" : ""}`}>
                   <div>
                     <span>{t("money.sales")}</span>
                     <strong className="money-positive" dir="auto">{formatAmount(totals.sales)}</strong>
@@ -137,8 +189,15 @@ export default function Money({ userId, databaseMode }) {
                       {formatAmount(totals.sales - totals.purchases)}
                     </strong>
                   </div>
+                  {isV2 && v2Kpis && <>
+                    <div><span>{t("money.cash.received")}</span><strong dir="auto">{formatAmount(v2Kpis.revenus_encaisses)}</strong></div>
+                    <div><span>{t("money.cash.paid")}</span><strong dir="auto">{formatAmount(v2Kpis.depenses_decaissees)}</strong></div>
+                    <div><span>{t("money.receivables")}</span><strong dir="auto">{formatAmount(v2Kpis.creances)}</strong></div>
+                    <div><span>{t("money.payables")}</span><strong dir="auto">{formatAmount(v2Kpis.dettes)}</strong></div>
+                    <div><span>{t("money.unknown.history")}</span><strong>{num(v2Kpis.paiements_historiques_inconnus)}</strong></div>
+                  </>}
                 </div>
-                <p className="money-note">{t("money.summary.note")}</p>
+                <p className="money-note">{t(isV2 ? "money.summary.v2.note" : "money.summary.note")}</p>
                 <button type="button" className="money-listen" onClick={() => speak(summarySpeech, lang)}>
                   <span aria-hidden="true">◖)))</span>
                   {t("money.listen")}
@@ -146,7 +205,8 @@ export default function Money({ userId, databaseMode }) {
               </>
             ) : (
               <p className="money-note" role="status">
-                {transactions === null ? t("money.loading") : t("money.error")}
+                  {transactions === null ? t("money.loading")
+                    : t(transactions === "mode_error" ? "money.v2.error" : "money.error")}
               </p>
             )}
           </section>
@@ -154,7 +214,14 @@ export default function Money({ userId, databaseMode }) {
       </section>
 
       <section className="money-content money-wrap" aria-labelledby="money-history-title">
-        {databaseMode === "local_v2" && <ManualFinance userId={userId} lang={lang} onSaved={() => setReload((n) => n + 1)} />}
+        {databaseMode === "local_v2" && (
+          <ManualFinance
+            userId={userId}
+            lang={lang}
+            initialOpen={window.location.hash === "#ajouter-operation"}
+            onSaved={() => setReload((n) => n + 1)}
+          />
+        )}
         <div className="money-history-heading">
           <div>
             <h2 id="money-history-title">{t("tx.title")}</h2>
@@ -178,9 +245,9 @@ export default function Money({ userId, databaseMode }) {
 
         {transactions === null ? (
           <p className="money-state" role="status">{t("money.loading")}</p>
-        ) : transactions === "error" ? (
+        ) : transactions === "error" || transactions === "mode_error" ? (
           <div className="money-state money-state-error" role="alert">
-            <p>{t("money.error")}</p>
+            <p>{t(transactions === "mode_error" ? "money.v2.error" : "money.error")}</p>
             <button type="button" onClick={() => setReload((value) => value + 1)}>{t("money.retry")}</button>
           </div>
         ) : visible.length === 0 ? (
@@ -190,7 +257,11 @@ export default function Money({ userId, databaseMode }) {
             {visible.map((item) => {
               const isSale = item.transaction_type === "Income";
               return (
-                <article className="money-card" key={item.transaction_id}>
+                <article
+                  className={`money-card${String(item.transaction_id) === highlightedTransactionId ? " money-card--highlighted" : ""}`}
+                  id={`money-transaction-${item.transaction_id}`}
+                  key={item.transaction_id}
+                >
                   <div className={`money-kind-icon ${isSale ? "is-sale" : "is-purchase"}`} aria-hidden="true">
                     <TransactionIcon type={item.transaction_type} />
                   </div>
@@ -207,7 +278,8 @@ export default function Money({ userId, databaseMode }) {
                     </div>
                     <div className="money-card-badges">
                       <span className={`money-status payment-${item.payment_status.toLowerCase()}`}>
-                        {t("money.payment")}: {lib(item.payment_status)}
+                        {t("money.payment")}: {item.payment_status === "Unknown"
+                          ? t("money.payment.unknown") : lib(item.payment_status)}
                       </span>
                       {item.confirmation_status !== "Confirmed" && (
                         <span className="money-status money-pending">{t("money.confirmation.pending")}</span>
@@ -217,6 +289,45 @@ export default function Money({ userId, databaseMode }) {
                         {t(`money.source.${item.input_source.toLowerCase()}`)}
                       </span>
                     </div>
+                    {isV2 && (
+                      <div className="money-settlement">
+                        <strong>{t("money.settlement.details")}</strong>
+                        <span>{t("money.settlement.total")}: {formatAmount(item.amount_tnd)}</span>
+                        <span>{t("money.settlement.paid")}: {item.known_paid_tnd == null
+                          ? t("money.value.unknown") : formatAmount(item.known_paid_tnd)}</span>
+                        <span>{t("money.settlement.remaining")}: {item.remaining_tnd == null
+                          ? t("money.value.unknown") : formatAmount(item.remaining_tnd)}</span>
+                        {item.confirmation_status === "Confirmed" && item.remaining_tnd != null
+                          && Number(item.remaining_tnd) > 0 && (
+                            paymentFor === item.transaction_id ? (
+                              <VoiceFinance
+                                operation={{
+                                  user_id: userId,
+                                  amount_tnd: String(item.remaining_tnd),
+                                  transaction_date: item.transaction_date,
+                                }}
+                                lang={lang}
+                                paymentOnly
+                                initialMode="payment"
+                                initialTargetTransactionId={item.transaction_id}
+                                onSaved={() => {
+                                  setPaymentFor(null);
+                                  setReload((count) => count + 1);
+                                }}
+                                onCancel={() => setPaymentFor(null)}
+                              />
+                            ) : (
+                              <button
+                                type="button"
+                                className="money-add-payment"
+                                onClick={() => setPaymentFor(item.transaction_id)}
+                              >
+                                {t("money.add.payment")}
+                              </button>
+                            )
+                          )}
+                      </div>
+                    )}
                   </div>
                 </article>
               );

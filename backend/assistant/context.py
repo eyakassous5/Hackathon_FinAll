@@ -14,15 +14,18 @@ Si l'information n'y est pas, dis-le simplement.
 - Les totaux officiels ne comptent que les transactions confirmées. Utilise en priorité \
 les tableaux déjà calculés (par mois, par catégorie, commandes) plutôt que d'additionner \
 toi-même les transactions.
-- Réponds en 2 à 5 phrases courtes, avec des mots simples et des montants arrondis au \
-dinar (ex. 1 250 DT). Pas de tableau, pas de markdown.
+- Distingue toujours la différence entre ventes et dépenses de la trésorerie disponible. \
+N'affirme pas que cette différence est de l'argent restant. Seuls les encaissements et \
+décaissements connus sont des flux de trésorerie vérifiés.
+- Réponds en 2 à 5 phrases courtes, avec des mots simples et des montants précis à trois \
+décimales au maximum. Pas de tableau, pas de markdown.
 - Réponds dans la langue de la question : français, ou tunisien (derja) si la question est \
 en arabe. En arabe : UNIQUEMENT l'alphabet arabe, jamais d'arabizi (« 3andek », « 7aja ») ni \
 de mots français, et le mot « دينار » au lieu de « DT ».
 - Recopie les montants exactement comme dans les DONNÉES, sans les modifier.
 - Tu peux donner un conseil pratique, mais jamais promettre un crédit ni décider à la \
 place d'une banque.
-- Le « solde net enregistré » n'est ni un bénéfice comptable audité ni un solde bancaire."""
+- La différence ventes-dépenses n'est ni un bénéfice comptable audité ni un solde bancaire."""
 
 
 DETAIL_MAX = 25  # nombre de transactions détaillées envoyées à l'IA
@@ -44,19 +47,27 @@ def system_prompt(user_id: str) -> str:
 
 def build_context(user_id: str) -> str:
     rows = data.transactions(user_id)
+    financial_data = data.financial_metrics(user_id)
     cats = data.categories()
     out = [
         "TOTAUX PAR MOIS (transactions confirmées)",
-        "Mois;Revenus;Dépenses;Solde net;Revenus encaissés;Créances;Nb transactions;% confirmées;% avec justificatif",
+        "Mois;Ventes confirmées;Dépenses confirmées;Différence ventes-dépenses;"
+        "Encaissements connus;Décaissements connus;Reste à recevoir connu;Reste à payer connu;"
+        "Historique de paiement inconnu;Nb transactions;% confirmées;% avec justificatif",
     ]
-    for m in kpis.monthly(rows) + [{"mois": "TOTAL", **kpis.summary(rows)}]:
+    totals = financial_data["all"] if financial_data else None
+    for m in kpis.monthly(rows, financial_data) + [
+        {"mois": "TOTAL", **kpis.summary(rows, totals)}
+    ]:
         out.append(
-            f"{m['mois']};{m['revenus_confirmes']:.2f};{m['depenses_confirmees']:.2f};"
-            f"{m['solde_net']:.2f};{m['revenus_encaisses']:.2f};{m['creances']:.2f};"
+            f"{m['mois']};{m['revenus_confirmes']:.3f};{m['depenses_confirmees']:.3f};"
+            f"{m['difference_ventes_depenses']:.3f};{m['revenus_encaisses']:.3f};"
+            f"{m['depenses_decaissees']:.3f};{m['creances']:.3f};{m['dettes']:.3f};"
+            f"{m['paiements_historiques_inconnus']};"
             f"{m['nb_transactions']};{_pct(m['taux_confirmation'])};{_pct(m['taux_justificatif'])}"
         )
 
-    months = kpis.months(rows)
+    months = kpis.months(rows, financial_data)
     out += ["", "MONTANTS CONFIRMÉS PAR CATÉGORIE ET PAR MOIS", "Catégorie;Type;" + ";".join(months) + ";Total"]
     for cid, cat in cats.items():
         values = [
@@ -90,12 +101,19 @@ def build_context(user_id: str) -> str:
     # gratuit de l'IA (volume de texte par minute).
     recent = sorted(rows, key=lambda t: t["TransactionDate"], reverse=True)[:DETAIL_MAX]
     out += ["", f"{len(recent)} TRANSACTIONS LES PLUS RÉCENTES (sur {len(rows)} au total)",
-            "ID;Date;Type;Catégorie;Montant;Saisie;Confirmée;Justificatif;Paiement"]
+            "ID;Date;Type;Catégorie;Montant;Saisie;Confirmée;Justificatif;"
+            "Statut de règlement;Montant réglé connu;Montant restant connu"]
     for t in recent:
         v = kpis.transaction_view(t)
+        paid = f"{v['montant_regle']:.3f}" if v["montant_regle"] is not None else "inconnu"
+        remaining = (
+            f"{v['montant_restant']:.3f}"
+            if v["montant_restant"] is not None else "inconnu"
+        )
         out.append(
             f"{v['id']};{v['date']};{'Revenu' if v['type'] == 'Income' else 'Dépense'};"
-            f"{v['categorie']};{v['montant']:.2f};{v['saisie']};"
-            f"{'oui' if v['confirmee'] else 'non'};{'oui' if v['justificatif'] else 'non'};{v['paiement']}"
+            f"{v['categorie']};{v['montant']:.3f};{v['saisie']};"
+            f"{'oui' if v['confirmee'] else 'non'};{'oui' if v['justificatif'] else 'non'};"
+            f"{v['paiement']};{paid};{remaining}"
         )
     return "\n".join(out)

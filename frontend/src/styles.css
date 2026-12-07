@@ -45,6 +45,7 @@ small { color: var(--mute); }
 .per { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--lime); }
 .per select { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #ffffff55; background: #00382f; color: #fff; font-size: 16px; }
 .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid #ffffff33; margin-bottom: 22px; }
+.kpis-v2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kpi { padding-block: 14px; padding-inline: 0 12px; }
 .kpi + .kpi { padding-inline-start: 14px; border-inline-start: 1px solid #ffffff22; }
 .kpi span { font-size: 13px; color: #d7e6df; }

@@ -8,6 +8,7 @@ Les deux sources renvoient exactement les mêmes champs : kpis.py et les routeur
 ne savent pas d'où viennent les données.
 """
 import csv
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -39,6 +40,10 @@ def _iso(d) -> str:
 
 def _f(x) -> float | None:
     return float(x) if x is not None else None
+
+
+def _decimal(x) -> Decimal:
+    return Decimal(str(x)) if x is not None else Decimal(0)
 
 
 # ======================================================================
@@ -122,6 +127,43 @@ def client(user_id: str) -> dict | None:
 
 
 def transactions(user_id: str) -> list[dict]:
+    if db.LOCAL_V2:
+        rows = _query(
+            "SELECT transaction_id, user_id, transaction_date, transaction_type, category_id, "
+            "amount_tnd, input_source, confirmation_status, legacy_evidence_status, "
+            "order_id, known_paid_tnd, remaining_tnd, settlement_status, "
+            "payment_history_verified_at, invoice_reference, counterparty_name, has_evidence_record "
+            "FROM riz9i_finance.v_transactions WHERE user_id = %s "
+            "ORDER BY transaction_date, transaction_id",
+            (_db_user_id(user_id),),
+        )
+        return [
+            {
+                "TransactionID": r["transaction_id"],
+                "UserID": r["user_id"],
+                "TransactionDate": _iso(r["transaction_date"]),
+                "Month": _iso(r["transaction_date"])[:7],
+                "TransactionType": r["transaction_type"],
+                "CategoryID": r["category_id"],
+                "AmountTND": r["amount_tnd"],
+                "InputSource": r["input_source"],
+                "ConfirmationStatus": r["confirmation_status"],
+                "EvidenceStatus": (
+                    "DocumentSupported" if r["has_evidence_record"]
+                    else r["legacy_evidence_status"]
+                ),
+                "PaymentStatus": r["settlement_status"],
+                "OrderID": r["order_id"] or "",
+                "KnownPaidTND": r["known_paid_tnd"],
+                "RemainingTND": r["remaining_tnd"],
+                "SettlementStatus": r["settlement_status"],
+                "PaymentHistoryVerifiedAt": r["payment_history_verified_at"],
+                "InvoiceReference": r["invoice_reference"],
+                "CounterpartyName": r["counterparty_name"],
+                "HasEvidenceRecord": r["has_evidence_record"],
+            }
+            for r in rows
+        ]
     if DATABASE_URL:
         rows = _query(
             "SELECT transaction_id, user_id, transaction_date, transaction_type, category_id, amount_tnd, "
@@ -147,6 +189,45 @@ def transactions(user_id: str) -> list[dict]:
             for r in rows
         ]
     return [t for t in _csv_transactions() if t["UserID"] == _csv_user_id(user_id)]
+
+
+def financial_metrics(user_id: str) -> dict | None:
+    """Lit les agrégats de paiement V2 depuis les vues financières installées."""
+    if not db.LOCAL_V2:
+        return None
+    rows = _query(
+        "SELECT to_char(month_start, 'YYYY-MM') AS month, recorded_sales_tnd, "
+        "recorded_expenses_tnd, receivables_known_tnd, payables_known_tnd, "
+        "receivables_unknown_count, payables_unknown_count, confirmed_with_evidence, "
+        "confirmed_count, pending_count, cash_received_known_tnd, cash_paid_known_tnd, "
+        "recorded_payments FROM riz9i_finance.v_dashboard_monthly "
+        "WHERE user_id = %s AND month_start IS NOT NULL ORDER BY month_start",
+        (_db_user_id(user_id),),
+    )
+    money_fields = (
+        "recorded_sales_tnd", "recorded_expenses_tnd", "receivables_known_tnd",
+        "payables_known_tnd", "cash_received_known_tnd", "cash_paid_known_tnd",
+    )
+    count_fields = (
+        "receivables_unknown_count", "payables_unknown_count", "confirmed_with_evidence",
+        "confirmed_count", "pending_count", "recorded_payments",
+    )
+
+    def normalized(row: dict) -> dict:
+        result = {key: _decimal(row.get(key)) for key in money_fields}
+        result.update({key: int(row.get(key) or 0) for key in count_fields})
+        return result
+
+    by_month = {row["month"]: normalized(row) for row in rows}
+    totals = {
+        key: sum((row[key] for row in by_month.values()), Decimal(0))
+        for key in money_fields
+    }
+    totals.update({
+        key: sum(row[key] for row in by_month.values())
+        for key in count_fields
+    })
+    return {"all": totals, "months": by_month}
 
 
 def orders(user_id: str) -> list[dict]:

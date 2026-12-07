@@ -35,7 +35,11 @@ export async function scanDocument(file, lang = "fr") {
   return response.json();
 }
 
-export async function confirmOcrTransaction(transaction) {
+export async function confirmOcrTransaction(transaction, databaseMode) {
+  if (databaseMode !== "supabase_v1") {
+    throw new Error("L’endpoint OCR historique est réservé au mode Supabase V1.");
+  }
+
   const response = await fetch(`${API_URL}/ocr/confirm`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

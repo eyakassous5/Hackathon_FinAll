@@ -52,6 +52,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
+.money-totals-v2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .money-totals div {
   display: grid;
   gap: 5px;
@@ -144,6 +145,11 @@
   background: var(--bg);
   box-shadow: 0 5px 18px #10231e08;
 }
+.money-card--highlighted {
+  border: 2px solid var(--g);
+  background: light-dark(#edf7ef, #1d3326);
+  box-shadow: 0 0 0 4px #0f766e24;
+}
 .money-kind-icon {
   width: 46px;
   height: 46px;
@@ -222,11 +228,37 @@
   background: light-dark(#fff3d8, #392f1c);
   color: light-dark(#79591b, #f1d48a);
 }
-.money-status.payment-pending {
+.money-status.payment-pending,
+.money-status.payment-unpaid {
   background: light-dark(#fff0eb, #38251f);
   color: light-dark(#9e3828, #ffae9f);
 }
 .money-source svg { width: 15px; height: 15px; }
+.money-settlement {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+}
+.money-settlement strong { color: var(--ink); }
+.money-add-payment {
+  min-height: 42px;
+  margin-top: 5px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--g);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+.money-add-payment:hover { background: #006453; }
+.money-add-payment:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
 .money-state {
   margin: 0;
   padding: 30px 20px;
@@ -256,10 +288,17 @@
 }
 @media (max-width: 760px) {
   .money-totals { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .money-totals-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .money-totals div + div {
     padding-block-start: 12px;
     padding-inline-start: 0;
     border-block-start: 1px solid #ffffff30;
+    border-inline-start: 0;
+  }
+  .money-totals-v2 div + div {
+    padding-block-start: 0;
+    padding-inline-start: 0;
+    border-block-start: 0;
     border-inline-start: 0;
   }
   .money-cards { grid-template-columns: minmax(0, 1fr); }

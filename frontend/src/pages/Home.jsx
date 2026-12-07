@@ -3,9 +3,8 @@ import { useLang } from "../i18n.jsx";
 import "./home.css";
 
 const DESTINATIONS = [
-  { key: "scanner", path: "/scanner-facture", icon: "camera" },
+  { key: "collect", path: "/enregistrer-operation", icon: "camera" },
   { key: "money", path: "/mon-argent", icon: "wallet" },
-  { key: "voice", path: "/assistant-vocal", icon: "voice" },
   { key: "passport", path: "/passeport-financier", icon: "passport" },
   { key: "twin", path: "/tester-une-idee", icon: "twin" },
   { key: "scoring", path: "/dossier-financement", icon: "passport" },
@@ -84,6 +83,7 @@ export default function Home({ onNavigate }) {
           {DESTINATIONS.map(({ key, path, icon }) => (
             <a
               className="home-card"
+              data-primary={key === "collect" || undefined}
               href={path}
               key={key}
               onClick={(event) => onNavigate(event, path)}

@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { confirmOcrTransaction, scanDocument } from "./ocrApi";
 import { FinanceReview, financePayments, financeText } from "../components/FinanceReview";
+import VoiceFinance from "../components/VoiceFinance";
 import "./ocr.css";
 
 // ==========================================
@@ -52,7 +53,11 @@ const translations = {
     no: "Non",
     review: "Certaines informations doivent être vérifiées.",
     unsupported: "Pour le moment, seules les factures peuvent être enregistrées.",
+    unsupportedV2: "Un devis, bon de livraison ou justificatif seul ne crée pas une nouvelle opération.",
+    quoteCannotRegister: "Ce devis n’est pas une dépense réelle. Il ne peut pas être enregistré comme transaction.",
     foreign: "La devise de cette facture doit être vérifiée.",
+    currencyField: "Devise indiquée sur le document",
+    missingFields: "Pour continuer, vérifiez ces champs",
     fullPaidOnly: "Pour le moment, seules les factures entièrement payées peuvent être enregistrées.",
     saveInvalid: "Vérifiez le montant, la date et la catégorie, puis réessayez.",
     saveError: "L’opération n’a pas été enregistrée. Vérifiez votre connexion puis réessayez. Vos informations sont conservées.",
@@ -72,6 +77,13 @@ const translations = {
     partialError: "Vérifiez le montant déjà payé ou reçu.",
     paymentCheck: "Confirmez la situation du paiement.",
     personal: "Cette facture ne concerne pas votre activité.",
+    receiptNature: "Que représente ce ticket ?",
+    receiptTransaction: "Un ticket commercial pour un achat ou une vente",
+    receiptPayment: "Un versement sur une opération déjà enregistrée",
+    receiptPaymentAmount: "Montant du versement indiqué sur le justificatif",
+    receiptPaymentHint: "Vérifiez le montant, puis choisissez l’opération déjà enregistrée à régler. Aucune nouvelle opération ne sera créée.",
+    receiptPaymentSaved: "Versement enregistré sur l’opération existante.",
+    missingReceiptPayment: "Le montant du versement n’est pas connu. Saisissez-le seulement s’il est lisible sur le document.",
     currency: "DT",
     proposed: "Informations proposées, à vérifier"
   },
@@ -119,7 +131,11 @@ const translations = {
     no: "لا",
     review: "فما معلومات يلزم تتثبت منها",
     unsupported: "في الوقت الحالي، نسجّلوا كان الفواتير",
+    unsupportedV2: "التقدير ولا وصل التسليم ولا إثبات الخلاص وحدو ما يعملش عملية جديدة.",
+    quoteCannotRegister: "التقدير موش مصروف حقيقي، وما ينجمش يتسجّل كعملية مالية.",
     foreign: "يلزم تتثبت من العملة",
+    currencyField: "العملة المكتوبة في الوثيقة",
+    missingFields: "باش تكمل، ثبّت في المعلومات هاذي",
     fullPaidOnly: "في الوقت الحالي، نسجّلوا كان الفاتورة اللي تخلّصت كاملة.",
     saveInvalid: "ثبّت في المبلغ والتاريخ والصنف، وعاود جرّب.",
     saveError: "ما تسجّلتش العملية. ثبّت في الاتصال وعاود جرّب. معلوماتك مازالت موجودة.",
@@ -139,6 +155,13 @@ const translations = {
     partialError: "تثبت من المبلغ اللي تخلّص",
     paymentCheck: "تثبت من حالة الخلاص",
     personal: "الفاتورة هاذي ما تخصش خدمتك",
+    receiptNature: "شنوة يمثّل التذكرة هاذي؟",
+    receiptTransaction: "تذكرة شراء ولا بيع متاع الخدمة",
+    receiptPayment: "خلاص لعملية مسجّلة قبل",
+    receiptPaymentAmount: "مبلغ الخلاص المكتوب في الوصل",
+    receiptPaymentHint: "ثبّت في المبلغ، وبعد اختار العملية المسجّلة. ما باش نعملوش عملية جديدة.",
+    receiptPaymentSaved: "تسجّل الخلاص للعملية المسجّلة.",
+    missingReceiptPayment: "مبلغ الخلاص موش معروف. اكتب كان المبلغ اللي ظاهر في الوثيقة.",
     currency: "دينار",
     proposed: "معلومات مقترحة، يلزم تتثبت منها"
   }
@@ -189,6 +212,7 @@ export default function OCRScanner({
   userId = 1,
   databaseMode,
   onNavigate,
+  onNavigateTo,
   onLanguageChange,
 } = {}) {
 
@@ -214,6 +238,9 @@ export default function OCRScanner({
   const [saving, setSaving] = useState(false);
   const [savedTransaction, setSavedTransaction] = useState(null);
   const [financeDraft, setFinanceDraft] = useState(null);
+  const [receiptRole, setReceiptRole] = useState("");
+  const [receiptPaymentAmount, setReceiptPaymentAmount] = useState("");
+  const [paymentSaved, setPaymentSaved] = useState(null);
   const [reused, setReused] = useState(false);
   const [paymentDate, setPaymentDate] = useState("");
   const submissionId = useRef(null);
@@ -301,6 +328,11 @@ export default function OCRScanner({
     setTechnicalError("");
     setValidated(false);
     setSavedTransaction(null);
+    setFinanceDraft(null);
+    setReceiptRole("");
+    setReceiptPaymentAmount("");
+    setPaymentSaved(null);
+    savingRef.current = false;
     submissionId.current = null;
     setEditing(false);
     setAmountReviewed(false);
@@ -323,6 +355,10 @@ export default function OCRScanner({
 
     setLoading(true);
     setFinanceDraft(null);
+    setReceiptRole("");
+    setReceiptPaymentAmount("");
+    setPaymentSaved(null);
+    savingRef.current = false;
     setPaymentDate("");
     setReused(false);
     setError("");
@@ -364,6 +400,19 @@ export default function OCRScanner({
 
       setResult(data);
       setFinancial(extracted);
+      const documentCanBeRecorded = extracted.document_type === "Invoice";
+      const categoryIsValid = (categories[extracted.transaction_type] || [])
+        .some(item => item[0] === extracted.category);
+      const extractedAmount = Number(extracted.amount_tnd);
+      const needsCorrection = v2 && documentCanBeRecorded && (
+        !Number.isFinite(extractedAmount) ||
+        extractedAmount <= 0 ||
+        !extracted.transaction_date ||
+        !["Income", "Expense"].includes(extracted.transaction_type) ||
+        !categoryIsValid ||
+        !extracted.currency
+      );
+      setEditing(needsCorrection);
 
     } catch (err) {
 
@@ -428,7 +477,14 @@ export default function OCRScanner({
     detectedTotal !== originalLLMAmount;
 
   const supportedDocument =
-    financial?.document_type === "Invoice";
+    financial?.document_type === "Invoice" ||
+    (v2 && financial?.document_type === "Receipt" && receiptRole === "transaction");
+
+  const isReceiptPayment =
+    v2 && financial?.document_type === "Receipt" && receiptRole === "payment";
+
+  const needsReceiptClarification =
+    v2 && financial?.document_type === "Receipt" && !receiptRole;
 
   const availableCategories =
     categories[financial?.transaction_type] || [];
@@ -452,6 +508,18 @@ export default function OCRScanner({
       : financial?.transaction_type === "Expense"
         ? t.expense
         : t.unknown;
+
+  const missingCorrectionFields = [];
+  if (v2 && supportedDocument) {
+    const amountValue = Number(financial?.amount_tnd);
+    if (!Number.isFinite(amountValue) || amountValue <= 0) missingCorrectionFields.push(t.amount);
+    if (!financial?.transaction_date) missingCorrectionFields.push(t.date);
+    if (!knownDirection) missingCorrectionFields.push(t.operation);
+    if (!availableCategories.some(item => item[0] === financial?.category)) {
+        missingCorrectionFields.push(t.category);
+    }
+    if (!financial?.currency) missingCorrectionFields.push(t.currencyField);
+  }
 
   const paymentLabels = {
     Paid: t.paid,
@@ -769,7 +837,7 @@ export default function OCRScanner({
 
     if (!supportedDocument) {
 
-      setError(t.unsupported);
+      setError(v2 && financial.document_type === "Quote" ? t.quoteCannotRegister : t.unsupported);
       return;
 
     }
@@ -864,6 +932,7 @@ export default function OCRScanner({
         setError(ft("Indique la date du paiement.", "حطّ نهار الخلاص."));
         return;
       }
+      savingRef.current = true;
       const supplier = financial.supplier_name?.trim();
       setError("");
       setFinanceDraft({
@@ -912,7 +981,7 @@ export default function OCRScanner({
         paid_amount_tnd: paidAmount,
         payment_status: financial.payment_status,
         is_business_transaction: financial.is_business_transaction
-      });
+      }, databaseMode);
 
       setSavedTransaction(saved);
       setValidated(true);
@@ -945,6 +1014,9 @@ export default function OCRScanner({
     setValidated(false);
     setSavedTransaction(null);
     setFinanceDraft(null);
+    setReceiptRole("");
+    setReceiptPaymentAmount("");
+    setPaymentSaved(null);
     setPaymentDate("");
     setReused(false);
     submissionId.current = null;
@@ -1148,7 +1220,7 @@ export default function OCRScanner({
 
               <div className="baya-document-reference">
 
-                <span>{t.reference}</span>
+                <span>{v2 ? ft("Référence du document", "مرجع الوثيقة") : t.reference}</span>
 
                 <strong>
                   {financial.document_number}
@@ -1187,17 +1259,17 @@ export default function OCRScanner({
 
             <div className="baya-amount">
 
-              <span>{t.amount}</span>
+              <span>{isReceiptPayment ? t.receiptPaymentAmount : t.amount}</span>
 
               <strong>
 
-                {financial.currency === "TND"
-                  ? money(total)
-                  : t.unknown}
+                {isReceiptPayment
+                  ? money(receiptPaymentAmount.trim() ? Number(receiptPaymentAmount) : null)
+                  : financial.currency === "TND" ? money(total) : t.unknown}
 
               </strong>
 
-              <span>{categoryLabel}</span>
+              {!isReceiptPayment && <span>{categoryLabel}</span>}
 
               {!validated && (
 
@@ -1271,12 +1343,57 @@ export default function OCRScanner({
 
             {/* DOCUMENT NON SUPPORTE */}
 
-            {!supportedDocument && (
+            {!supportedDocument && !needsReceiptClarification && !isReceiptPayment && (
 
               <div className="baya-warning">
-                {t.unsupported}
+                {v2 && financial.document_type === "Quote"
+                  ? t.quoteCannotRegister
+                  : v2 ? t.unsupportedV2 : t.unsupported}
               </div>
 
+            )}
+
+            {needsReceiptClarification && (
+              <div className="baya-warning" role="group" aria-labelledby="receipt-nature-title">
+                <strong id="receipt-nature-title">{t.receiptNature}</strong>
+                <div className="baya-action-grid">
+                  <button className="baya-primary" type="button" onClick={() => {
+                    setReceiptRole("transaction");
+                    setEditing(true);
+                    setError("");
+                  }}>{t.receiptTransaction}</button>
+                  <button className="baya-secondary" type="button" onClick={() => {
+                    setReceiptRole("payment");
+                    setReceiptPaymentAmount(financial.paid_amount_tnd == null ? "" : String(financial.paid_amount_tnd));
+                    setPaymentSaved(null);
+                    setError("");
+                  }}>{t.receiptPayment}</button>
+                </div>
+              </div>
+            )}
+
+            {isReceiptPayment && !validated && (
+              <div className="baya-payment-check">
+                <h3>{t.receiptPayment}</h3>
+                <p>{t.receiptPaymentHint}</p>
+                {!receiptPaymentAmount.trim() && <p role="status">{t.missingReceiptPayment}</p>}
+                <VoiceFinance
+                  operation={{ user_id: userId, amount_tnd: receiptPaymentAmount }}
+                  lang={language}
+                  initialMode="payment"
+                  paymentOnly
+                  onPaymentAmountChange={setReceiptPaymentAmount}
+                  onCancel={() => {
+                    setReceiptRole("");
+                    setReceiptPaymentAmount("");
+                    setError("");
+                  }}
+                  onSaved={(_, result) => {
+                    setPaymentSaved(result);
+                    setValidated(true);
+                  }}
+                />
+              </div>
             )}
 
             {/* DEVISE ETRANGERE */}
@@ -1549,7 +1666,7 @@ export default function OCRScanner({
 
             {/* CARACTERE PROFESSIONNEL */}
 
-            <div className="baya-business">
+            {!isReceiptPayment && <div className="baya-business">
 
               <strong>{t.business}</strong>
 
@@ -1561,12 +1678,10 @@ export default function OCRScanner({
                       ? "selected"
                       : ""
                   }
-                  onClick={() =>
-                    updateField(
-                      "is_business_transaction",
-                      true
-                    )
-                  }
+                  onClick={() => {
+                    updateField("is_business_transaction", true);
+                    setEditing(true);
+                  }}
                 >
                   {t.yes}
                 </button>
@@ -1589,7 +1704,7 @@ export default function OCRScanner({
 
               </div>
 
-            </div>
+            </div>}
 
             {/* FORMULAIRE DE CORRECTION */}
 
@@ -1598,6 +1713,11 @@ export default function OCRScanner({
               <div className="baya-edit">
 
                 <h3>{t.correct}</h3>
+                {missingCorrectionFields.length > 0 && (
+                  <p className="baya-review" role="status">
+                    {t.missingFields}: {missingCorrectionFields.join(", ")}
+                  </p>
+                )}
 
                 <label className="baya-field">
 
@@ -1637,8 +1757,16 @@ export default function OCRScanner({
                 </label>
 
                 {v2 && <>
+                  {!financial.currency && <label className="baya-field">
+                    <span>{t.currencyField}</span>
+                    <input
+                      value={financial.currency ?? ""}
+                      placeholder="TND"
+                      onChange={e => updateField("currency", e.target.value.trim().toUpperCase())}
+                    />
+                  </label>}
                   <label className="baya-field">
-                    {ft("Référence de facture", "مرجع الفاتورة")}
+                    {ft("Référence du document", "مرجع الوثيقة")}
                     <input value={financial.document_number ?? ""} onChange={e => updateField("document_number", e.target.value)} />
                   </label>
                   {isIncome && <label className="baya-field">
@@ -1669,7 +1797,7 @@ export default function OCRScanner({
 
                 <label className="baya-field">
 
-                  <span>{t.operation}</span>
+                  <span>{v2 ? ft("Ton rôle pour ce document", "دورك في الوثيقة هاذي") : t.operation}</span>
 
                   <select
                     value={financial.transaction_type ?? ""}
@@ -1842,12 +1970,17 @@ export default function OCRScanner({
             {/* CONFIRMATION FINALE */}
 
             {financeDraft && <FinanceReview operation={financeDraft} lang={language}
-              onCancel={() => { setFinanceDraft(null); setEditing(true); }}
+              confirmLabel={ft("Confirmer et enregistrer", "أكّد وسجّل")}
+              showBackendErrors
+              onCancel={() => { savingRef.current = false; setFinanceDraft(null); setEditing(true); }}
               onSaved={(row, existing) => {
+                savingRef.current = false;
                 setFinanceDraft(null);
                 setSavedTransaction(row);
                 setReused(existing);
                 setValidated(true);
+                onLanguageChange?.(language);
+                onNavigateTo?.(`/mon-argent${row?.transaction_id == null ? "" : `?transaction_id=${encodeURIComponent(row.transaction_id)}`}`);
               }} />}
 
             {!financeDraft && !editing &&
@@ -1903,18 +2036,26 @@ export default function OCRScanner({
 
                 <span className="baya-big-icon">✓</span>
 
-                <h2>{reused ? ft("Opération existante utilisée", "استعملنا العملية المسجّلة") : t.verified}</h2>
+                <h2>{paymentSaved ? t.receiptPaymentSaved : reused ? ft("Opération existante utilisée", "استعملنا العملية المسجّلة") : t.verified}</h2>
                 {v2 && <p>{ft("Le fichier du justificatif reste sur ton appareil.", "ملفّ الفاتورة يبقى في جهازك.")}</p>}
 
-                <p>
-                  <strong>{t.savedType} :</strong>{" "}
-                  {savedTransaction?.transaction_type === "Income" ? t.income : t.expense}
-                </p>
-
-                <p>
-                  <strong>{t.savedAmount} :</strong>{" "}
-                  {money(savedTransaction?.amount_tnd)}
-                </p>
+                {paymentSaved ? (
+                  <>
+                    <p><strong>{t.savedAmount} :</strong> {money(paymentSaved.payment?.amount_tnd)}</p>
+                    <p>{ft("Reste sur l’opération", "الباقي في العملية")}: {money(paymentSaved.remaining_tnd)}</p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong>{t.savedType} :</strong>{" "}
+                      {savedTransaction?.transaction_type === "Income" ? t.income : t.expense}
+                    </p>
+                    <p>
+                      <strong>{t.savedAmount} :</strong>{" "}
+                      {money(savedTransaction?.amount_tnd)}
+                    </p>
+                  </>
+                )}
 
                 <div className="baya-success-actions">
                   <a

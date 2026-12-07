@@ -65,7 +65,7 @@ class FinanceLocalTests(unittest.TestCase):
 
     def test_purchase_preview_confirmation_and_replay(self):
         purchase = self.operation("Expense", "135", input_source="OCR", payments=[self.payment("135")],
-                                  counterparty_name="Fournisseur témoin", invoice_reference="INV-135")
+                                  counterparty_name="Mercerie Amina", invoice_reference="AM-135")
         preview = self.client.post("/finance/v2/operations", json=purchase)
         self.assertEqual(preview.status_code, 200, preview.text)
         count = self.conn.execute("SELECT count(*) AS n FROM transactions WHERE user_id = %s", (self.user_id,))
@@ -92,11 +92,14 @@ class FinanceLocalTests(unittest.TestCase):
         ).fetchone())
 
     def test_advance_successive_payment_and_overpayment(self):
-        sale = self.operation("Income", "450", payments=[self.payment("150", "Advance")])
+        sale = self.operation("Income", "450", input_source="OCR", payments=[self.payment("150", "Advance")],
+                              counterparty_name="Boutique Jasmin", invoice_reference="BJ-450")
         result = self.confirm(sale)
         self.assertEqual(result.status_code, 200, result.text)
         row = result.json()
         self.assertEqual(Decimal(row["remaining_tnd"]), Decimal(300))
+        self.assertEqual(row["counterparty_name"], "Boutique Jasmin")
+        self.assertEqual(row["invoice_reference"], "BJ-450")
         base = f"/finance/v2/operations/{row['transaction_id']}"
         params = {"user_id": self.user_id}
         opened = self.client.get("/finance/v2/operations/open", params=params).json()
@@ -107,12 +110,67 @@ class FinanceLocalTests(unittest.TestCase):
             response = self.client.post(f"{base}/payments", params=params, json=sent)
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(Decimal(response.json()["remaining_tnd"]), Decimal(200))
+        count = self.conn.execute(
+            "SELECT count(*) AS n FROM public.transactions WHERE user_id = %s", (self.user_id,)
+        ).fetchone()["n"]
+        self.assertEqual(count, 1)
         self.assertEqual(self.client.post(
             f"{base}/payments", params=params, json={"confirmed": True, "payment": self.payment("200.001")}
         ).status_code, 409)
         self.assertEqual(len(self.client.get(f"{base}/payments", params=params).json()), 2)
         self.assertEqual(Decimal(self.client.get(f"{base}/balance", params=params).json()["remaining_tnd"]), Decimal(200))
         self.assertEqual(self.client.get(f"{base}/balance", params={"user_id": self.user_id + 1}).status_code, 404)
+
+    def test_partially_paid_commercial_receipt_and_voice_duplicate(self):
+        ticket = self.operation(
+            "Expense", "523.440", transaction_date="2026-12-05", input_source="OCR",
+            invoice_reference="78452", counterparty_name="Tissus El Medina",
+            payments=[self.payment("300.000")],
+        )
+        preview = self.client.post("/finance/v2/operations", json=ticket)
+        self.assertEqual(preview.status_code, 200, preview.text)
+        self.assertEqual(preview.json()["duplicate_candidates"], [])
+        self.assertEqual(self.conn.execute(
+            "SELECT count(*) AS n FROM public.transactions WHERE user_id = %s", (self.user_id,)
+        ).fetchone()["n"], 0)
+
+        confirmed = self.confirm(ticket)
+        self.assertEqual(confirmed.status_code, 200, confirmed.text)
+        row = confirmed.json()
+        self.assertEqual(row["amount_tnd"], "523.440")
+        self.assertEqual(row["counterparty_name"], "Tissus El Medina")
+        self.assertEqual(row["invoice_reference"], "78452")
+        self.assertEqual(Decimal(row["known_paid_tnd"]), Decimal("300.000"))
+        self.assertEqual(Decimal(row["remaining_tnd"]), Decimal("223.440"))
+
+        voice_retry = ticket | {"request_key": str(uuid4()), "input_source": "Voice"}
+        candidates = self.client.post("/finance/v2/operations", json=voice_retry)
+        self.assertEqual(candidates.status_code, 200, candidates.text)
+        self.assertEqual(
+            [match["transaction_id"] for match in candidates.json()["duplicate_candidates"]],
+            [row["transaction_id"]],
+        )
+        self.assertEqual(self.confirm(voice_retry).status_code, 409)
+        self.assertEqual(self.conn.execute(
+            "SELECT count(*) AS n FROM public.transactions WHERE user_id = %s", (self.user_id,)
+        ).fetchone()["n"], 1)
+
+    def test_unknown_payment_is_not_recorded_as_zero(self):
+        unknown = self.operation("Expense", "42.125", payments=None)
+        response = self.confirm(unknown)
+        self.assertEqual(response.status_code, 200, response.text)
+        row = response.json()
+        self.assertIsNone(row["known_paid_tnd"])
+        self.assertIsNone(row["remaining_tnd"])
+        self.assertEqual(row["settlement_status"], "Unknown")
+
+        unpaid = self.operation("Expense", "43.125", payments=[])
+        response = self.confirm(unpaid)
+        self.assertEqual(response.status_code, 200, response.text)
+        row = response.json()
+        self.assertEqual(Decimal(row["known_paid_tnd"]), Decimal(0))
+        self.assertEqual(Decimal(row["remaining_tnd"]), Decimal("43.125"))
+        self.assertEqual(row["settlement_status"], "Unpaid")
 
     def test_three_decimals_and_unknown_legacy(self):
         response = self.confirm(self.operation("Expense", "523.440", payments=[]))

@@ -25,13 +25,24 @@ def get_dashboard(
         raise HTTPException(422, 'period doit valoir "all" ou "YYYY-MM"')
 
     rows = data.transactions(user_id)
-    available = kpis.months(rows)
+    financial_data = data.financial_metrics(user_id)
+    available = kpis.months(rows, financial_data)
     selected = kpis.for_period(rows, period)
+    selected_metrics = (
+        financial_data["all"] if period == "all"
+        else financial_data["months"].get(period)
+    ) if financial_data else None
 
     previous = None
     if period in available and available.index(period) > 0:
         prev_month = available[available.index(period) - 1]
-        previous = {"mois": prev_month, **kpis.summary(kpis.for_period(rows, prev_month))}
+        previous_metrics = (
+            financial_data["months"].get(prev_month) if financial_data else None
+        )
+        previous = {
+            "mois": prev_month,
+            **kpis.summary(kpis.for_period(rows, prev_month), previous_metrics),
+        }
 
     return {
         "client": {
@@ -43,10 +54,11 @@ def get_dashboard(
             "devise": client["Currency"],
         },
         "periode": period,
+        "database_mode": data.source(),
         "mois_disponibles": available,
-        "kpis": kpis.summary(selected),
+        "kpis": kpis.summary(selected, selected_metrics),
         "kpis_mois_precedent": previous,
-        "par_mois": kpis.monthly(rows),
+        "par_mois": kpis.monthly(rows, financial_data),
         "depenses_par_categorie": kpis.by_category(selected, "Expense"),
         "revenus_par_categorie": kpis.by_category(selected, "Income"),
         "sources_saisie": kpis.input_sources(selected),

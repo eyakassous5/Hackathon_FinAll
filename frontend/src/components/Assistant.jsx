@@ -65,7 +65,7 @@ export default function Assistant({ userId }) {
         {echanges.map((e, i) => (
           <div key={echanges.length - i}>
             <div className="q" dir="auto">{e.question}</div>
-            <div className={`msg ${e.source !== "llm" ? "warn" : ""}`} dir="auto">
+            <div className={`msg ${e.source === "secours" || e.source === "erreur" ? "warn" : ""}`} dir="auto">
               {e.reponse}
               <div className="row">
                 <button type="button" onClick={() => lire(e.reponse)}>{t("ai.listen")}</button>

@@ -924,7 +924,7 @@ export default function VoiceAssistant({ userId, databaseMode }) {
 
               {phase === "waiting_confirmation" && (
                 <div className="voice-confirm">
-                  <p>{tr("Voici la transaction que j'ai comprise. Voulez-vous la confirmer ?", "هاذي العملية اللي فهمتها. تثبّتها؟")}</p>
+                  <p>{tr("Voici la transaction comprise. Vérifie-la avant la validation financière.", "هاذي العملية اللي فهمتها. تثبّت فيها قبل التثبيت المالي.")}</p>
                   <div className="voice-actions">
                     <button
                       className="voice-button voice-button-primary"
@@ -938,7 +938,7 @@ export default function VoiceAssistant({ userId, databaseMode }) {
                         )
                       }
                     >
-                      {tr("Confirmer", "ثبّت")}
+                      {tr("Continuer vers la vérification", "كمّل للتثبّت")}
                     </button>
                     <button className="voice-button voice-button-secondary" type="button" onClick={requestModification}>
                       {tr("Modifier", "صلّح")}
@@ -1002,7 +1002,9 @@ export default function VoiceAssistant({ userId, databaseMode }) {
                   </strong>
                   <span>
                     {phase === "saved"
-                      ? tr("Votre transaction est confirmée et visible dans votre tableau de bord.", "العملية تثبّتت وتلقاها في فلوسي.")
+                      ? financeOutcome === "payment"
+                        ? tr("Le versement est confirmé et le solde de l’opération a été actualisé.", "تأكّد الخلاص وتبدّل باقي العملية.")
+                        : tr("Votre transaction est confirmée et visible dans votre tableau de bord.", "العملية تثبّتت وتلقاها في فلوسي.")
                       : tr("Aucune transaction n'a été envoyée à la base de données.", "ما تسجّلت حتى عملية.")}
                   </span>
                   <button className="voice-button voice-button-secondary" type="button" onClick={startNewCommand}>

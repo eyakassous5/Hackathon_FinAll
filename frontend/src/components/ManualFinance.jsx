@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { FinanceReview, financePayments, financeText, localDate } from "./FinanceReview";
+import { translateLabel } from "../i18n";
 
-export default function ManualFinance({ userId, lang, onSaved }) {
+export default function ManualFinance({ userId, lang, onSaved, initialOpen = false }) {
   const [type, setType] = useState("Expense");
   const [categories, setCategories] = useState(null);
   const [draft, setDraft] = useState(null);
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [message, setMessage] = useState(null);
+  const prepareLock = useRef(false);
   const tr = (fr, tn) => financeText(lang, fr, tn);
 
   useEffect(() => {
@@ -19,9 +22,12 @@ export default function ManualFinance({ userId, lang, onSaved }) {
 
   function prepare(event) {
     event.preventDefault();
+    if (prepareLock.current) return;
+    prepareLock.current = true;
     const values = new FormData(event.currentTarget);
     const paid = values.get("paid").trim().replace(",", ".");
     if (Number(paid) > 0 && !values.get("paymentDate")) {
+      prepareLock.current = false;
       setMessage("date");
       return;
     }
@@ -37,7 +43,13 @@ export default function ManualFinance({ userId, lang, onSaved }) {
   }
 
   return (
-    <details className="finance-review">
+    <details
+      id="ajouter-operation"
+      className="finance-review"
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      open={isOpen}
+      onToggle={(event) => setIsOpen(event.currentTarget.open)}
+    >
       <summary>{tr("Ajouter une opération", "زيد عملية")}</summary>
       <form hidden={Boolean(draft)} onSubmit={prepare}>
         <label>{tr("Type", "النوع")}
@@ -49,7 +61,9 @@ export default function ManualFinance({ userId, lang, onSaved }) {
         <label>{tr("Catégorie", "الصنف")}
           <select required name="category" key={type}>
             <option value="">{tr("Choisir", "اختار")}</option>
-            {categories && categories.map((row) => <option key={row.category_id}>{row.category_name}</option>)}
+            {categories && categories.map((row) => (
+              <option key={row.category_id} value={row.category_name}>{translateLabel(row.category_name, lang)}</option>
+            ))}
           </select>
         </label>
         {categories === false && <p role="alert">{tr("Catégories indisponibles.", "الأصناف موش متاحة.")}</p>}
@@ -62,10 +76,14 @@ export default function ManualFinance({ userId, lang, onSaved }) {
         <label>{tr("Description", "التفاصيل")}<input name="description" /></label>
         <label>{tr("Échéance", "آخر أجل للخلاص")}<input name="due" type="date" /></label>
         {message === "date" && <p role="alert">{tr("Indique la date du paiement.", "حطّ نهار الخلاص.")}</p>}
-        <button type="submit" disabled={!categories}>{tr("Vérifier avant d’enregistrer", "ثبّت قبل التسجيل")}</button>
+        <button className="finance-button finance-button-primary" type="submit" disabled={!categories || prepareLock.current}>{tr("Vérifier avant d’enregistrer", "ثبّت قبل التسجيل")}</button>
       </form>
-      {draft && <FinanceReview operation={draft} lang={lang} onCancel={() => setDraft(null)}
+      {draft && <FinanceReview operation={draft} lang={lang} onCancel={() => {
+        prepareLock.current = false;
+        setDraft(null);
+      }}
         onSaved={(_, reused) => {
+          prepareLock.current = false;
           setDraft(null);
           setMessage(reused ? "existing" : "saved");
           onSaved();

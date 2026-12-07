@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
+import { translateLabel } from "../i18n";
 
 export const localDate = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
   .toISOString().slice(0, 10);
@@ -15,15 +16,29 @@ function amount(value, lang) {
   }).format(Number(value)) + (lang === "ar" ? " د.ت" : " DT");
 }
 
+function backendMessage(failure) {
+  if (typeof failure.detail === "string") return failure.detail;
+  if (typeof failure.detail?.message === "string") return failure.detail.message;
+  return failure.message;
+}
+
 export function financePayments(paid, date, kind = "Settlement") {
   if (paid == null) return null;
   if (Number(paid) === 0) return [];
   return [{ request_key: crypto.randomUUID(), amount_tnd: String(paid), payment_date: date, payment_kind: kind }];
 }
 
-export function FinanceReview({ operation, lang, onCancel, onSaved }) {
+export function FinanceReview({
+  operation,
+  lang,
+  onCancel,
+  onSaved,
+  confirmLabel,
+  showBackendErrors = false,
+}) {
   const [matches, setMatches] = useState(null);
   const [error, setError] = useState("");
+  const [backendError, setBackendError] = useState("");
   const [saving, setSaving] = useState(false);
   const [reload, setReload] = useState(0);
   const lock = useRef(false);
@@ -32,10 +47,14 @@ export function FinanceReview({ operation, lang, onCancel, onSaved }) {
     let active = true;
     setMatches(null);
     setError("");
+    setBackendError("");
     api.financePreview(operation).then((result) => {
       if (active) setMatches(result.duplicate_candidates);
-    }).catch(() => {
-      if (active) setError("preview");
+    }).catch((failure) => {
+      if (active) {
+        setError("preview");
+        setBackendError(backendMessage(failure));
+      }
     });
     return () => { active = false; };
   }, [operation, reload]);
@@ -45,6 +64,7 @@ export function FinanceReview({ operation, lang, onCancel, onSaved }) {
     lock.current = true;
     setSaving(true);
     setError("");
+    setBackendError("");
     try {
       const row = await api.financeConfirm(operation, matches.map((match) => match.transaction_id));
       onSaved(row, false);
@@ -53,6 +73,7 @@ export function FinanceReview({ operation, lang, onCancel, onSaved }) {
         setMatches(failure.detail.duplicate_candidates);
       } else {
         setError("save");
+        setBackendError(backendMessage(failure));
       }
     } finally {
       lock.current = false;
@@ -65,7 +86,7 @@ export function FinanceReview({ operation, lang, onCancel, onSaved }) {
   function summary(row) {
     return [
       row.transaction_type === "Income" ? tr("Vente", "بيع") : tr("Achat", "شراء"),
-      amount(row.amount_tnd, lang), row.transaction_date, row.category_name || row.category,
+      amount(row.amount_tnd, lang), row.transaction_date, translateLabel(row.category_name || row.category, lang),
       row.invoice_reference, row.counterparty_name,
     ].filter(Boolean).join(" · ");
   }
@@ -84,20 +105,26 @@ export function FinanceReview({ operation, lang, onCancel, onSaved }) {
           {matches.map((match) => (
             <div key={match.transaction_id}>
               <p>{summary(match)}</p>
-              <button type="button" disabled={saving} onClick={() => {
-                if (!lock.current) onSaved(match, true);
+              <button className="finance-button finance-button-secondary" type="button" disabled={saving} onClick={() => {
+                if (!lock.current) {
+                  lock.current = true;
+                  setSaving(true);
+                  onSaved(match, true);
+                }
               }}>{tr("Utiliser l’opération existante", "نستعمل العملية المسجّلة")}</button>
             </div>
           ))}
         </div>
       )}
-      {error && <p role="alert">{tr("Impossible de vérifier ou d’enregistrer. Vérifie les champs et la connexion locale.", "ما نجّمناش نثبّتوا ولا نسجّلوا. ثبّت في المعلومات والاتصال.")}</p>}
+      {error && <p role="alert">{showBackendErrors && backendError
+        ? backendError
+        : tr("Impossible de vérifier ou d’enregistrer. Vérifie les champs et la connexion locale.", "ما نجّمناش نثبّتوا ولا نسجّلوا. ثبّت في المعلومات والاتصال.")}</p>}
       <div className="finance-actions">
-        {matches !== null && <button type="button" disabled={saving} onClick={confirm}>
-          {matches.length ? tr("C’est une autre opération", "هاذي عملية أخرى") : tr("Confirmer l’enregistrement", "إي، سجّل")}
+        {matches !== null && <button className="finance-button finance-button-primary" type="button" disabled={saving} onClick={confirm}>
+          {matches.length ? tr("C’est une autre opération", "هاذي عملية أخرى") : confirmLabel || tr("Confirmer l’enregistrement", "إي، سجّل")}
         </button>}
-        {error === "preview" && <button type="button" onClick={() => setReload((n) => n + 1)}>{tr("Réessayer", "عاود جرّب")}</button>}
-        <button type="button" disabled={saving} onClick={onCancel}>{tr("Annuler", "ألغِ")}</button>
+        {error === "preview" && <button className="finance-button finance-button-secondary" type="button" onClick={() => setReload((n) => n + 1)}>{tr("Réessayer", "عاود جرّب")}</button>}
+        <button className="finance-button finance-button-secondary" type="button" disabled={saving} onClick={onCancel}>{tr("Annuler", "ألغِ")}</button>
       </div>
     </section>
   );
