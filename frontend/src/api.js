@@ -15,9 +15,11 @@ async function request(path, options = {}) {
   if (!res.ok) {
     const body = await res.text();
     let message = body || `Erreur ${res.status} sur ${path}`;
+    let detail;
     if (body) {
       try {
         const parsed = JSON.parse(body);
+        detail = parsed.detail;
         if (typeof parsed.detail === "string") {
           message = parsed.detail;
         } else if (Array.isArray(parsed.detail)) {
@@ -29,6 +31,7 @@ async function request(path, options = {}) {
     }
     const err = new Error(message);
     err.status = res.status;
+    err.detail = detail;
     throw err;
   }
   return res.status === 204 ? null : res.json();
@@ -93,6 +96,14 @@ async function synthesizeVoiceSpeech(text, language) {
 }
 
 export const api = {
+  environment: () => request("/environment"),
+  financePreview: (operation) => financePost("/operations", operation),
+  financeConfirm: (operation, acknowledged_duplicates) =>
+    financePost("/operations/confirm", { operation, confirmed: true, acknowledged_duplicates }),
+  financeOpen: (userId) => request(`/finance/v2/operations/open?user_id=${userId}`),
+  financePayment: (id, userId, payment) =>
+    financePost(`/operations/${id}/payments?user_id=${userId}`, { payment, confirmed: true }),
+  categories: (type) => request(`/transactions/categories?transaction_type=${encodeURIComponent(type)}`),
   dashboard: (userId, period = "all") =>
     request(`/dashboard/${userId}?period=${encodeURIComponent(period)}`),
 
@@ -154,3 +165,7 @@ export const api = {
   confirm: (id) => request(`/transactions/${id}/confirm`, { method: "POST" }),
   reject: (id) => request(`/transactions/${id}`, { method: "DELETE" }),
 };
+
+function financePost(path, body) {
+  return request("/finance/v2" + path, { method: "POST", body: JSON.stringify(body) });
+}

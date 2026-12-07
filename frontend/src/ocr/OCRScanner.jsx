@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { confirmOcrTransaction, scanDocument } from "./ocrApi";
+import { FinanceReview, financePayments, financeText } from "../components/FinanceReview";
 import "./ocr.css";
 
 // ==========================================
@@ -186,6 +187,7 @@ function fitsDatabaseAmount(value) {
 
 export default function OCRScanner({
   userId = 1,
+  databaseMode,
   onNavigate,
   onLanguageChange,
 } = {}) {
@@ -211,6 +213,9 @@ export default function OCRScanner({
   const [paymentReviewed, setPaymentReviewed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [savedTransaction, setSavedTransaction] = useState(null);
+  const [financeDraft, setFinanceDraft] = useState(null);
+  const [reused, setReused] = useState(false);
+  const [paymentDate, setPaymentDate] = useState("");
   const submissionId = useRef(null);
   const savingRef = useRef(false);
 
@@ -219,6 +224,8 @@ export default function OCRScanner({
   const [fileKey, setFileKey] = useState(0);
 
   const t = translations[language];
+  const v2 = databaseMode === "local_v2";
+  const ft = (fr, tn) => financeText(language, fr, tn);
 
   // ==========================================
   // PREVISUALISATION
@@ -315,6 +322,9 @@ export default function OCRScanner({
     stopSpeech();
 
     setLoading(true);
+    setFinanceDraft(null);
+    setPaymentDate("");
+    setReused(false);
     setError("");
     setTechnicalError("");
     setResult(null);
@@ -329,7 +339,8 @@ export default function OCRScanner({
       const data = await scanDocument(file, lang);
 
       const extracted = {
-        ...data.financial_data
+        ...data.financial_data,
+        due_date: data.financial_data.due_date ?? data.deterministic_checks?.detected_due_date,
       };
 
       const detected =
@@ -746,6 +757,10 @@ export default function OCRScanner({
   async function confirmResult() {
 
     if (savingRef.current) return;
+    if (!v2 && databaseMode !== "supabase_v1") {
+      setError(ft("Base de données indisponible.", "قاعدة البيانات موش متاحة."));
+      return;
+    }
 
     const categoryValid =
       availableCategories.some(
@@ -793,7 +808,7 @@ export default function OCRScanner({
 
     }
 
-    if (financial.payment_status !== "Paid") {
+    if (!v2 && financial.payment_status !== "Paid") {
 
       setError(t.fullPaidOnly);
       setEditing(true);
@@ -809,8 +824,8 @@ export default function OCRScanner({
     }
 
     if (
-      !financial.payment_status ||
-      !paymentReviewed
+      (!v2 && !financial.payment_status) ||
+      (financial.payment_status && !paymentReviewed)
     ) {
 
       setError(t.paymentCheck);
@@ -818,7 +833,9 @@ export default function OCRScanner({
 
     }
 
-    if (paidAmount == null) {
+    if (paidAmount == null && (!v2 || (
+      financial.payment_status === "Partial" && financial.paid_amount_tnd != null
+    ))) {
 
       setError(t.partialError);
       setEditing(true);
@@ -826,7 +843,7 @@ export default function OCRScanner({
 
     }
 
-    if (!fitsDatabaseAmount(total)) {
+    if (!v2 && !fitsDatabaseAmount(total)) {
 
       setError(t.saveInvalid);
       setEditing(true);
@@ -834,12 +851,36 @@ export default function OCRScanner({
 
     }
 
-    if (paidAmount == null || paidAmount !== total) {
+    if (!v2 && (paidAmount == null || paidAmount !== total)) {
 
       setError(t.fullPaidOnly);
       setEditing(true);
       return;
 
+    }
+
+    if (v2) {
+      if (paidAmount > 0 && !paymentDate) {
+        setError(ft("Indique la date du paiement.", "حطّ نهار الخلاص."));
+        return;
+      }
+      const supplier = financial.supplier_name?.trim();
+      setError("");
+      setFinanceDraft({
+        request_key: createSubmissionId(),
+        user_id: userId,
+        transaction_type: financial.transaction_type,
+        transaction_date: financial.transaction_date,
+        category: financial.category,
+        input_source: "OCR",
+        amount_tnd: String(total),
+        invoice_reference: financial.document_number?.trim() || null,
+        counterparty_name: (isIncome ? financial.customer_name?.trim() : supplier) || null,
+        description: [financial.description, isIncome && supplier ? `${t.seller} ${supplier}` : null].filter(Boolean).join("\n") || null,
+        due_date: financial.due_date || null,
+        payments: financePayments(paidAmount, paymentDate, financial.payment_status === "Partial" ? "Advance" : "Settlement"),
+      });
+      return;
     }
 
     savingRef.current = true;
@@ -903,6 +944,9 @@ export default function OCRScanner({
     setFinancial(null);
     setValidated(false);
     setSavedTransaction(null);
+    setFinanceDraft(null);
+    setPaymentDate("");
+    setReused(false);
     submissionId.current = null;
     savingRef.current = false;
     setSaving(false);
@@ -1369,7 +1413,7 @@ export default function OCRScanner({
 
                 <button
                   className="baya-secondary"
-                  disabled={proposedPaidAmount == null}
+                  disabled={proposedPaidAmount == null && !(v2 && financial.payment_status === "Partial" && financial.paid_amount_tnd == null)}
                   onClick={() => {
 
                     setPaymentReviewed(true);
@@ -1592,6 +1636,20 @@ export default function OCRScanner({
 
                 </label>
 
+                {v2 && <>
+                  <label className="baya-field">
+                    {ft("Référence de facture", "مرجع الفاتورة")}
+                    <input value={financial.document_number ?? ""} onChange={e => updateField("document_number", e.target.value)} />
+                  </label>
+                  {isIncome && <label className="baya-field">
+                    {ft("Client", "الحريف")}
+                    <input value={financial.customer_name ?? ""} onChange={e => updateField("customer_name", e.target.value)} />
+                  </label>}
+                  <label className="baya-field">
+                    {ft("Date d’échéance", "آخر أجل للخلاص")}
+                    <input type="date" value={financial.due_date ?? ""} onChange={e => updateField("due_date", e.target.value)} />
+                  </label>
+                </>}
                 <label className="baya-field">
 
                   <span>{t.date}</span>
@@ -1783,7 +1841,16 @@ export default function OCRScanner({
 
             {/* CONFIRMATION FINALE */}
 
-            {!editing &&
+            {financeDraft && <FinanceReview operation={financeDraft} lang={language}
+              onCancel={() => { setFinanceDraft(null); setEditing(true); }}
+              onSaved={(row, existing) => {
+                setFinanceDraft(null);
+                setSavedTransaction(row);
+                setReused(existing);
+                setValidated(true);
+              }} />}
+
+            {!financeDraft && !editing &&
               !validated &&
               supportedDocument &&
               financial.currency === "TND" && (
@@ -1791,6 +1858,10 @@ export default function OCRScanner({
               <div className="baya-confirm">
 
                 <h3>{t.question}</h3>
+                {v2 && paidAmount > 0 && <label className="baya-field">
+                  {ft("Date du paiement", "نهار الخلاص")}
+                  <input type="date" value={paymentDate} onChange={e => setPaymentDate(e.target.value)} />
+                </label>}
 
                 {saving && (
                   <div className="baya-saving" role="status">
@@ -1807,7 +1878,7 @@ export default function OCRScanner({
                     aria-busy={saving}
                     onClick={confirmResult}
                   >
-                    {saving ? t.saving : `✓ ${t.confirm}`}
+                    {saving ? t.saving : v2 ? ft("Vérifier avant d’enregistrer", "ثبّت قبل التسجيل") : `✓ ${t.confirm}`}
                   </button>
 
                   <button
@@ -1832,7 +1903,8 @@ export default function OCRScanner({
 
                 <span className="baya-big-icon">✓</span>
 
-                <h2>{t.verified}</h2>
+                <h2>{reused ? ft("Opération existante utilisée", "استعملنا العملية المسجّلة") : t.verified}</h2>
+                {v2 && <p>{ft("Le fichier du justificatif reste sur ton appareil.", "ملفّ الفاتورة يبقى في جهازك.")}</p>}
 
                 <p>
                   <strong>{t.savedType} :</strong>{" "}

@@ -18,7 +18,7 @@ DATABASE_URL = db.DATABASE_URL
 
 
 def source() -> str:
-    return "supabase" if DATABASE_URL else "csv"
+    return db.MODE if db.LOCAL_V2 else ("supabase" if DATABASE_URL else "csv")
 
 
 # ======================================================================

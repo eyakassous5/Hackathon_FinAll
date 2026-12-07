@@ -1,0 +1,6 @@
+.database-mode { margin: .5rem auto; padding: 0 1rem; max-width: 75rem; }
+.finance-review { margin-block: 1rem; padding: 1rem; border: 1px solid #b6c9bc; border-radius: .75rem; }
+.finance-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.finance-review button { min-height: 2.75rem; padding: .4rem .8rem; cursor: pointer; }
+.finance-review label { display: flex; flex-direction: column; gap: .2rem; margin-block: .5rem; }
+.finance-review input, .finance-review select { min-height: 2.5rem; max-width: 100%; }

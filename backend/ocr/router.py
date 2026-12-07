@@ -197,6 +197,7 @@ def extract_ocr(
                     result["original_llm_data"]["amount_tnd"],
                 "detected_payment_status": checks["payment_status"],
                 "detected_date": checks["transaction_date"],
+                "detected_due_date": checks.get("due_date"),
                 "detected_paid_amount_tnd": float(checks["paid_amount_tnd"]) if checks["paid_amount_tnd"] is not None else None,
                 "multiple_documents": checks["multiple_documents"]
             }

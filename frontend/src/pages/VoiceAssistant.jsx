@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
 import { useLang } from "../i18n.jsx";
+import VoiceFinance from "../components/VoiceFinance.jsx";
 
 const EXAMPLES = [
   "Aujourd'hui, j'ai dépensé 80 dinars pour acheter du bois.",
@@ -27,6 +28,7 @@ const STATUS_LABELS = {
   awaiting_details: "Une précision est nécessaire",
   awaiting_payment: "Paiement à préciser",
   waiting_confirmation: "En attente de confirmation",
+  finance_review: "Vérification avant enregistrement",
   cancelling: "Annulation en cours",
   saving: "Enregistrement de la transaction",
   saved: "Transaction enregistrée",
@@ -36,6 +38,7 @@ const STATUS_LABELS = {
 };
 
 const VOICE_MESSAGES = {
+  databaseOffline: ["Base de données indisponible.", "قاعدة البيانات موش متاحة."],
   "micDenied": [
     "Autorise le microphone dans ton navigateur, puis réessaie.",
     "اسمح باستعمال الميكرو في المتصفّح وعاود جرّب."
@@ -109,6 +112,7 @@ const STATUS_AR = {
   "awaiting_details": "ناقصتنا معلومة",
   awaiting_payment: "حالة الخلاص",
   "waiting_confirmation": "نستناو التأكيد",
+  finance_review: "نثبّتوا قبل التسجيل",
   "cancelling": "نلغيو",
   "saving": "نسجّلوا العملية",
   "saved": "تسجّلت",
@@ -265,12 +269,13 @@ function progressIndex(phase) {
     awaiting_details: 4,
     awaiting_payment: 4,
     waiting_confirmation: 4,
+    finance_review: 4,
     saving: 5,
     saved: 5,
   }[phase] ?? -1;
 }
 
-export default function VoiceAssistant({ userId }) {
+export default function VoiceAssistant({ userId, databaseMode }) {
   const { lang, setLang, lib } = useLang();
   const ar = lang === "ar";
   const replyLanguage = ar ? "TUNISIAN_ARABIC" : "FRENCH";
@@ -293,6 +298,8 @@ export default function VoiceAssistant({ userId }) {
   const [savedTransactions, setSavedTransactions] = useState([]);
   const [pendingPayment, setPendingPayment] = useState(null);
   const [pendingDatabaseConfirmation, setPendingDatabaseConfirmation] = useState(null);
+  const [financeQueue, setFinanceQueue] = useState(null);
+  const [financeOutcome, setFinanceOutcome] = useState(null);
   const recorderRef = useRef(null);
   const streamRef = useRef(null);
   const audioContextRef = useRef(null);
@@ -314,6 +321,7 @@ export default function VoiceAssistant({ userId }) {
     "transcribing",
     "analyzing",
     "cancelling",
+    "finance_review",
     "saving",
   ].includes(phase);
 
@@ -569,6 +577,17 @@ export default function VoiceAssistant({ userId }) {
 
   async function completeConfirmedTurn(turn, id) {
     const drafts = turn.newly_confirmed_transactions;
+    if (databaseMode === "local_v2") {
+      setFinanceOutcome(null);
+      setFinanceQueue({ drafts, index: 0 });
+      setPhase("finance_review");
+      return;
+    }
+    if (databaseMode !== "supabase_v1") {
+      setError("databaseOffline");
+      setPhase("error");
+      return;
+    }
     const index = drafts.findIndex((draft) => !PAYMENT_STATUS[draft.payment_status]);
     if (index !== -1) {
       setPendingPayment({ turn, id, index });
@@ -709,6 +728,8 @@ export default function VoiceAssistant({ userId }) {
     setTranscription(null);
     setTextInput("");
     setPendingPayment(null);
+    setFinanceQueue(null);
+    setFinanceOutcome(null);
     setConversationId(null);
     setConversationExpired(false);
     setConversation(null);
@@ -940,6 +961,21 @@ export default function VoiceAssistant({ userId }) {
                 </div>
               )}
 
+              {financeQueue && phase === "finance_review" && (
+                <VoiceFinance key={financeQueue.index} lang={lang}
+                  operation={{ ...transactionPayload(financeQueue.drafts[financeQueue.index], userId),
+                    description: financeQueue.drafts[financeQueue.index].description || null }}
+                  onCancel={startNewCommand}
+                  onSaved={(outcome) => {
+                    if (financeQueue.index + 1 < financeQueue.drafts.length) {
+                      setFinanceQueue({ ...financeQueue, index: financeQueue.index + 1 });
+                    } else {
+                      setFinanceOutcome(outcome);
+                      setFinanceQueue(null);
+                      setPhase("saved");
+                    }
+                  }} />
+              )}
               {pendingPayment && phase === "awaiting_payment" && (
                 <div className="voice-confirm">
                   <p>
@@ -958,7 +994,11 @@ export default function VoiceAssistant({ userId }) {
               {(phase === "saved" || phase === "cancelled") && (
                 <div className={`voice-result-notice ${phase === "saved" ? "is-saved" : ""}`} role="status">
                   <strong>
-                    {phase === "saved" ? tr("C'est enregistré.", "تسجّلت.") : tr("La transaction a été annulée.", "العملية تلغات.")}
+                    {phase === "saved"
+                      ? financeOutcome === "existing" ? tr("Opération existante utilisée.", "استعملنا العملية المسجّلة.")
+                        : financeOutcome === "payment" ? tr("Versement enregistré.", "تسجّل الخلاص.")
+                        : tr("C'est enregistré.", "تسجّلت.")
+                      : tr("La transaction a été annulée.", "العملية تلغات.")}
                   </strong>
                   <span>
                     {phase === "saved"

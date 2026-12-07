@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api.js";
 import { useLang } from "../i18n.jsx";
+import ManualFinance from "../components/ManualFinance.jsx";
 
 import "./money.css";
 
@@ -50,7 +51,7 @@ function TransactionIcon({ type }) {
   );
 }
 
-export default function Money({ userId }) {
+export default function Money({ userId, databaseMode }) {
   const { t, lang, setLang, lib, dateFr, num } = useLang();
   const [transactions, setTransactions] = useState(null);
   const [filter, setFilter] = useState("all");
@@ -153,6 +154,7 @@ export default function Money({ userId }) {
       </section>
 
       <section className="money-content money-wrap" aria-labelledby="money-history-title">
+        {databaseMode === "local_v2" && <ManualFinance userId={userId} lang={lang} onSaved={() => setReload((n) => n + 1)} />}
         <div className="money-history-heading">
           <div>
             <h2 id="money-history-title">{t("tx.title")}</h2>
