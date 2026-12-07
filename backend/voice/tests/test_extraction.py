@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 from backend.voice.extraction import (
     FinancialExtractionService,
@@ -38,6 +38,37 @@ class FakeStructuredProvider:
 
 
 class ExtractionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_explicit_yesterday_overrides_incorrect_model_date(self) -> None:
+        provider = FakeStructuredProvider(json.dumps({
+            "intent": "CREATE_INCOME",
+            "language": "FRENCH",
+            "assistant_message": "Tu confirmes la vente ?",
+            "transactions": [{
+                "transaction_type": "income",
+                "amount_tnd": "500",
+                "category_name": "sales",
+                "transaction_date": date.today().isoformat(),
+            }],
+        }))
+        result = await FinancialExtractionService(provider).extract(
+            message="J'ai reçu 500 DT hier pour une vente de meubles.",
+            state=ConversationState(),
+        )
+        self.assertEqual(
+            result.transactions[0].transaction_date, date.today() - timedelta(days=1)
+        )
+
+    async def test_explicit_ui_actions_do_not_need_model_interpretation(self) -> None:
+        service = FinancialExtractionService(provider=None)
+        state = ConversationState(status=ConversationStatus.WAITING_CONFIRMATION)
+        for message, intent in (
+            ("Oui, je confirme explicitement cette transaction.", Intent.CONFIRM_TRANSACTION),
+            ("Annule toutes les opérations en attente.", Intent.CANCEL_TRANSACTION),
+        ):
+            with self.subTest(message=message):
+                result = await service.extract(message=message, state=state)
+                self.assertEqual(result.intent, intent)
+
     async def test_unconfigured_provider_fails_explicitly(self) -> None:
         service = FinancialExtractionService(provider=None)
 

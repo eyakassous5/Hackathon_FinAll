@@ -22,7 +22,11 @@ app = FastAPI(
 # Autoriser la communication avec React
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        f"http://{host}:{port}"
+        for host in ("localhost", "127.0.0.1", "[::1]")
+        for port in (5173, 4173)
+    ],
     allow_methods=["*"],
     allow_headers=["*"]
 )

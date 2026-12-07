@@ -8,7 +8,8 @@ const frontendRoot = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
-  server: { port: 5173 },
+  server: { port: 5173, strictPort: true },
+  preview: { port: 4173, strictPort: true },
   build: {
     rollupOptions: {
       input: {

@@ -1,11 +1,6 @@
 import csv
 from pathlib import Path
 
-from backend.ocr.ocr_engine import (
-    extract_document,
-    save_result
-)
-
 # Racine du projet
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -24,100 +19,106 @@ folders = {
 # Extensions acceptees
 extensions = {".jpg", ".jpeg", ".png"}
 
-# Liste des performances
-report = []
+def main():
+    from backend.ocr.ocr_engine import extract_document, save_result
 
-for folder, lang in folders.items():
+    # Liste des performances
+    report = []
 
-    folder_path = DATA_DIR / folder
+    for folder, lang in folders.items():
 
-    if not folder_path.exists():
-        continue
+        folder_path = DATA_DIR / folder
 
-    for image in sorted(folder_path.iterdir()):
-
-        if not image.is_file():
+        if not folder_path.exists():
             continue
 
-        if image.suffix.lower() not in extensions:
-            continue
+        for image in sorted(folder_path.iterdir()):
 
-        print("\n" + "=" * 50)
-        print("Document :", image.name)
-        print("Langue :", lang)
-        print("=" * 50)
+            if not image.is_file():
+                continue
 
-        try:
-            # Executer le moteur OCR existant
-            result = extract_document(image, lang=lang)
+            if image.suffix.lower() not in extensions:
+                continue
 
-            # Enregistrer le resultat JSON
-            save_result(result)
+            print("\n" + "=" * 50)
+            print("Document :", image.name)
+            print("Langue :", lang)
+            print("=" * 50)
 
-            # Afficher le texte
-            print(result["raw_text"])
+            try:
+                # Executer le moteur OCR existant
+                result = extract_document(image, lang=lang)
 
-            # Afficher les performances
-            confidence = result["average_confidence"]
-            duration = result["processing_time_seconds"]
+                # Enregistrer le resultat JSON
+                save_result(result)
 
-            print("\nConfiance :", round(confidence * 100, 2), "%")
-            print("Temps :", duration, "s")
+                # Afficher le texte
+                print(result["raw_text"])
 
-            # Ajouter les performances au rapport
-            report.append({
-                "filename": image.name,
-                "document_type": folder,
-                "language": lang,
-                "lines": result["number_of_lines"],
-                "confidence_percent": round(confidence * 100, 2),
-                "time_seconds": duration,
-                "status": "success" if result["number_of_lines"] else "no_text",
-                "error": ""
-            })
+                # Afficher les performances
+                confidence = result["average_confidence"]
+                duration = result["processing_time_seconds"]
 
-        except Exception as e:
+                print("\nConfiance :", round(confidence * 100, 2), "%")
+                print("Temps :", duration, "s")
 
-            print("Erreur :", str(e))
+                # Ajouter les performances au rapport
+                report.append({
+                    "filename": image.name,
+                    "document_type": folder,
+                    "language": lang,
+                    "lines": result["number_of_lines"],
+                    "confidence_percent": round(confidence * 100, 2),
+                    "time_seconds": duration,
+                    "status": "success" if result["number_of_lines"] else "no_text",
+                    "error": ""
+                })
 
-            report.append({
-                "filename": image.name,
-                "document_type": folder,
-                "language": lang,
-                "lines": 0,
-                "confidence_percent": "",
-                "time_seconds": "",
-                "status": "error",
-                "error": str(e)
-            })
+            except Exception as e:
 
-# Enregistrer un rapport CSV global
-output_dir = DATA_DIR / "results"
-output_dir.mkdir(parents=True, exist_ok=True)
+                print("Erreur :", str(e))
 
-output_file = output_dir / "evaluation_ocr.csv"
+                report.append({
+                    "filename": image.name,
+                    "document_type": folder,
+                    "language": lang,
+                    "lines": 0,
+                    "confidence_percent": "",
+                    "time_seconds": "",
+                    "status": "error",
+                    "error": str(e)
+                })
 
-if report:
+    # Enregistrer un rapport CSV global
+    output_dir = DATA_DIR / "results"
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(
-        output_file,
-        "w",
-        newline="",
-        encoding="utf-8-sig"
-    ) as file:
+    output_file = output_dir / "evaluation_ocr.csv"
 
-        writer = csv.DictWriter(
-            file,
-            fieldnames=report[0].keys(),
-            delimiter=";"
-        )
+    if report:
 
-        writer.writeheader()
-        writer.writerows(report)
+        with open(
+            output_file,
+            "w",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
 
-    print("\n===== TESTS TERMINES =====")
-    print("Documents analyses :", len(report))
-    print("Rapport disponible :", output_file)
+            writer = csv.DictWriter(
+                file,
+                fieldnames=report[0].keys(),
+                delimiter=";"
+            )
 
-else:
-    print("Aucune image trouvee.")
+            writer.writeheader()
+            writer.writerows(report)
+
+        print("\n===== TESTS TERMINES =====")
+        print("Documents analyses :", len(report))
+        print("Rapport disponible :", output_file)
+
+    else:
+        print("Aucune image trouvee.")
+
+if __name__ == "__main__":
+    main()

@@ -2,6 +2,7 @@ import asyncio
 import os
 from pathlib import Path
 from threading import Lock
+from time import perf_counter
 from typing import Callable, Iterable, Protocol
 
 from dotenv import load_dotenv
@@ -78,9 +79,19 @@ class FasterWhisperTranscriptionService:
         self._lock = Lock()
 
     @classmethod
-    def from_environment(cls) -> "FasterWhisperTranscriptionService":
+    def from_environment(
+        cls, *, language: str | None = None
+    ) -> "FasterWhisperTranscriptionService":
         load_dotenv()
         model_path = os.getenv("WHISPER_MODEL_PATH")
+        if language == "ar":
+            tunisian_model = os.getenv("WHISPER_TUNISIAN_MODEL", "tiny").strip().lower()
+            if tunisian_model not in {"tiny", "small"}:
+                raise TranscriptionConfigurationError(
+                    "WHISPER_TUNISIAN_MODEL must be tiny or small."
+                )
+            if tunisian_model == "small":
+                model_path = "models/faster-whisper-small"
         if not model_path:
             raise TranscriptionConfigurationError(
                 "Set WHISPER_MODEL_PATH to a local faster-whisper model directory."
@@ -93,8 +104,11 @@ class FasterWhisperTranscriptionService:
             raise TranscriptionConfigurationError(
                 "WHISPER_CPU_THREADS must be an integer."
             ) from error
+        path = Path(model_path).expanduser()
+        if not path.is_absolute():
+            path = Path(__file__).resolve().parents[2] / path
         return cls(
-            model_path=model_path,
+            model_path=path,
             device=os.getenv("WHISPER_DEVICE", "cpu"),
             compute_type=os.getenv("WHISPER_COMPUTE_TYPE", "int8"),
             cpu_threads=cpu_threads,
@@ -146,6 +160,7 @@ class FasterWhisperTranscriptionService:
         language: str | None,
     ) -> TranscriptionResult:
         with self._lock:
+            started = perf_counter() if language == "ar" else None
             model = self._model or self._load_model()
             try:
                 segments, info = model.transcribe(
@@ -163,6 +178,9 @@ class FasterWhisperTranscriptionService:
                     text=text,
                     language=info.language,
                     language_probability=info.language_probability,
+                    model_name=self._model_path.name if started is not None else None,
+                    processing_seconds=round(perf_counter() - started, 3)
+                    if started is not None else None,
                 )
             except EmptyTranscriptionError:
                 raise

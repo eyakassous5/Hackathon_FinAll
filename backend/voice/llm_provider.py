@@ -129,6 +129,7 @@ class OllamaStructuredProvider:
             ],
             "format": ModelExtraction.model_json_schema(),
             "stream": False,
+            "options": {"temperature": 0},
         }
 
         try:

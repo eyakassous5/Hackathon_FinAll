@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from backend.voice.transcription_service import (
     EmptyTranscriptionError,
@@ -49,6 +50,30 @@ class TranscriptionServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.language_probability, 0.97)
         self.assertEqual(factory_calls[0]["local_files_only"], True)
         self.assertEqual(transcribe_options["language"], "ar")
+        self.assertEqual(result.model_name, "model")
+        self.assertGreaterEqual(result.processing_seconds, 0)
+
+    def test_small_override_only_changes_tunisian_model(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            tiny = Path(directory)
+            env = {
+                "WHISPER_MODEL_PATH": str(tiny),
+                "WHISPER_TUNISIAN_MODEL": "small",
+                "WHISPER_DEVICE": "cpu",
+                "WHISPER_COMPUTE_TYPE": "int8",
+                "WHISPER_CPU_THREADS": "4",
+            }
+            with patch("backend.voice.transcription_service.load_dotenv"), patch.dict("os.environ", env):
+                with patch.object(FasterWhisperTranscriptionService, "__init__", return_value=None) as init:
+                    FasterWhisperTranscriptionService.from_environment(language="ar")
+                    self.assertEqual(init.call_args.kwargs["model_path"].name, "faster-whisper-small")
+                    FasterWhisperTranscriptionService.from_environment(language="fr")
+                    init.assert_called_with(model_path=tiny, device="cpu", compute_type="int8", cpu_threads=4)
+                with patch.dict("os.environ", {"WHISPER_TUNISIAN_MODEL": "tiny"}):
+                    self.assertEqual(
+                        FasterWhisperTranscriptionService.from_environment(language="ar")._model_path,
+                        tiny,
+                    )
 
     async def test_empty_recognition_is_reported_without_fake_transcript(self) -> None:
         fake_model = SimpleNamespace(

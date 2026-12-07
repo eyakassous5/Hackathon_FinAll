@@ -27,6 +27,10 @@ def categories(transaction_type: str | None = Query(None, pattern="^(Income|Expe
 @router.post("", response_model=TransactionOut, status_code=201)
 def create(body: TransactionCreate):
     _require_db()
+    if body.input_source == "Voice":
+        categories = tx.list_categories(body.transaction_type)
+        if not any(row["category_name"] == body.category for row in categories):
+            raise HTTPException(422, "Catégorie vocale invalide pour ce type d’opération.")
     return tx.create_transaction(body)
 
 

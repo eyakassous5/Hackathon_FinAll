@@ -20,3 +20,12 @@ data/voice_conversations.sqlite3*
 
 # Visual Studio Code
 .vscode/
+/models/faster-whisper-small/
+
+/.local-backups/
+
+# Expérimentation ASR isolée
+/venv_asr/
+/models/whisper-small-tunisian-arabic-hf/
+/models/whisper-small-tunisian-arabic-ct2/
+/.local-asr/

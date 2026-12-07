@@ -1,12 +1,27 @@
 import asyncio
+import locale
+import re
+import sys
 import os
 import tempfile
+from types import SimpleNamespace
 from pathlib import Path
 from typing import Callable, Protocol
 
 from dotenv import load_dotenv
 
 from backend.voice.schemas import Language
+
+try:
+    from _ctypes import COMError
+    from pywintypes import com_error
+except ImportError:
+    _BACKEND_ERRORS = (OSError, RuntimeError, ValueError)
+else:
+    _BACKEND_ERRORS = (OSError, RuntimeError, ValueError, COMError, com_error)
+
+
+_SPEECH_INIT_ERRORS = (ImportError,) + _BACKEND_ERRORS
 
 
 class SpeechSynthesisError(RuntimeError):
@@ -26,6 +41,41 @@ class _SpeechEngine(Protocol):
 
 
 SpeechEngineFactory = Callable[[], _SpeechEngine]
+
+
+class _WindowsSpeechEngine:
+    """Use synchronous SAPI file output without a playback event loop."""
+
+    def __init__(self) -> None:
+        from win32com.client import Dispatch
+
+        self._dispatch = Dispatch
+        self._voice = Dispatch("SAPI.SpVoice")
+        self._tokens = {token.Id: token for token in self._voice.GetVoices()}
+
+    def getProperty(self, name: str) -> list:
+        return [
+            SimpleNamespace(id=key, languages=[token.GetAttribute("Language")])
+            for key, token in self._tokens.items()
+        ]
+
+    def setProperty(self, name: str, value: object) -> None:
+        self._voice.Voice = self._tokens[value]
+
+    def save_to_file(self, text: str, filename: str) -> None:
+        stream = self._dispatch("SAPI.SpFileStream")
+        stream.Open(filename, 3, False)  # SSFMCreateForWrite
+        try:
+            self._voice.AudioOutputStream = stream
+            self._voice.Speak(text, 0)
+        finally:
+            stream.Close()
+
+    def runAndWait(self) -> None:
+        pass
+
+    def stop(self) -> None:
+        pass
 
 
 class LocalSpeechSynthesisService:
@@ -51,6 +101,11 @@ class LocalSpeechSynthesisService:
     def _create_engine(self) -> _SpeechEngine:
         if self._engine_factory is not None:
             return self._engine_factory()
+        if sys.platform == "win32":
+            try:
+                return _WindowsSpeechEngine()
+            except _SPEECH_INIT_ERRORS as error:
+                raise SpeechSynthesisError("The Windows speech engine is unavailable.") from error
         try:
             import pyttsx3
         except ImportError as error:
@@ -59,82 +114,69 @@ class LocalSpeechSynthesisService:
                 "to enable local speech output."
             ) from error
         try:
-            return pyttsx3.init()
-        except (OSError, RuntimeError) as error:
+            # The default factory caches engines, including their thread-bound COM objects.
+            return pyttsx3.Engine()
+        except _BACKEND_ERRORS as error:
             raise SpeechSynthesisError(
                 "The operating system's local speech engine is unavailable."
             ) from error
 
     @staticmethod
-    def _language_prefixes(language: Language) -> tuple[str, ...]:
-        if language == Language.FRENCH:
-            return ("fr",)
-        if language == Language.ENGLISH:
-            return ("en",)
-        if language == Language.TUNISIAN_ARABIC:
-            return ("ar",)
-        if language == Language.MIXED:
-            return ("fr", "ar", "en")
-        return ()
-
-    @staticmethod
-    def _language_name(language: Language) -> str:
-        return {
-            Language.FRENCH: "French",
-            Language.ENGLISH: "English",
-            Language.TUNISIAN_ARABIC: "Arabic",
-            Language.MIXED: "French, Arabic, or English",
-        }.get(language, "requested")
+    def _voice_locales(voice: object) -> list[str]:
+        locales = []
+        for value in getattr(voice, "languages", ()) or ():
+            if isinstance(value, bytes):
+                value = value.decode("ascii", errors="ignore")
+            if not isinstance(value, str):
+                continue
+            for tag in "".join(char for char in value if char.isprintable()).split(";"):
+                tag = tag.strip()
+                if re.fullmatch(r"[0-9a-fA-F]{3,4}", tag):
+                    tag = locale.windows_locale.get(int(tag, 16), tag)
+                locales.append(tag.replace("_", "-").lower())
+        return locales
 
     def _select_voice(self, engine: _SpeechEngine, language: Language) -> None:
         voices = engine.getProperty("voices")
-        if not isinstance(voices, list):
-            voices = []
-        if self._voice_id:
-            for voice in voices:
-                if getattr(voice, "id", None) == self._voice_id:
-                    engine.setProperty("voice", self._voice_id)
-                    return
-            raise SpeechSynthesisError(
-                "VOICE_TTS_VOICE_ID does not match an installed local voice."
+        voices = voices if isinstance(voices, list) else []
+        prefix = {
+            Language.TUNISIAN_ARABIC: "ar",
+            Language.FRENCH: "fr",
+            Language.ENGLISH: "en",
+        }.get(language)
+        matching = [
+            voice for voice in voices
+            if isinstance(getattr(voice, "id", None), str)
+            and any(tag.split("-")[0] == prefix for tag in self._voice_locales(voice))
+        ]
+        chosen = next((voice for voice in matching if voice.id == self._voice_id), None)
+        if chosen is None and matching:
+            chosen = next(
+                (voice for voice in matching if "ar-tn" in self._voice_locales(voice)),
+                matching[0],
             )
-
-        prefixes = self._language_prefixes(language)
-        if not prefixes:
-            return
-        for voice in voices:
-            voice_id = getattr(voice, "id", None)
-            if not isinstance(voice_id, str):
-                continue
-            voice_languages = getattr(voice, "languages", [])
-            normalized_languages = []
-            for locale in voice_languages:
-                if isinstance(locale, bytes):
-                    normalized_languages.append(
-                        "".join(
-                            character
-                            for character in locale.decode(
-                                "ascii", errors="ignore"
-                            )
-                            if character.isprintable()
-                        )
-                        .replace("_", "-")
-                        .casefold()
-                    )
-            if any(
-                locale.startswith(prefix) or f"-{prefix}" in locale
-                for locale in normalized_languages
-                for prefix in prefixes
-            ):
-                engine.setProperty("voice", voice_id)
-                return
-        raise SpeechSynthesisError(
-            f"No installed local voice matches {self._language_name(language)}. "
-            "Install a matching operating-system speech voice or configure "
-            "VOICE_TTS_VOICE_ID."
-        )
+        if chosen is None:
+            raise SpeechSynthesisError("No installed local voice matches the requested language.")
+        engine.setProperty("voice", chosen.id)
 
     def _synthesize_sync(self, text: str, language: Language) -> bytes:
+        if re.search(r"[\u0600-\u06ff]", text):
+            language = Language.TUNISIAN_ARABIC
+        elif language == Language.MIXED:
+            language = Language.FRENCH
+        if sys.platform == "win32" and self._engine_factory is None:
+            try:
+                import pythoncom
+                pythoncom.CoInitialize()
+            except _SPEECH_INIT_ERRORS as error:
+                raise SpeechSynthesisError("The Windows speech engine is unavailable.") from error
+            try:
+                return self._render(text, language)
+            finally:
+                pythoncom.CoUninitialize()
+        return self._render(text, language)
+
+    def _render(self, text: str, language: Language) -> bytes:
         engine = self._create_engine()
         output_path: Path | None = None
         try:
@@ -151,13 +193,15 @@ class LocalSpeechSynthesisService:
             return audio
         except SpeechSynthesisError:
             raise
-        except (OSError, RuntimeError, ValueError) as error:
+        except _BACKEND_ERRORS as error:
             raise SpeechSynthesisError(
                 "The local speech engine failed to synthesize the response."
             ) from error
         finally:
             try:
                 engine.stop()
+            except _BACKEND_ERRORS:
+                pass
             finally:
                 if output_path is not None and output_path.exists():
                     output_path.unlink()

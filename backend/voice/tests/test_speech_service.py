@@ -65,6 +65,18 @@ class SpeechServiceTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(SpeechSynthesisError, "No installed local voice"):
             await service.synthesize("Aslema.", Language.TUNISIAN_ARABIC)
 
+    async def test_mixed_arabic_text_rejects_even_a_forced_french_voice(self) -> None:
+        engine = FakeSpeechEngine()
+        service = LocalSpeechSynthesisService(
+            voice_id="fr-local", engine_factory=lambda: engine
+        )
+
+        with self.assertRaisesRegex(SpeechSynthesisError, "No installed local voice"):
+            await service.synthesize("Bonjour \u0639\u0633\u0644\u0627\u0645\u0629", Language.MIXED)
+
+        self.assertIsNone(engine.selected_voice)
+        self.assertTrue(engine.stopped)
+
 
 if __name__ == "__main__":
     unittest.main()

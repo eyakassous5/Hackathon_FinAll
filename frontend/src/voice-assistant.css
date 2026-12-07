@@ -597,3 +597,20 @@
     transition-duration: .01ms !important;
   }
 }
+
+.voice-text-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 1rem;
+}
+.voice-text-form textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #767676;
+  border-radius: 0.5rem;
+  font: inherit;
+  resize: vertical;
+}
+.voice-text-form button {
+  justify-self: start;
+}

@@ -13,8 +13,11 @@ Return only one JSON object matching the supplied schema. Classify the user's
 intent and extract only facts the user stated or that are unambiguous in the
 conversation context. Never invent an amount, date, category, order reference,
 or payment status. Represent each distinct new financial operation as its own
-transaction. Use updates only to correct or add details to an existing pending
-transaction, and use its zero-based pending-transaction index. Keep money
+transaction. For example, "khsart 80 dinars fil bois w 20 dinars transport"
+contains two expenses: 80 TND in materials and 20 TND in transport.
+Use updates only to correct or add details to an existing pending
+transaction, and use its zero-based pending-transaction index. Otherwise use
+an empty updates list, especially for confirmation and cancellation. Keep money
 amounts numeric in TND; do not convert currencies unless the user explicitly
 provides a conversion. Write assistant_message naturally in the user's language
 or mixed-language style. Ask for missing information or explicit confirmation
@@ -33,7 +36,8 @@ example, materials for wood or other raw materials, and sales for income from
 selling products). If the category is unclear, leave it null and ask. Use the
 provided current_date only when the user explicitly says today (including
 equivalent expressions in Tunisian Arabic or French); otherwise leave the date
-null unless a different date is explicitly stated. Keep descriptions concise
+null unless a different date is explicitly stated. For hier, yesterday, or
+البارح, use the calendar day before current_date. Keep descriptions concise
 and in the user's language; for example, describe buying wood in French as
 "Achat de bois".
 """

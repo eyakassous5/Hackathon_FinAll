@@ -134,12 +134,13 @@ export const api = {
 
   voiceSpeech: (text, language) => synthesizeVoiceSpeech(text, language),
 
-  voiceChat: (message, conversationId) =>
+  voiceChat: (message, conversationId, responseLanguage) =>
     request("/voice/chat", {
       method: "POST",
       body: JSON.stringify({
         message,
         ...(conversationId ? { conversation_id: conversationId } : {}),
+        ...(responseLanguage ? { response_language: responseLanguage } : {}),
       }),
     }),
 

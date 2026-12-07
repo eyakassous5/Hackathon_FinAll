@@ -1,17 +1,29 @@
 @echo off
-REM Lance le backend (port 8000) et le frontend (port 5173) de RIZ9I, puis ouvre le navigateur.
-REM Double-cliquer sur ce fichier depuis l'explorateur Windows.
-REM Pour tout arreter : fermer les deux fenetres noires "RIZ9I Backend" et "RIZ9I Frontend".
-
+setlocal
 cd /d "%~dp0"
 
-echo Arret des anciens serveurs encore actifs (ports 8000 et 5173)...
-for /f "tokens=5" %%p in ('netstat -ano ^| findstr /r /c:":8000 .*LISTENING" /c:":5173 .*LISTENING"') do taskkill /PID %%p /F >nul 2>&1
-timeout /t 2 /nobreak >nul
+if not exist "venv\Scripts\python.exe" (
+    echo Environnement Python introuvable : venv\Scripts\python.exe
+    exit /b 1
+)
+where npm.cmd >nul 2>&1
+if errorlevel 1 (
+    echo npm.cmd est introuvable. Verifie l'installation de Node.js.
+    exit /b 1
+)
+"%~dp0venv\Scripts\python.exe" -c "import socket,sys; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1); s.bind(('0.0.0.0',int(sys.argv[1])))" 8000 >nul 2>&1
+if errorlevel 1 (
+    echo Le port backend 8000 est occupe ou indisponible.
+    exit /b 1
+)
+"%~dp0venv\Scripts\python.exe" -c "import socket,sys; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1); s.bind(('0.0.0.0',int(sys.argv[1])))" 5173 >nul 2>&1
+if errorlevel 1 (
+    echo Le port frontend 5173 est occupe ou indisponible.
+    exit /b 1
+)
 
-start "RIZ9I Backend" cmd /k "python -m uvicorn backend.main:app --reload"
-start "RIZ9I Frontend" cmd /k "cd /d "%~dp0frontend" && npm run dev"
+start "RIZ9I Backend" /d "%~dp0." "%~dp0venv\Scripts\python.exe" -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+start "RIZ9I Frontend" /d "%~dp0frontend" cmd /k npm.cmd run dev -- --host 127.0.0.1
 
-echo Demarrage en cours... le navigateur va s'ouvrir dans 10 secondes.
-timeout /t 10 /nobreak >nul
-start http://localhost:5173
+echo Ouvre http://127.0.0.1:5173 une fois Vite pret.
+echo Pour Voice, Ollama doit deja fonctionner avec le modele local configure.

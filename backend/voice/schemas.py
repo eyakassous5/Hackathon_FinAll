@@ -205,6 +205,7 @@ class VoiceChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     message: str = Field(min_length=1, max_length=5000)
+    response_language: Literal["fr", "ar"] | None = None
     conversation_id: UUID | None = None
 
     @field_validator("message")
@@ -221,6 +222,10 @@ class TranscriptionResult(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
     language: str | None = Field(default=None, max_length=20)
     language_probability: float | None = Field(default=None, ge=0, le=1)
+    model_name: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    processing_seconds: float | None = Field(
+        default=None, ge=0, exclude_if=lambda value: value is None
+    )
 
 
 class MissingInformation(BaseModel):

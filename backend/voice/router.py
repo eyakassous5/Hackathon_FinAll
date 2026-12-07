@@ -1,6 +1,7 @@
 import tempfile
 import asyncio
 from pathlib import Path
+from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
@@ -26,6 +27,7 @@ from backend.voice.speech_service import (
     LocalSpeechSynthesisService,
     SpeechSynthesisError,
 )
+from backend.voice.reply_language import localize_reply
 from backend.voice.schemas import (
     ConversationState,
     ConversationTurnInput,
@@ -78,8 +80,8 @@ def _create_conversation_service() -> ConversationService:
     return ConversationService(FinancialExtractionService(provider))
 
 
-def _create_transcription_service() -> FasterWhisperTranscriptionService:
-    return FasterWhisperTranscriptionService.from_environment()
+def _create_transcription_service(language: str | None) -> FasterWhisperTranscriptionService:
+    return FasterWhisperTranscriptionService.from_environment(language=language)
 
 
 def _create_speech_service() -> LocalSpeechSynthesisService:
@@ -114,10 +116,11 @@ async def _transcribe_audio_file(
             temporary_path = Path(temporary.name)
             temporary.write(audio_bytes)
 
-        transcription_service = _create_transcription_service()
+        whisper_language = _WHISPER_LANGUAGE_CODES.get(language)
+        transcription_service = _create_transcription_service(whisper_language)
         return await transcription_service.transcribe(
             temporary_path,
-            language=_WHISPER_LANGUAGE_CODES.get(language),
+            language=whisper_language,
         )
     except TranscriptionConfigurationError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
@@ -208,6 +211,8 @@ async def chat(turn: VoiceChatRequest) -> ConversationTurnOutput:
                 detail="The model returned an invalid conversation update.",
             ) from error
 
+        if turn.response_language is not None:
+            localize_reply(result, turn.response_language)
         _conversation_store.save(result.state)
         return result
 
@@ -233,10 +238,12 @@ async def chat_with_audio(
     audio: UploadFile = File(...),
     conversation_id: UUID | None = Form(default=None),
     language: Language = Form(default=Language.UNKNOWN),
+    response_language: Literal["fr", "ar"] | None = Form(default=None),
 ) -> VoiceAudioResponse:
     transcription = await _transcribe_audio_file(audio, language)
     conversation = await chat(
         VoiceChatRequest(
+            response_language=response_language,
             message=transcription.text,
             conversation_id=conversation_id,
         )

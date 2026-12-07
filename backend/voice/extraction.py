@@ -1,11 +1,13 @@
 import json
 import re
-from json import JSONDecodeError
+from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
+from json import JSONDecodeError
 
 from pydantic import ValidationError
 
 from backend.voice.llm_provider import (
+    LLMProviderInvalidResponse,
     LLMProviderNotConfigured,
     StructuredLLMProvider,
 )
@@ -18,6 +20,7 @@ from backend.voice.schemas import (
     ModelExtraction,
     TransactionDraft,
     TransactionType,
+    TransactionUpdate,
 )
 
 
@@ -486,16 +489,69 @@ def _repair_explicit_create_details(
             and _MATERIALS_REFERENCE.search(message)
         ):
             updates["category_name"] = "materials"
-            if not transaction.description or not _MATERIALS_REFERENCE.search(
+            if (
+                re.search(r"\bbois\b", message, re.IGNORECASE)
+                and not re.search(r"\bbois\b", transaction.description or "", re.IGNORECASE)
+            ):
+                updates["description"] = message.strip()[:500]
+            elif not transaction.description or not _MATERIALS_REFERENCE.search(
                 transaction.description
             ):
                 updates["description"] = message.strip()
         if updates:
             transactions[0] = transaction.model_copy(update=updates)
 
+    if len(transactions) == 1:
+        yesterday = re.search(
+            r"(?<![\w-])(?:hier|yesterday|elbareh|elbere7|البارح|البارحة)(?![\w-])",
+            message,
+            re.IGNORECASE,
+        )
+        today = re.search(r"\b(?:aujourd['’]hui|today|lyoum)\b|اليوم", message, re.IGNORECASE)
+        if bool(yesterday) != bool(today):
+            explicit_date = date.today() - timedelta(days=1) if yesterday else date.today()
+            transactions[0] = transactions[0].model_copy(
+                update={"transaction_date": explicit_date}
+            )
+
     if transactions != extraction.transactions:
         extraction = extraction.model_copy(update={"transactions": transactions})
     return extraction
+
+
+def _explicit_derja_expenses(message: str) -> ModelExtraction | None:
+    # Each clause must name its own amount, currency and known category.
+    matches = re.fullmatch(
+        r"(?:lyoum\s+)?(?:khsart|khsert)\s+(\d+(?:[.,]\d{1,3})?)"
+        r"\s+(?:dinars?|dt|tnd)\s+(?:(?:fil|fi)\s+)?(bois|transport)"
+        r"\s+(?:w|et)\s+(\d+(?:[.,]\d{1,3})?)"
+        r"\s+(?:dinars?|dt|tnd)\s+(?:(?:fil|fi)\s+)?(bois|transport)[.!]?",
+        message.strip(),
+        re.IGNORECASE,
+    )
+    if matches is None:
+        return None
+    first, first_kind, second, second_kind = matches.groups()
+    amounts = [Decimal(value.replace(",", ".")) for value in (first, second)]
+    if any(amount <= 0 for amount in amounts):
+        return None
+    kinds = (first_kind.lower(), second_kind.lower())
+    day = date.today() if message.strip().lower().startswith("lyoum ") else None
+    return ModelExtraction(
+        intent=Intent.CREATE_EXPENSE,
+        language=Language.MIXED,
+        assistant_message="Fhemt zouz masroufet. Thab tthabet fihom ?",
+        transactions=[
+            TransactionDraft(
+                transaction_type=TransactionType.EXPENSE,
+                amount_tnd=amount,
+                transaction_date=day,
+                category_name="materials" if kind == "bois" else "transport",
+                description=kind,
+            )
+            for amount, kind in zip(amounts, kinds, strict=True)
+        ],
+    )
 
 
 class FinancialExtractionService:
@@ -505,16 +561,99 @@ class FinancialExtractionService:
     async def extract(
         self, *, message: str, state: ConversationState
     ) -> ModelExtraction:
+        # These explicit choices do not require intent classification.
+        if state.status == ConversationStatus.WAITING_CONFIRMATION:
+            action = message.strip().casefold()
+            if action in {
+                "oui, je confirme explicitement cette transaction.",
+                "yes, i confirm.",
+            }:
+                return ModelExtraction(
+                    intent=Intent.CONFIRM_TRANSACTION,
+                    language=state.language,
+                    assistant_message=(
+                        "حاضر، أكّدت العملية."
+                        if state.language == Language.TUNISIAN_ARABIC
+                        else "Tu as confirmé l’opération."
+                    ),
+                )
+            if action in {
+                "annule toutes les opérations en attente.",
+                "annule l'opération.",
+                "annule l’opération.",
+            }:
+                return ModelExtraction(
+                    intent=Intent.CANCEL_TRANSACTION,
+                    language=state.language,
+                    assistant_message=(
+                        "حاضر، لغيت العملية."
+                        if state.language == Language.TUNISIAN_ARABIC
+                        else "L’opération est annulée."
+                    ),
+                )
+
+        if len(state.pending_transactions) == 1:
+            correction = re.fullmatch(
+                r"correction\s*:\s*(?:the amount was|le montant est)\s+"
+                r"(\d+(?:[.,]\d{1,3})?)\s*(?:,?\s+(?:not|pas)\s+"
+                r"(\d+(?:[.,]\d{1,3})?))?[.!]?",
+                message.strip(),
+                re.IGNORECASE,
+            )
+            if correction:
+                amount = Decimal(correction[1].replace(",", "."))
+                previous = correction[2]
+                current = state.pending_transactions[0].amount_tnd
+                if amount > 0 and (
+                    previous is None or Decimal(previous.replace(",", ".")) == current
+                ):
+                    return ModelExtraction(
+                        intent=Intent.MODIFY_TRANSACTION,
+                        language=state.language,
+                        assistant_message=(
+                            f"The amount is now {amount} TND."
+                            if state.language == Language.ENGLISH
+                            else f"Le montant est maintenant de {amount} DT."
+                        ),
+                        updates=[TransactionUpdate(
+                            target_transaction_index=0,
+                            changes=TransactionDraft(amount_tnd=amount),
+                        )],
+                    )
+
         if self._provider is None:
             raise LLMProviderNotConfigured(
                 "No voice LLM provider is configured. Intent detection and "
                 "financial extraction are unavailable until a provider is injected."
             )
 
-        raw_response = await self._provider.generate_structured(
-            system_prompt=build_system_prompt(),
-            user_prompt=build_user_prompt(message, state),
-        )
+        explicit_expenses = _explicit_derja_expenses(message)
+        if explicit_expenses is not None:
+            return explicit_expenses
+
+        try:
+            raw_response = await self._provider.generate_structured(
+                system_prompt=build_system_prompt(),
+                user_prompt=build_user_prompt(message, state),
+            )
+        except LLMProviderInvalidResponse:
+            explicit_purchase = re.fullmatch(
+                r"j['’]ai achet[ée] (?:du bois|du mat[ée]riel|des mat[ée]riaux|des mati[èe]res premi[èe]res)[.!]?",
+                message.strip(),
+                re.IGNORECASE,
+            )
+            if state.pending_transactions or not explicit_purchase:
+                raise
+            return ModelExtraction(
+                intent=Intent.CREATE_EXPENSE,
+                language=Language.FRENCH,
+                assistant_message="Quel est le montant de cet achat ?",
+                transactions=[TransactionDraft(
+                    transaction_type=TransactionType.EXPENSE,
+                    category_name="materials",
+                    description=message.strip(),
+                )],
+            )
         try:
             extraction = ModelExtraction.model_validate(json.loads(raw_response))
         except (JSONDecodeError, ValidationError) as error:
